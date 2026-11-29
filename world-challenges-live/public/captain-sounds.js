@@ -1,7 +1,7 @@
-/* ═══ CAPTAIN_SOUNDS_FULL_V2 — ملف كامل نهائي (استبدال تام، بلا ترقيع) ═══
+/* ═══ CAPTAIN_SOUNDS_FULL_V2 — ملف كامل نهائي (بلا shim، بلا ترقيع) ═══
    مساران نظيفان: جسر WebAudio الموحّد ثم احتياطي HTMLAudio حقيقي.
    حد 35 ثانية + سلسلة احتياطي لا يمكن كتمها + احترام soundEnabled.
-   إضافة كابتن جديد = سطر واحد قبل CAPTAINS_TABLE_END + سطر قبل FALLBACK_TABLE_END. */
+   إضافة كابتن جديد = سطر قبل CAPTAINS_TABLE_END + سطر قبل FALLBACK_TABLE_END. */
 (function () {
 'use strict';
 if (window.CAPTAIN_SOUNDS_FULL_V2) return;
@@ -39,7 +39,9 @@ var CAPTAINS = [
 { key: 'asia', aliases: ['asia', 'آسيا'] },
 { key: 'dahab', aliases: ['dahab', 'دهب'] },
 { key: 'abdelrahman', aliases: ['abdelrahman', 'abd elrahman', 'عبد الرحمن', 'عبدالرحمن'] },
-{ key: 'noha', aliases: ['noha', 'نهى', 'نهي'] }
+{ key: 'noha', aliases: ['noha', 'نهى', 'نهي'] },
+{ key: 'hedar', aliases: ['hedar', 'حيدر الكاهلي', 'الكاهلي'] },
+{ key: 'king', aliases: ['king', 'علاء الكينج', 'الكينج'] }
 ];
 /* CAPTAINS_TABLE_END */
 
@@ -52,7 +54,8 @@ mina: 'boys-captin', abdallah: 'boys-captin', abu: 'boys-captin', melina: 'girls
 memo: 'boys-captin', sara: 'girls-captin', osama: 'boys-captin',
 yasmin: 'girls-captin', shoaib: 'boys-captin', shero: 'boys-captin',
 lana: 'girls-captin', asia: 'girls-captin', dahab: 'girls-captin',
-abdelrahman: 'boys-captin', noha: 'girls-captin'
+abdelrahman: 'boys-captin', noha: 'girls-captin', hedar: 'boys-captin',
+king: 'boys-captin'
 };
 /* FALLBACK_TABLE_END */
 
@@ -107,7 +110,7 @@ if (typeof origPlaySound === 'function') { try { origPlaySound(key, 0.85); retur
 try { var a = new Audio('/sounds/' + key + '.mp3'); a.volume = 0.9; a.play().catch(function () {}); } catch (e) {}
 }
 
-/* تشغيل مؤثر خاص بحد 35 ثانية مع سقوط مضمون للاحتياطي */
+/* تشغيل المؤثر الخاص بحد 35 ثانية مع سقوط مضمون للاحتياطي */
 function playCapped(key, fallbackKey) {
 stopActive();
 if (!soundEnabled()) return;
