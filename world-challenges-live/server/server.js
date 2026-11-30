@@ -1150,6 +1150,33 @@ app.use(express.static(staticRoot, {
   }
 }));
 
+/* MEDIA_CASE_RESOLVER_V1 — خدمة الوسائط بأي حالة أحرف/امتداد قريب (ينهي 404 الأعلام المتقطع) */
+app.use((req, res, next) => {
+  if (req.method !== "GET") return next();
+  const m = req.path.match(/^\/(flags|guess|name)\/([^\/]+)$/i);
+  if (!m) return next();
+  const dir = path.join(staticRoot, m[1].toLowerCase());
+  let raw = decodeURIComponent(m[2]);
+  const em = raw.match(/^(.*)\.(svg|png|jpe?g|webp)$/i);
+  const base = (em ? em[1] : raw).toLowerCase();
+  const wantedExt = em ? em[2].toLowerCase() : "";
+  try {
+    const files = fs.readdirSync(dir);
+    let pick = files.find((fn) => {
+      const fm = fn.match(/^(.*)\.(svg|png|jpe?g|webp)$/i);
+      return fm && fm[1].toLowerCase() === base && fm[2].toLowerCase() === wantedExt;
+    });
+    if (!pick) pick = files.find((fn) => {
+      const fm = fn.match(/^(.*)\.(svg|png|jpe?g|webp)$/i);
+      return fm && fm[1].toLowerCase() === base;
+    });
+    if (pick) {
+      res.set("Cache-Control", "public, max-age=86400");
+      return res.sendFile(path.join(dir, pick));
+    }
+  } catch (e) {}
+  return next();
+});
 // Do not silently return index.html for missing images/audio/scripts.
 app.use((req, res, next) => {
   if (req.method === "GET" && !req.path.startsWith("/api/") && !req.path.startsWith("/live/") && path.extname(req.path)) {
