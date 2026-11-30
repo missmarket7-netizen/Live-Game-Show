@@ -1,4 +1,4 @@
-const CACHE_NAME = "wcq-v20261125-live-game-show-v6";
+const CACHE_NAME = "wcq-v20261125-live-game-show-v7";
 const APP_SHELL = [
   "/",
   "/index.html",
