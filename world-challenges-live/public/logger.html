@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Visual Logger — عالم التحديات</title>
+<title>Visual Logger — Flowchart</title>
 <style>
 :root {
-  --bg: #05060d;
-  --panel: rgba(18, 25, 49, 0.96);
-  --border: rgba(200, 255, 81, 0.28);
+  --bg: #0a0e27;
+  --panel: rgba(15, 20, 50, 0.95);
+  --border: rgba(200, 255, 81, 0.25);
   --text: #f6f7ff;
   --muted: #9298bf;
   --lime: #c8ff51;
@@ -18,31 +18,27 @@
   --red: #ff6d88;
   --green: #64ecad;
   --font: 'Cairo', sans-serif;
-  --mono: 'JetBrains Mono', 'Fira Code', monospace;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { min-height: 100vh; background: var(--bg); color: var(--text); font-family: var(--font); }
+html, body { min-height: 100vh; background: var(--bg); color: var(--text); font-family: var(--font); overflow-x: hidden; }
 body { padding: 16px; }
 
 .header {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 14px 18px; border: 1px solid var(--border); border-radius: 14px;
+  padding: 12px 18px; border: 1px solid var(--border); border-radius: 14px;
   background: var(--panel); backdrop-filter: blur(14px);
   margin-bottom: 14px; flex-wrap: wrap; gap: 10px;
 }
-.header h1 { font-size: 18px; color: var(--lime); letter-spacing: -0.02em; }
+.header h1 { font-size: 18px; color: var(--lime); }
 .header h1 span { color: var(--gold); font-size: 11px; margin-right: 8px; }
 
-.stats {
-  display: flex; gap: 14px; flex-wrap: wrap;
-}
+.stats { display: flex; gap: 10px; flex-wrap: wrap; }
 .stat {
   display: flex; flex-direction: column; align-items: center;
   padding: 6px 12px; border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 10px; background: rgba(0,0,0,0.3);
-  min-width: 70px;
+  border-radius: 10px; background: rgba(0,0,0,0.3); min-width: 70px;
 }
-.stat b { font-size: 18px; color: var(--lime); font-family: var(--mono); }
+.stat b { font-size: 18px; color: var(--lime); font-family: 'JetBrains Mono', monospace; }
 .stat small { font-size: 9px; color: var(--muted); margin-top: 2px; }
 .stat.error b { color: var(--red); }
 .stat.ai b { color: var(--cyan); }
@@ -51,7 +47,7 @@ body { padding: 16px; }
 .controls {
   display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;
 }
-.controls button, .controls select, .controls input {
+.controls button, .controls select {
   padding: 8px 12px; border: 1px solid rgba(255,255,255,0.15);
   border-radius: 9px; background: rgba(255,255,255,0.05);
   color: var(--text); font-family: var(--font); font-size: 12px;
@@ -59,36 +55,60 @@ body { padding: 16px; }
 }
 .controls button:hover { border-color: var(--lime); background: rgba(200,255,81,0.1); }
 .controls button.active { border-color: var(--lime); background: rgba(200,255,81,0.18); color: var(--lime); }
-.controls input { min-width: 200px; cursor: text; }
-.controls input:focus { outline: 2px solid var(--lime); }
 
-.main {
-  display: grid; grid-template-columns: 1fr 320px; gap: 14px;
-}
-@media (max-width: 900px) { .main { grid-template-columns: 1fr; } }
-
-.events-panel {
+.flowchart-container {
+  position: relative;
   border: 1px solid var(--border); border-radius: 14px;
   background: var(--panel); backdrop-filter: blur(14px);
-  max-height: calc(100vh - 220px); overflow: auto;
+  padding: 20px; min-height: 70vh;
+  overflow: auto;
 }
-.events-header {
-  position: sticky; top: 0; z-index: 10;
+
+.flowchart-svg {
+  width: 100%; height: auto; min-height: 600px;
+}
+
+/* Node styles */
+.node { cursor: pointer; transition: all 0.3s; }
+.node:hover { filter: brightness(1.2); }
+.node-rect { stroke-width: 2; rx: 12; }
+.node-text { font-family: var(--font); font-size: 13px; font-weight: 700; fill: var(--text); text-anchor: middle; }
+.node-sub { font-size: 10px; fill: var(--muted); }
+
+.node-status-active { stroke: var(--green); fill: rgba(100,236,173,0.1); }
+.node-status-error { stroke: var(--red); fill: rgba(255,109,136,0.1); }
+.node-status-warn { stroke: var(--gold); fill: rgba(255,211,110,0.1); }
+.node-status-idle { stroke: var(--muted); fill: rgba(146,152,191,0.05); }
+
+/* Connection lines */
+.connection { stroke: rgba(200,255,81,0.3); stroke-width: 2; fill: none; }
+.connection.active { stroke: var(--lime); stroke-width: 3; animation: flowPulse 2s infinite; }
+.connection.error { stroke: var(--red); stroke-width: 3; }
+
+@keyframes flowPulse {
+  0%, 100% { stroke-opacity: 0.4; }
+  50% { stroke-opacity: 1; }
+}
+
+/* Event log panel */
+.event-log {
+  margin-top: 14px; border: 1px solid var(--border); border-radius: 14px;
+  background: var(--panel); backdrop-filter: blur(14px);
+  max-height: 300px; overflow: auto;
+}
+.event-log-header {
   padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.08);
-  background: var(--panel); display: flex; justify-content: space-between;
-  align-items: center;
+  display: flex; justify-content: space-between; align-items: center;
 }
-.events-header b { color: var(--lime); font-size: 12px; }
+.event-log-header b { color: var(--lime); font-size: 12px; }
 
-.event {
-  padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.05);
-  display: grid; grid-template-columns: 70px 70px 90px 1fr; gap: 10px;
-  align-items: start; font-size: 11px; transition: background 0.15s;
+.event-item {
+  padding: 8px 14px; border-bottom: 1px solid rgba(255,255,255,0.05);
+  display: grid; grid-template-columns: 70px 60px 1fr; gap: 10px;
+  font-size: 11px; align-items: center;
 }
-.event:hover { background: rgba(200,255,81,0.04); }
-.event:last-child { border-bottom: 0; }
-
-.event-time { color: var(--muted); font-family: var(--mono); font-size: 10px; }
+.event-item:hover { background: rgba(200,255,81,0.04); }
+.event-time { color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 10px; }
 .event-level {
   padding: 2px 6px; border-radius: 5px; font-size: 9px; font-weight: 800;
   text-align: center; text-transform: uppercase;
@@ -96,35 +116,10 @@ body { padding: 16px; }
 .event-level.info { background: rgba(100,236,173,0.15); color: var(--green); }
 .event-level.warn { background: rgba(255,211,110,0.15); color: var(--gold); }
 .event-level.error { background: rgba(255,109,136,0.15); color: var(--red); }
-
-.event-source { color: var(--cyan); font-size: 10px; font-family: var(--mono); }
-.event-msg { color: var(--text); line-height: 1.5; word-break: break-word; }
-.event-msg .cat { color: var(--gold); font-size: 9px; margin-left: 6px; }
-.event-msg .data { display: block; margin-top: 4px; padding: 6px 8px; background: rgba(0,0,0,0.3); border-radius: 6px; font-family: var(--mono); font-size: 10px; color: var(--muted); max-height: 120px; overflow: auto; white-space: pre-wrap; }
-
-.sidebar {
-  display: flex; flex-direction: column; gap: 14px;
-}
-.panel {
-  border: 1px solid var(--border); border-radius: 14px;
-  background: var(--panel); backdrop-filter: blur(14px);
-  padding: 14px;
-}
-.panel h3 { color: var(--lime); font-size: 13px; margin-bottom: 10px; }
-
-.flow-node {
-  padding: 8px 10px; margin-bottom: 6px; border-radius: 8px;
-  background: rgba(0,0,0,0.3); border-right: 3px solid var(--lime);
-  font-size: 11px;
-}
-.flow-node.error { border-right-color: var(--red); }
-.flow-node b { color: var(--gold); }
-
-.empty { padding: 40px 20px; text-align: center; color: var(--muted); }
-.empty b { display: block; color: var(--lime); font-size: 14px; margin-bottom: 6px; }
+.event-msg { color: var(--text); line-height: 1.5; }
 
 .toast {
-  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+  position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
   padding: 10px 18px; border: 1px solid var(--lime); border-radius: 10px;
   background: var(--panel); color: var(--lime); font-size: 12px;
   z-index: 9999; animation: toastIn 0.3s ease;
@@ -134,13 +129,12 @@ body { padding: 16px; }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
 ::-webkit-scrollbar-thumb { background: rgba(200,255,81,0.3); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(200,255,81,0.5); }
 </style>
 </head>
 <body>
 
 <div class="header">
-  <h1>🔍 Visual Logger <span>عالم التحديات — Production v1</span></h1>
+  <h1>🔍 Visual Logger <span>Flowchart — Production v2</span></h1>
   <div class="stats">
     <div class="stat"><b id="stat-total">0</b><small>إجمالي</small></div>
     <div class="stat error"><b id="stat-errors">0</b><small>أخطاء</small></div>
@@ -156,68 +150,90 @@ body { padding: 16px; }
   <button id="btn-info">معلومات</button>
   <button id="btn-warn">تحذيرات</button>
   <button id="btn-error">أخطاء</button>
-  <select id="filter-category">
-    <option value="">كل الفئات</option>
-    <option value="api">API</option>
-    <option value="ai">AI</option>
-    <option value="game">اللعبة</option>
-    <option value="sound">أصوات</option>
-    <option value="gift">هدايا</option>
-    <option value="timer">مؤقت</option>
-    <option value="tiktok">TikTok</option>
-    <option value="studio">استوديو</option>
-    <option value="output">Output</option>
-  </select>
-  <select id="filter-source">
-    <option value="">كل المصادر</option>
-    <option value="frontend">Frontend</option>
-    <option value="backend">Backend</option>
-    <option value="http">HTTP</option>
-    <option value="ai">AI</option>
-  </select>
-  <input type="text" id="search" placeholder="🔎 بحث في الرسائل...">
   <button id="btn-clear">🗑️ مسح</button>
   <button id="btn-export">📥 تصدير</button>
   <button id="btn-pause">⏸️ إيقاف</button>
+  <button id="btn-back" style="border-color:var(--gold);color:var(--gold);">← العودة</button>
 </div>
 
-<div class="main">
-  <div class="events-panel">
-    <div class="events-header">
-      <b id="events-count">0 حدث</b>
-      <label style="font-size:11px;color:var(--muted);"><input type="checkbox" id="auto-scroll" checked> تمرير تلقائي</label>
-    </div>
-    <div id="events-list"></div>
+<div class="flowchart-container">
+  <svg class="flowchart-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="rgba(200,255,81,0.5)" />
+      </marker>
+      <marker id="arrow-error" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--red)" />
+      </marker>
+    </defs>
+
+    <!-- Connections -->
+    <path id="conn-1" class="connection" d="M 200 100 L 400 100" marker-end="url(#arrow)" />
+    <path id="conn-2" class="connection" d="M 600 100 L 800 100" marker-end="url(#arrow)" />
+    <path id="conn-3" class="connection" d="M 1000 100 L 1000 250" marker-end="url(#arrow)" />
+    <path id="conn-4" class="connection" d="M 1000 350 L 1000 500" marker-end="url(#arrow)" />
+    <path id="conn-5" class="connection" d="M 800 500 L 600 500" marker-end="url(#arrow)" />
+    <path id="conn-6" class="connection" d="M 400 500 L 200 500" marker-end="url(#arrow)" />
+    <path id="conn-7" class="connection" d="M 600 100 L 600 250" marker-end="url(#arrow)" />
+    <path id="conn-8" class="connection" d="M 600 350 L 600 500" marker-end="url(#arrow)" />
+
+    <!-- Nodes -->
+    <g class="node" data-node="frontend" transform="translate(100, 70)">
+      <rect class="node-rect node-status-active" width="200" height="60" />
+      <text class="node-text" x="100" y="28">Frontend</text>
+      <text class="node-sub" x="100" y="45">index.html + app.js</text>
+    </g>
+
+    <g class="node" data-node="api" transform="translate(400, 70)">
+      <rect class="node-rect node-status-active" width="200" height="60" />
+      <text class="node-text" x="100" y="28">API Layer</text>
+      <text class="node-sub" x="100" y="45">/api/questions</text>
+    </g>
+
+    <g class="node" data-node="backend" transform="translate(800, 70)">
+      <rect class="node-rect node-status-active" width="200" height="60" />
+      <text class="node-text" x="100" y="28">Backend</text>
+      <text class="node-sub" x="100" y="45">server.js</text>
+    </g>
+
+    <g class="node" data-node="ai" transform="translate(900, 220)">
+      <rect class="node-rect node-status-idle" width="200" height="60" />
+      <text class="node-text" x="100" y="28">AI Providers</text>
+      <text class="node-sub" x="100" y="45">Gemini/Groq/OpenRouter</text>
+    </g>
+
+    <g class="node" data-node="bank" transform="translate(900, 320)">
+      <rect class="node-rect node-status-idle" width="200" height="60" />
+      <text class="node-text" x="100" y="28">Question Bank</text>
+      <text class="node-sub" x="100" y="45">db1-7.json + Turso</text>
+    </g>
+
+    <g class="node" data-node="output" transform="translate(400, 470)">
+      <rect class="node-rect node-status-idle" width="200" height="60" />
+      <text class="node-text" x="100" y="28">Output Page</text>
+      <text class="node-sub" x="100" y="45">output.html</text>
+    </g>
+
+    <g class="node" data-node="studio" transform="translate(100, 470)">
+      <rect class="node-rect node-status-idle" width="200" height="60" />
+      <text class="node-text" x="100" y="28">Studio Page</text>
+      <text class="node-sub" x="100" y="45">studio.html</text>
+    </g>
+
+    <g class="node" data-node="tiktok" transform="translate(500, 220)">
+      <rect class="node-rect node-status-idle" width="200" height="60" />
+      <text class="node-text" x="100" y="28">TikTok Live</text>
+      <text class="node-sub" x="100" y="45">SSE Events</text>
+    </g>
+  </svg>
+</div>
+
+<div class="event-log">
+  <div class="event-log-header">
+    <b id="events-count">0 حدث</b>
+    <span style="font-size:11px;color:var(--muted);">آخر الأحداث</span>
   </div>
-
-  <div class="sidebar">
-    <div class="panel">
-      <h3>🌊 تدفق البيانات</h3>
-      <div id="flow-map">
-        <div class="flow-node"><b>Frontend</b> → /api/questions</div>
-        <div class="flow-node"><b>Backend</b> → بنك + AI</div>
-        <div class="flow-node"><b>AI</b> → Gemini/Groq/OpenRouter</div>
-        <div class="flow-node"><b>Backend</b> → /api/output-snapshot</div>
-        <div class="flow-node"><b>Output</b> → عرض اللقطة</div>
-        <div class="flow-node"><b>Studio</b> → عرض المشهد</div>
-        <div class="flow-node"><b>TikTok</b> → SSE → Bridge</div>
-      </div>
-    </div>
-
-    <div class="panel">
-      <h3>📊 آخر الأحداث</h3>
-      <div id="recent-events" style="font-size:10px;color:var(--muted);max-height:200px;overflow:auto;"></div>
-    </div>
-
-    <div class="panel">
-      <h3>⚙️ التحكم</h3>
-      <div style="display:flex;flex-direction:column;gap:6px;">
-        <button id="btn-test" style="width:100%;">🧪 اختبار حدث</button>
-        <button id="btn-test-error" style="width:100%;border-color:var(--red);color:var(--red);">❌ اختبار خطأ</button>
-        <button id="btn-back" style="width:100%;border-color:var(--gold);color:var(--gold);">← العودة للتطبيق</button>
-      </div>
-    </div>
-  </div>
+  <div id="events-list"></div>
 </div>
 
 <script>
@@ -225,11 +241,9 @@ body { padding: 16px; }
   'use strict';
   const $ = id => document.getElementById(id);
   const eventsList = $('events-list');
-  const recentEvents = $('recent-events');
   let allEvents = [];
-  let filters = { level: null, category: null, source: null, search: null };
+  let filters = { level: null };
   let paused = false;
-  let autoScroll = true;
 
   function formatTime(ts) {
     const d = new Date(ts);
@@ -246,62 +260,55 @@ body { padding: 16px; }
 
   function renderEvent(ev) {
     const div = document.createElement('div');
-    div.className = 'event';
+    div.className = 'event-item';
     div.dataset.level = ev.level;
-    div.dataset.category = ev.category || '';
-    div.dataset.source = ev.source || '';
     div.innerHTML = `
       <div class="event-time">${formatTime(ev.ts)}</div>
       <div class="event-level ${ev.level}">${ev.level}</div>
-      <div class="event-source">${ev.source || ''}</div>
-      <div class="event-msg">
-        ${ev.message || ''}
-        ${ev.category ? `<span class="cat">[${ev.category}]</span>` : ''}
-        ${ev.data ? `<span class="data">${typeof ev.data === 'string' ? ev.data : JSON.stringify(ev.data, null, 2)}</span>` : ''}
-        ${ev.duration != null ? `<span class="cat" style="color:var(--cyan)">⏱ ${ev.duration}ms</span>` : ''}
-      </div>
+      <div class="event-msg">${ev.message || ''} ${ev.category ? `[${ev.category}]` : ''}</div>
     `;
     return div;
-  }
-
-  function applyFilters() {
-    eventsList.innerHTML = '';
-    let count = 0;
-    for (const ev of allEvents) {
-      if (filters.level && ev.level !== filters.level) continue;
-      if (filters.category && ev.category !== filters.category) continue;
-      if (filters.source && ev.source !== filters.source) continue;
-      if (filters.search) {
-        const s = filters.search.toLowerCase();
-        if (!ev.message.toLowerCase().includes(s) && !(ev.data && JSON.stringify(ev.data).toLowerCase().includes(s))) continue;
-      }
-      eventsList.appendChild(renderEvent(ev));
-      count++;
-    }
-    $('events-count').textContent = count + ' حدث';
-    if (autoScroll && eventsList.firstChild) {
-      eventsList.scrollTop = 0;
-    }
   }
 
   function addEvent(ev) {
     if (paused) return;
     allEvents.unshift(ev);
     if (allEvents.length > 500) allEvents.pop();
+    
     const node = renderEvent(ev);
     if (eventsList.firstChild) eventsList.insertBefore(node, eventsList.firstChild);
     else eventsList.appendChild(node);
-    while (eventsList.children.length > 200) eventsList.removeChild(eventsList.lastChild);
-    updateRecent(ev);
+    while (eventsList.children.length > 100) eventsList.removeChild(eventsList.lastChild);
+    
     $('events-count').textContent = allEvents.length + ' حدث';
+    updateNodeStatus(ev);
   }
 
-  function updateRecent(ev) {
-    const div = document.createElement('div');
-    div.style.cssText = 'padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05);';
-    div.innerHTML = `<span style="color:var(--muted)">${formatTime(ev.ts)}</span> <span style="color:${ev.level==='error'?'var(--red)':ev.level==='warn'?'var(--gold)':'var(--green)'}">●</span> ${ev.message}`;
-    recentEvents.insertBefore(div, recentEvents.firstChild);
-    while (recentEvents.children.length > 20) recentEvents.removeChild(recentEvents.lastChild);
+  function updateNodeStatus(ev) {
+    // Update flowchart nodes based on events
+    const nodeMap = {
+      'api': 'api',
+      'ai': 'ai',
+      'game': 'frontend',
+      'tiktok': 'tiktok',
+      'studio': 'studio',
+      'output': 'output'
+    };
+    const nodeId = nodeMap[ev.category];
+    if (nodeId) {
+      const node = document.querySelector(`[data-node="${nodeId}"] .node-rect`);
+      if (node) {
+        node.classList.remove('node-status-active', 'node-status-error', 'node-status-warn', 'node-status-idle');
+        if (ev.level === 'error') node.classList.add('node-status-error');
+        else if (ev.level === 'warn') node.classList.add('node-status-warn');
+        else node.classList.add('node-status-active');
+        
+        setTimeout(() => {
+          node.classList.remove('node-status-active', 'node-status-error', 'node-status-warn');
+          node.classList.add('node-status-idle');
+        }, 3000);
+      }
+    }
   }
 
   function updateStats(stats) {
@@ -334,7 +341,10 @@ body { padding: 16px; }
       if (!r.ok) return;
       const data = await r.json();
       allEvents = (data.events || []).reverse();
-      applyFilters();
+      for (const ev of allEvents) {
+        const node = renderEvent(ev);
+        eventsList.appendChild(node);
+      }
       if (data.stats) updateStats(data.stats);
     } catch (e) {}
   }
@@ -344,14 +354,10 @@ body { padding: 16px; }
   $('btn-info').onclick = () => { filters.level = 'info'; setActive('btn-info'); applyFilters(); };
   $('btn-warn').onclick = () => { filters.level = 'warn'; setActive('btn-warn'); applyFilters(); };
   $('btn-error').onclick = () => { filters.level = 'error'; setActive('btn-error'); applyFilters(); };
-  $('filter-category').onchange = (e) => { filters.category = e.target.value || null; applyFilters(); };
-  $('filter-source').onchange = (e) => { filters.source = e.target.value || null; applyFilters(); };
-  $('search').oninput = (e) => { filters.search = e.target.value || null; applyFilters(); };
-  $('auto-scroll').onchange = (e) => { autoScroll = e.target.checked; };
   $('btn-pause').onclick = () => { paused = !paused; $('btn-pause').textContent = paused ? '▶️ استئناف' : '⏸️ إيقاف'; };
   $('btn-clear').onclick = async () => {
     await fetch('/api/logger/clear', { method: 'POST' });
-    allEvents = []; eventsList.innerHTML = ''; recentEvents.innerHTML = '';
+    allEvents = []; eventsList.innerHTML = '';
     $('events-count').textContent = '0 حدث';
   };
   $('btn-export').onclick = () => {
@@ -361,20 +367,6 @@ body { padding: 16px; }
     a.href = url; a.download = `logger-${Date.now()}.json`; a.click();
     URL.revokeObjectURL(url);
   };
-  $('btn-test').onclick = async () => {
-    await fetch('/api/logger/ingest', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ events: [{ level: 'info', category: 'test', message: 'اختبار من صفحة Logger', data: { ts: Date.now() } }] })
-    });
-  };
-  $('btn-test-error').onclick = async () => {
-    await fetch('/api/logger/ingest', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ events: [{ level: 'error', category: 'test', message: 'خطأ تجريبي', data: { code: 500 } }] })
-    });
-  };
   $('btn-back').onclick = () => { window.location.href = '/'; };
 
   function setActive(id) {
@@ -382,28 +374,17 @@ body { padding: 16px; }
     $(id).classList.add('active');
   }
 
+  function applyFilters() {
+    eventsList.innerHTML = '';
+    for (const ev of allEvents) {
+      if (filters.level && ev.level !== filters.level) continue;
+      eventsList.appendChild(renderEvent(ev));
+    }
+  }
+
   loadInitial();
   connectSSE();
 })();
 </script>
-
-<!-- ═══ LOGGER TOGGLE (auto-injected) ═══ -->
-<button id="loggerToggleBtn" aria-label="فتح Visual Logger"
-  style="position:fixed;bottom:78px;left:14px;z-index:9999;width:46px;height:46px;
-  border-radius:50%;border:1px solid rgba(200,255,81,.55);
-  background:rgba(8,10,24,.92);color:#c8ff51;font-size:19px;cursor:pointer;
-  box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 18px rgba(200,255,81,.18);
-  backdrop-filter:blur(10px);display:grid;place-items:center;">🔍</button>
-<script src="/logger/logger-client.js"></script>
-<script>
-(function(){
-  var btn=document.getElementById('loggerToggleBtn');
-  if(!btn)return;
-  btn.addEventListener('click',function(){
-    window.open('/logger','_blank','width=1400,height=900');
-  });
-})();
-</script>
-
 </body>
 </html>

@@ -192,23 +192,30 @@ document.getElementById('loggerToggle')?.addEventListener('click', () => {
 });
 </script>
 
-<script src="/logger/logger-client.js"></script>
 
-<!-- ═══ LOGGER TOGGLE (auto-injected) ═══ -->
-<button id="loggerToggleBtn" aria-label="فتح Visual Logger"
-  style="position:fixed;bottom:78px;left:14px;z-index:9999;width:46px;height:46px;
-  border-radius:50%;border:1px solid rgba(200,255,81,.55);
-  background:rgba(8,10,24,.92);color:#c8ff51;font-size:19px;cursor:pointer;
-  box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 18px rgba(200,255,81,.18);
-  backdrop-filter:blur(10px);display:grid;place-items:center;">🔍</button>
+
+
+<!-- ═══ BOTTOM DOCK: Theme + Logger ═══ -->
+<div id="bottomDock" style="position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:9998;display:flex;gap:10px;padding:8px 12px;border:1px solid rgba(200,255,81,.35);border-radius:999px;background:rgba(8,10,24,.92);backdrop-filter:blur(14px);box-shadow:0 8px 28px rgba(0,0,0,.5);">
+  <button id="themeToggleDock" type="button" aria-label="تغيير الثيم" style="width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,211,110,.45);background:rgba(255,211,110,.08);color:#ffd36e;font-size:20px;cursor:pointer;display:grid;place-items:center;transition:all .2s;">🌙</button>
+  <button id="loggerToggleDock" type="button" aria-label="Visual Logger" style="width:44px;height:44px;border-radius:50%;border:1px solid rgba(200,255,81,.5);background:rgba(200,255,81,.08);color:#c8ff51;font-size:20px;cursor:pointer;display:grid;place-items:center;transition:all .2s;">🔍</button>
+</div>
 <script src="/logger/logger-client.js"></script>
 <script>
 (function(){
-  var btn=document.getElementById('loggerToggleBtn');
-  if(!btn)return;
-  btn.addEventListener('click',function(){
-    window.open('/logger','_blank','width=1400,height=900');
-  });
+  var loggerBtn = document.getElementById('loggerToggleDock');
+  if (loggerBtn) loggerBtn.addEventListener('click', function(){ window.open('/logger','_blank','width=1400,height=900'); });
+  var themeBtn = document.getElementById('themeToggleDock');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function(){
+      var current = document.documentElement.getAttribute('data-theme');
+      var next = current === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next === 'dark' ? '' : 'light');
+      themeBtn.textContent = next === 'light' ? '☀️' : '🌙';
+      try { localStorage.setItem('wcq_theme', next); } catch(e){}
+    });
+    try { var saved = localStorage.getItem('wcq_theme'); if (saved === 'light') { document.documentElement.setAttribute('data-theme','light'); themeBtn.textContent = '☀️'; } } catch(e){}
+  }
 })();
 </script>
 
