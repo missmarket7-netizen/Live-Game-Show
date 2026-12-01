@@ -1836,7 +1836,8 @@ function connectLiveStream() {
     if (parsedMsg.type === 'hello' || parsedMsg.type === 'status') updateRaceConnection(parsedMsg.payload);
     else if (parsedMsg.type === 'follow') showFollowWelcome(parsedMsg.payload.name, parsedMsg.payload.avatar, parsedMsg.payload.uniqueId);
     else if (parsedMsg.type === 'gift') receiveLiveGiftForRace(parsedMsg.payload);
-    else if (parsedMsg.type === 'audience-join' && parsedMsg.payload && typeof window.addAudienceParticipant === 'function') window.addAudienceParticipant(parsedMsg.payload.team, parsedMsg.payload.name, parsedMsg.payload.source);
+    else if (parsedMsg.type === 'chat' && parsedMsg.payload && typeof window.receiveAudienceChat === 'function') window.receiveAudienceChat({ name: parsedMsg.payload.name || parsedMsg.payload.nickname || '', uniqueId: parsedMsg.payload.uniqueId || parsedMsg.payload.userId || '', comment: parsedMsg.payload.comment || parsedMsg.payload.message || '' });
+    else if (parsedMsg.type === 'audience-join' && parsedMsg.payload && typeof window.addAudienceParticipant === 'function') window.addAudienceParticipant(parsedMsg.payload.team, parsedMsg.payload.name, parsedMsg.payload.source, { uniqueId: parsedMsg.payload.uniqueId || parsedMsg.payload.userId || '', avatar: parsedMsg.payload.avatar || '' });
     else if (parsedMsg.type === 'community') communityBurst(parsedMsg.payload.name, parsedMsg.payload.avatar, parsedMsg.payload.uniqueId, parsedMsg.payload.gift, parsedMsg.payload.count);
   };
 }
