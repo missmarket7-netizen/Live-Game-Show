@@ -313,7 +313,9 @@ document.getElementById('loggerToggle')?.addEventListener('click', () => {
 
 <script src="/logger/logger-client.js"></script>
 
-<!-- ═══ BOTTOM ACTION BAR — Unified Controls (Production v2) ═══ -->
+
+
+<!-- ═══ BOTTOM ACTION BAR — Unified Controls (Production v3) ═══ -->
 <div id="bottomActionBar" role="toolbar" aria-label="أدوات التحكم">
   <button id="soundToggleBar" type="button" aria-label="تفعيل/إيقاف الصوت" title="الصوت">🔊</button>
   <button id="themeToggleBar" type="button" aria-label="تغيير الثيم" title="الثيم">🌙</button>
@@ -327,7 +329,7 @@ document.getElementById('loggerToggle')?.addEventListener('click', () => {
   var loggerBtn = document.getElementById('loggerToggleBar');
   if (loggerBtn) {
     loggerBtn.addEventListener('click', function(){ window.open('/logger','_blank','width=1400,height=900'); });
-    loggerBtn.addEventListener('mouseenter', function(){ this.style.transform = 'scale(1.1)'; });
+    loggerBtn.addEventListener('mouseenter', function(){ this.style.transform = 'scale(1.12)'; });
     loggerBtn.addEventListener('mouseleave', function(){ this.style.transform = 'scale(1)'; });
   }
   // Theme
@@ -340,11 +342,11 @@ document.getElementById('loggerToggle')?.addEventListener('click', () => {
       this.textContent = next === 'light' ? '☀️' : '🌙';
       try { localStorage.setItem('wcq_theme', next); } catch(e){}
     });
-    themeBtn.addEventListener('mouseenter', function(){ this.style.transform = 'scale(1.1)'; });
+    themeBtn.addEventListener('mouseenter', function(){ this.style.transform = 'scale(1.12)'; });
     themeBtn.addEventListener('mouseleave', function(){ this.style.transform = 'scale(1)'; });
     try { var saved = localStorage.getItem('wcq_theme'); if (saved === 'light') { document.documentElement.setAttribute('data-theme','light'); themeBtn.textContent = '☀️'; } } catch(e){}
   }
-  // Sound
+  // Sound — يتزامن مع زر المؤثرات الموجود في اللعبة
   var soundBtn = document.getElementById('soundToggleBar');
   if (soundBtn) {
     var soundEnabled = false;
@@ -356,8 +358,13 @@ document.getElementById('loggerToggle')?.addEventListener('click', () => {
       try { localStorage.setItem('lgs_sound_v6', String(soundEnabled)); } catch(e){}
       if (typeof window.toggleSound === 'function') window.toggleSound();
       if (typeof window.state !== 'undefined') { window.state.soundEnabled = soundEnabled; }
+      // مزامنة مع زر setupSoundBtn إن وجد
+      var setupBtn = document.getElementById('setupSoundBtn');
+      if (setupBtn) setupBtn.textContent = soundEnabled ? '◉' : '○';
+      var gameBtn = document.getElementById('soundToggle');
+      if (gameBtn) gameBtn.textContent = soundEnabled ? '◉' : '○';
     });
-    soundBtn.addEventListener('mouseenter', function(){ this.style.transform = 'scale(1.1)'; });
+    soundBtn.addEventListener('mouseenter', function(){ this.style.transform = 'scale(1.12)'; });
     soundBtn.addEventListener('mouseleave', function(){ this.style.transform = 'scale(1)'; });
   }
 })();
