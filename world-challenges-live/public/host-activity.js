@@ -1,3 +1,7 @@
+
+// ═══ LOGGER INTEGRATION ═══
+window.__LOGGER_PAGE__ = 'host-activity';
+
 (function(){
   'use strict';
   var q = function(s){ return document.querySelector(s); };
@@ -6,15 +10,33 @@
 
   /* 1+6) دخول السؤال + بدء العداد تلقائياً لكل سؤال (الأول والجولات التالية) */
   var _render = window.renderQuestion;
-  window.renderQuestion = function(){ var r = _render.apply(this, arguments); replay(card(), 'enter', 420); if (window.startTimer) startTimer(); return r; };
+  window.renderQuestion = function(){ 
+  if (window.__Logger) window.__Logger.info('host', 'دخول السؤال مع أنيميشن');
+  var r = _render.apply(this, arguments); 
+  replay(card(), 'enter', 420); 
+  if (window.startTimer) startTimer(); 
+  return r; 
+};
 
   /* 2) نبضة بدء العداد */
   var _startTimer = window.startTimer;
-  window.startTimer = function(){ var was = (state && state.isTimerRunning); var r = _startTimer.apply(this, arguments); if (!was && state && state.isTimerRunning) replay(q('.timer-ring'), 'start-pulse', 600); return r; };
+  window.startTimer = function(){ 
+  var was = (state && state.isTimerRunning); 
+  var r = _startTimer.apply(this, arguments); 
+  if (!was && state && state.isTimerRunning) {
+    if (window.__Logger) window.__Logger.info('host', 'نبضة بدء العداد');
+    replay(q('.timer-ring'), 'start-pulse', 600); 
+  }
+  return r; 
+};
 
   /* 4+نبضة الاختيار) تأخير الكشف 140ms لتظهر نبضة selected ثم الكشف بأنيميشن */
   var _reveal = window.revealAnswer;
-  window.revealAnswer = function(){ var a = arguments, s = this; setTimeout(function(){ _reveal.apply(s, a); replay(q('.answer-reveal'), 'reveal-anim', 460); }, 140); };
+  window.revealAnswer = function(){ 
+  if (window.__Logger) window.__Logger.info('host', 'كشف الإجابة مع أنيميشن');
+  var a = arguments, s = this; 
+  setTimeout(function(){ _reveal.apply(s, a); replay(q('.answer-reveal'), 'reveal-anim', 460); }, 140); 
+};
 
   /* 5) نبضة نقاط للفريق المتغيّر فقط */
   var pulseTeam = function(team){ replay(q(team === 'girls' ? '.team-score-girls' : '.team-score-boys'), 'pulse', 560); };

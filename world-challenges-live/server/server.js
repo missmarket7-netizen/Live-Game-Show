@@ -5,6 +5,9 @@ import path from "node:path";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { attachLiveRoutes } from "./live-connector.js";
+
+import { loggerService, createLoggerMiddleware, trackAI, trackEvent } from "./logger/logger-middleware.js";
+
 import { createClient } from "@libsql/client";
 import { protectOperatorApiWrites, requireOperatorWrite } from "./operator-auth.js";
 import { operatorApiWriteRateLimiter, operatorVerifyRateLimiter } from "./operator-rate-limit.js";
@@ -1136,6 +1139,36 @@ app.post("/api/cycle/reset", async (req, res) => {
   } catch (e) { return res.status(500).json({ error: "فشل تصفير الدورة", details: e.message }); }
 });
 installNoRepeatEngine(app);
+
+// ═══ LOGGER ROUTES ═══
+app.get("/api/logger/stream", (req, res) => loggerService.addSSEClient(res));
+app.get("/api/logger/events", (req, res) => {
+  res.set("Cache-Control", "no-store");
+  const filters = {
+    level: req.query.level,
+    category: req.query.category,
+    source: req.query.source,
+    search: req.query.search,
+    limit: Number(req.query.limit) || 100
+  };
+  res.json({ events: loggerService.getEvents(filters), stats: loggerService.getStats() });
+});
+app.post("/api/logger/ingest", (req, res) => {
+  const events = Array.isArray(req.body?.events) ? req.body.events : [];
+  const page = req.body?.page || "unknown";
+  for (const ev of events) {
+    loggerService.log({ ...ev, source: ev.source || "frontend", page });
+  }
+  res.json({ ok: true, count: events.length });
+});
+app.post("/api/logger/clear", (req, res) => {
+  loggerService.clear();
+  res.json({ ok: true });
+});
+app.get("/logger", (req, res) => {
+  res.sendFile(path.join(__dirname, "../public/logger.html"));
+});
+
 app.use(express.static(staticRoot, {
   extensions: ["html"],
   immutable: false,

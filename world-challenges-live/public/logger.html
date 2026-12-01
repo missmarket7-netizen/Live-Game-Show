@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visual Logger — عالم التحديات</title>
+<style>
+:root {
+  --bg: #05060d;
+  --panel: rgba(18, 25, 49, 0.96);
+  --border: rgba(200, 255, 81, 0.28);
+  --text: #f6f7ff;
+  --muted: #9298bf;
+  --lime: #c8ff51;
+  --pink: #ff4f9a;
+  --cyan: #35e6f7;
+  --gold: #ffd36e;
+  --red: #ff6d88;
+  --green: #64ecad;
+  --font: 'Cairo', sans-serif;
+  --mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100vh; background: var(--bg); color: var(--text); font-family: var(--font); }
+body { padding: 16px; }
+
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px; border: 1px solid var(--border); border-radius: 14px;
+  background: var(--panel); backdrop-filter: blur(14px);
+  margin-bottom: 14px; flex-wrap: wrap; gap: 10px;
+}
+.header h1 { font-size: 18px; color: var(--lime); letter-spacing: -0.02em; }
+.header h1 span { color: var(--gold); font-size: 11px; margin-right: 8px; }
+
+.stats {
+  display: flex; gap: 14px; flex-wrap: wrap;
+}
+.stat {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 6px 12px; border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px; background: rgba(0,0,0,0.3);
+  min-width: 70px;
+}
+.stat b { font-size: 18px; color: var(--lime); font-family: var(--mono); }
+.stat small { font-size: 9px; color: var(--muted); margin-top: 2px; }
+.stat.error b { color: var(--red); }
+.stat.ai b { color: var(--cyan); }
+.stat.api b { color: var(--gold); }
+
+.controls {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;
+}
+.controls button, .controls select, .controls input {
+  padding: 8px 12px; border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 9px; background: rgba(255,255,255,0.05);
+  color: var(--text); font-family: var(--font); font-size: 12px;
+  cursor: pointer; transition: all 0.2s;
+}
+.controls button:hover { border-color: var(--lime); background: rgba(200,255,81,0.1); }
+.controls button.active { border-color: var(--lime); background: rgba(200,255,81,0.18); color: var(--lime); }
+.controls input { min-width: 200px; cursor: text; }
+.controls input:focus { outline: 2px solid var(--lime); }
+
+.main {
+  display: grid; grid-template-columns: 1fr 320px; gap: 14px;
+}
+@media (max-width: 900px) { .main { grid-template-columns: 1fr; } }
+
+.events-panel {
+  border: 1px solid var(--border); border-radius: 14px;
+  background: var(--panel); backdrop-filter: blur(14px);
+  max-height: calc(100vh - 220px); overflow: auto;
+}
+.events-header {
+  position: sticky; top: 0; z-index: 10;
+  padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.08);
+  background: var(--panel); display: flex; justify-content: space-between;
+  align-items: center;
+}
+.events-header b { color: var(--lime); font-size: 12px; }
+
+.event {
+  padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.05);
+  display: grid; grid-template-columns: 70px 70px 90px 1fr; gap: 10px;
+  align-items: start; font-size: 11px; transition: background 0.15s;
+}
+.event:hover { background: rgba(200,255,81,0.04); }
+.event:last-child { border-bottom: 0; }
+
+.event-time { color: var(--muted); font-family: var(--mono); font-size: 10px; }
+.event-level {
+  padding: 2px 6px; border-radius: 5px; font-size: 9px; font-weight: 800;
+  text-align: center; text-transform: uppercase;
+}
+.event-level.info { background: rgba(100,236,173,0.15); color: var(--green); }
+.event-level.warn { background: rgba(255,211,110,0.15); color: var(--gold); }
+.event-level.error { background: rgba(255,109,136,0.15); color: var(--red); }
+
+.event-source { color: var(--cyan); font-size: 10px; font-family: var(--mono); }
+.event-msg { color: var(--text); line-height: 1.5; word-break: break-word; }
+.event-msg .cat { color: var(--gold); font-size: 9px; margin-left: 6px; }
+.event-msg .data { display: block; margin-top: 4px; padding: 6px 8px; background: rgba(0,0,0,0.3); border-radius: 6px; font-family: var(--mono); font-size: 10px; color: var(--muted); max-height: 120px; overflow: auto; white-space: pre-wrap; }
+
+.sidebar {
+  display: flex; flex-direction: column; gap: 14px;
+}
+.panel {
+  border: 1px solid var(--border); border-radius: 14px;
+  background: var(--panel); backdrop-filter: blur(14px);
+  padding: 14px;
+}
+.panel h3 { color: var(--lime); font-size: 13px; margin-bottom: 10px; }
+
+.flow-node {
+  padding: 8px 10px; margin-bottom: 6px; border-radius: 8px;
+  background: rgba(0,0,0,0.3); border-right: 3px solid var(--lime);
+  font-size: 11px;
+}
+.flow-node.error { border-right-color: var(--red); }
+.flow-node b { color: var(--gold); }
+
+.empty { padding: 40px 20px; text-align: center; color: var(--muted); }
+.empty b { display: block; color: var(--lime); font-size: 14px; margin-bottom: 6px; }
+
+.toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+  padding: 10px 18px; border: 1px solid var(--lime); border-radius: 10px;
+  background: var(--panel); color: var(--lime); font-size: 12px;
+  z-index: 9999; animation: toastIn 0.3s ease;
+}
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 20px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+::-webkit-scrollbar-thumb { background: rgba(200,255,81,0.3); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(200,255,81,0.5); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🔍 Visual Logger <span>عالم التحديات — Production v1</span></h1>
+  <div class="stats">
+    <div class="stat"><b id="stat-total">0</b><small>إجمالي</small></div>
+    <div class="stat error"><b id="stat-errors">0</b><small>أخطاء</small></div>
+    <div class="stat ai"><b id="stat-ai">0</b><small>AI</small></div>
+    <div class="stat api"><b id="stat-api">0</b><small>API</small></div>
+    <div class="stat"><b id="stat-sse">0</b><small>SSE</small></div>
+    <div class="stat"><b id="stat-uptime">0s</b><small>Uptime</small></div>
+  </div>
+</div>
+
+<div class="controls">
+  <button id="btn-all" class="active">الكل</button>
+  <button id="btn-info">معلومات</button>
+  <button id="btn-warn">تحذيرات</button>
+  <button id="btn-error">أخطاء</button>
+  <select id="filter-category">
+    <option value="">كل الفئات</option>
+    <option value="api">API</option>
+    <option value="ai">AI</option>
+    <option value="game">اللعبة</option>
+    <option value="sound">أصوات</option>
+    <option value="gift">هدايا</option>
+    <option value="timer">مؤقت</option>
+    <option value="tiktok">TikTok</option>
+    <option value="studio">استوديو</option>
+    <option value="output">Output</option>
+  </select>
+  <select id="filter-source">
+    <option value="">كل المصادر</option>
+    <option value="frontend">Frontend</option>
+    <option value="backend">Backend</option>
+    <option value="http">HTTP</option>
+    <option value="ai">AI</option>
+  </select>
+  <input type="text" id="search" placeholder="🔎 بحث في الرسائل...">
+  <button id="btn-clear">🗑️ مسح</button>
+  <button id="btn-export">📥 تصدير</button>
+  <button id="btn-pause">⏸️ إيقاف</button>
+</div>
+
+<div class="main">
+  <div class="events-panel">
+    <div class="events-header">
+      <b id="events-count">0 حدث</b>
+      <label style="font-size:11px;color:var(--muted);"><input type="checkbox" id="auto-scroll" checked> تمرير تلقائي</label>
+    </div>
+    <div id="events-list"></div>
+  </div>
+
+  <div class="sidebar">
+    <div class="panel">
+      <h3>🌊 تدفق البيانات</h3>
+      <div id="flow-map">
+        <div class="flow-node"><b>Frontend</b> → /api/questions</div>
+        <div class="flow-node"><b>Backend</b> → بنك + AI</div>
+        <div class="flow-node"><b>AI</b> → Gemini/Groq/OpenRouter</div>
+        <div class="flow-node"><b>Backend</b> → /api/output-snapshot</div>
+        <div class="flow-node"><b>Output</b> → عرض اللقطة</div>
+        <div class="flow-node"><b>Studio</b> → عرض المشهد</div>
+        <div class="flow-node"><b>TikTok</b> → SSE → Bridge</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>📊 آخر الأحداث</h3>
+      <div id="recent-events" style="font-size:10px;color:var(--muted);max-height:200px;overflow:auto;"></div>
+    </div>
+
+    <div class="panel">
+      <h3>⚙️ التحكم</h3>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <button id="btn-test" style="width:100%;">🧪 اختبار حدث</button>
+        <button id="btn-test-error" style="width:100%;border-color:var(--red);color:var(--red);">❌ اختبار خطأ</button>
+        <button id="btn-back" style="width:100%;border-color:var(--gold);color:var(--gold);">← العودة للتطبيق</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const eventsList = $('events-list');
+  const recentEvents = $('recent-events');
+  let allEvents = [];
+  let filters = { level: null, category: null, source: null, search: null };
+  let paused = false;
+  let autoScroll = true;
+
+  function formatTime(ts) {
+    const d = new Date(ts);
+    return d.toLocaleTimeString('ar-EG', { hour12: false }) + '.' + String(d.getMilliseconds()).padStart(3, '0');
+  }
+
+  function formatUptime(ms) {
+    const s = Math.floor(ms / 1000);
+    if (s < 60) return s + 's';
+    const m = Math.floor(s / 60);
+    if (m < 60) return m + 'm';
+    return Math.floor(m / 60) + 'h';
+  }
+
+  function renderEvent(ev) {
+    const div = document.createElement('div');
+    div.className = 'event';
+    div.dataset.level = ev.level;
+    div.dataset.category = ev.category || '';
+    div.dataset.source = ev.source || '';
+    div.innerHTML = `
+      <div class="event-time">${formatTime(ev.ts)}</div>
+      <div class="event-level ${ev.level}">${ev.level}</div>
+      <div class="event-source">${ev.source || ''}</div>
+      <div class="event-msg">
+        ${ev.message || ''}
+        ${ev.category ? `<span class="cat">[${ev.category}]</span>` : ''}
+        ${ev.data ? `<span class="data">${typeof ev.data === 'string' ? ev.data : JSON.stringify(ev.data, null, 2)}</span>` : ''}
+        ${ev.duration != null ? `<span class="cat" style="color:var(--cyan)">⏱ ${ev.duration}ms</span>` : ''}
+      </div>
+    `;
+    return div;
+  }
+
+  function applyFilters() {
+    eventsList.innerHTML = '';
+    let count = 0;
+    for (const ev of allEvents) {
+      if (filters.level && ev.level !== filters.level) continue;
+      if (filters.category && ev.category !== filters.category) continue;
+      if (filters.source && ev.source !== filters.source) continue;
+      if (filters.search) {
+        const s = filters.search.toLowerCase();
+        if (!ev.message.toLowerCase().includes(s) && !(ev.data && JSON.stringify(ev.data).toLowerCase().includes(s))) continue;
+      }
+      eventsList.appendChild(renderEvent(ev));
+      count++;
+    }
+    $('events-count').textContent = count + ' حدث';
+    if (autoScroll && eventsList.firstChild) {
+      eventsList.scrollTop = 0;
+    }
+  }
+
+  function addEvent(ev) {
+    if (paused) return;
+    allEvents.unshift(ev);
+    if (allEvents.length > 500) allEvents.pop();
+    const node = renderEvent(ev);
+    if (eventsList.firstChild) eventsList.insertBefore(node, eventsList.firstChild);
+    else eventsList.appendChild(node);
+    while (eventsList.children.length > 200) eventsList.removeChild(eventsList.lastChild);
+    updateRecent(ev);
+    $('events-count').textContent = allEvents.length + ' حدث';
+  }
+
+  function updateRecent(ev) {
+    const div = document.createElement('div');
+    div.style.cssText = 'padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05);';
+    div.innerHTML = `<span style="color:var(--muted)">${formatTime(ev.ts)}</span> <span style="color:${ev.level==='error'?'var(--red)':ev.level==='warn'?'var(--gold)':'var(--green)'}">●</span> ${ev.message}`;
+    recentEvents.insertBefore(div, recentEvents.firstChild);
+    while (recentEvents.children.length > 20) recentEvents.removeChild(recentEvents.lastChild);
+  }
+
+  function updateStats(stats) {
+    $('stat-total').textContent = stats.total || 0;
+    $('stat-errors').textContent = stats.errors || 0;
+    $('stat-ai').textContent = stats.aiCalls || 0;
+    $('stat-api').textContent = stats.apiCalls || 0;
+    $('stat-sse').textContent = stats.sseConnections || 0;
+    $('stat-uptime').textContent = formatUptime(stats.uptime || 0);
+  }
+
+  function connectSSE() {
+    const es = new EventSource('/api/logger/stream');
+    es.onmessage = (e) => {
+      try {
+        const msg = JSON.parse(e.data);
+        if (msg.type === 'hello') updateStats(msg.stats);
+        else if (msg.type === 'log') addEvent(msg.event);
+      } catch (err) {}
+    };
+    es.onerror = () => {
+      es.close();
+      setTimeout(connectSSE, 3000);
+    };
+  }
+
+  async function loadInitial() {
+    try {
+      const r = await fetch('/api/logger/events?limit=100');
+      if (!r.ok) return;
+      const data = await r.json();
+      allEvents = (data.events || []).reverse();
+      applyFilters();
+      if (data.stats) updateStats(data.stats);
+    } catch (e) {}
+  }
+
+  // Controls
+  $('btn-all').onclick = () => { filters.level = null; setActive('btn-all'); applyFilters(); };
+  $('btn-info').onclick = () => { filters.level = 'info'; setActive('btn-info'); applyFilters(); };
+  $('btn-warn').onclick = () => { filters.level = 'warn'; setActive('btn-warn'); applyFilters(); };
+  $('btn-error').onclick = () => { filters.level = 'error'; setActive('btn-error'); applyFilters(); };
+  $('filter-category').onchange = (e) => { filters.category = e.target.value || null; applyFilters(); };
+  $('filter-source').onchange = (e) => { filters.source = e.target.value || null; applyFilters(); };
+  $('search').oninput = (e) => { filters.search = e.target.value || null; applyFilters(); };
+  $('auto-scroll').onchange = (e) => { autoScroll = e.target.checked; };
+  $('btn-pause').onclick = () => { paused = !paused; $('btn-pause').textContent = paused ? '▶️ استئناف' : '⏸️ إيقاف'; };
+  $('btn-clear').onclick = async () => {
+    await fetch('/api/logger/clear', { method: 'POST' });
+    allEvents = []; eventsList.innerHTML = ''; recentEvents.innerHTML = '';
+    $('events-count').textContent = '0 حدث';
+  };
+  $('btn-export').onclick = () => {
+    const blob = new Blob([JSON.stringify(allEvents, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `logger-${Date.now()}.json`; a.click();
+    URL.revokeObjectURL(url);
+  };
+  $('btn-test').onclick = async () => {
+    await fetch('/api/logger/ingest', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ events: [{ level: 'info', category: 'test', message: 'اختبار من صفحة Logger', data: { ts: Date.now() } }] })
+    });
+  };
+  $('btn-test-error').onclick = async () => {
+    await fetch('/api/logger/ingest', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ events: [{ level: 'error', category: 'test', message: 'خطأ تجريبي', data: { code: 500 } }] })
+    });
+  };
+  $('btn-back').onclick = () => { window.location.href = '/'; };
+
+  function setActive(id) {
+    ['btn-all', 'btn-info', 'btn-warn', 'btn-error'].forEach(b => $(b).classList.remove('active'));
+    $(id).classList.add('active');
+  }
+
+  loadInitial();
+  connectSSE();
+})();
+</script>
+
+<!-- ═══ LOGGER TOGGLE (auto-injected) ═══ -->
+<button id="loggerToggleBtn" aria-label="فتح Visual Logger"
+  style="position:fixed;bottom:78px;left:14px;z-index:9999;width:46px;height:46px;
+  border-radius:50%;border:1px solid rgba(200,255,81,.55);
+  background:rgba(8,10,24,.92);color:#c8ff51;font-size:19px;cursor:pointer;
+  box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 18px rgba(200,255,81,.18);
+  backdrop-filter:blur(10px);display:grid;place-items:center;">🔍</button>
+<script src="/logger/logger-client.js"></script>
+<script>
+(function(){
+  var btn=document.getElementById('loggerToggleBtn');
+  if(!btn)return;
+  btn.addEventListener('click',function(){
+    window.open('/logger','_blank','width=1400,height=900');
+  });
+})();
+</script>
+
+</body>
+</html>

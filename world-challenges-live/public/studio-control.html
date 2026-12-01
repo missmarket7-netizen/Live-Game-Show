@@ -83,5 +83,34 @@
     </div>
     <footer class="control-footer"><span>اللعبة الحالية ما زالت مصدر السؤال والنتيجة.</span><span>الانتقال إلى البث الحي يبقى بقرار المخرج.</span></footer>
   </main>
+
+<!-- ═══ LOGGER BUTTON ═══ -->
+<button id="loggerToggle" style="position:fixed;bottom:20px;left:20px;z-index:9998;width:50px;height:50px;border-radius:50%;border:1px solid rgba(200,255,81,0.5);background:rgba(8,10,28,0.95);color:#c8ff51;font-size:20px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,0.5);backdrop-filter:blur(10px);" title="Visual Logger">🔍</button>
+<script>
+document.getElementById('loggerToggle')?.addEventListener('click', () => {
+  window.open('/logger', '_blank', 'width=1400,height=900');
+});
+</script>
+
+<script src="/logger/logger-client.js"></script>
+
+<!-- ═══ LOGGER TOGGLE (auto-injected) ═══ -->
+<button id="loggerToggleBtn" aria-label="فتح Visual Logger"
+  style="position:fixed;bottom:78px;left:14px;z-index:9999;width:46px;height:46px;
+  border-radius:50%;border:1px solid rgba(200,255,81,.55);
+  background:rgba(8,10,24,.92);color:#c8ff51;font-size:19px;cursor:pointer;
+  box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 18px rgba(200,255,81,.18);
+  backdrop-filter:blur(10px);display:grid;place-items:center;">🔍</button>
+<script src="/logger/logger-client.js"></script>
+<script>
+(function(){
+  var btn=document.getElementById('loggerToggleBtn');
+  if(!btn)return;
+  btn.addEventListener('click',function(){
+    window.open('/logger','_blank','width=1400,height=900');
+  });
+})();
+</script>
+
 </body>
 </html>

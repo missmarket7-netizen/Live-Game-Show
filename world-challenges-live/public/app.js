@@ -1,3 +1,23 @@
+
+// ═══ LOGGER INTEGRATION ═══
+window.__LOGGER_PAGE__ = 'main';
+(function initLogger() {
+  if (!window.__Logger) return;
+  const L = window.__Logger;
+  const origFetch = window.fetch;
+  window.fetch = function(...args) {
+    const url = typeof args[0] === 'string' ? args[0] : args[0]?.url || '';
+    const start = Date.now();
+    return origFetch.apply(this, args).then(res => {
+      L.info('api', `${args[1]?.method || 'GET'} ${url} → ${res.status}`, { url, status: res.status, duration: Date.now() - start });
+      return res;
+    }).catch(err => {
+      L.error('api', `Fetch failed: ${url}`, { url, error: err.message });
+      throw err;
+    });
+  };
+})();
+
 /* ═══ عالم التحديات — Clean Production Build v18 ═══ */
 const state = {
   mode: 'single', questions: [], fullShowRounds: [], currentRoundIndex: 0, currentIndex: 0,
@@ -671,6 +691,7 @@ function stopTimer() {
 }
 
 function startTimer() {
+  if (window.__Logger) window.__Logger.info('timer', 'بدء المؤقت', { duration: state.timerDuration });
   if (state.isTimerRunning || state.isRevealed) return;
   state.isTimerRunning = true;
   $('startTimerBtn').disabled = true;
@@ -762,6 +783,10 @@ function questionAnswer(q) {
 }
 /* ═══ عرض السؤال والإجابة المخفية ═══ */
 function renderQuestion() {
+  if (window.__Logger) {
+    const q = state.questions[state.currentIndex];
+    window.__Logger.info('game', `عرض السؤال ${state.currentIndex + 1}`, { category: q?.category, index: state.currentIndex + 1 });
+  }
   const q = state.questions[state.currentIndex];
   if (!q) return;
   stopTimer();
@@ -802,6 +827,7 @@ function renderQuestion() {
 }
 
 function revealAnswer() {
+  if (window.__Logger) window.__Logger.info('game', 'كشف الإجابة', { questionIndex: state.currentIndex });
   if (state.isRevealed) return;
   const q = state.questions[state.currentIndex];
   if (!q) return;
@@ -824,6 +850,7 @@ function closeGiftBanner() {
 }
 
 function selectGift(gift) {
+  if (window.__Logger) window.__Logger.info('gift', `اختيار هدية: ${gift}`, { gift });
   state.activeGift = gift;
   $$('.gift-button').forEach((b) => b.classList.toggle('is-active', b.dataset.gift === gift));
   if (gift === 'galaxy' || gift === 'wheel' || gift === 'heart' || gift === 'donut' || gift === 'corgi') {
@@ -1024,6 +1051,7 @@ window.WCQ_AUDIO = {
 
 /* ═══ إنهاء الجولة مع دعم X2 ═══ */
 function finishRound() {
+  if (window.__Logger) window.__Logger.info('game', 'إنهاء الجولة', { girls: state.girlsScore, boys: state.boysScore });
   stopTimer();
   const card = document.querySelector('.question-card');
   if (card) {
@@ -1564,6 +1592,7 @@ async function bankSingleRound() {
   const bankCnt = Math.max(3, Math.min(30, Number($('count').value) || 10));
   $('count').value = bankCnt;
   showLoading('نجهز الأسئلة من البنك...');
+  if (window.__Logger) window.__Logger.info('game', 'جاري التحميل من البنك');
   try {
     const pulledQs = await fetchQuestions({ category: bankCat, difficulty: bankDiff, count: bankCnt });
     if (pulledQs.length > 0) {

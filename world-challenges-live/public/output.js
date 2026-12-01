@@ -1,3 +1,7 @@
+
+// ═══ LOGGER INTEGRATION ═══
+window.__LOGGER_PAGE__ = 'output';
+
 (() => {
   'use strict';
 
@@ -78,6 +82,7 @@
   }
 
   function acceptSnapshot(raw, source, sourceUpdatedAt) {
+  if (window.__Logger) window.__Logger.info('output', `استلام لقطة من ${source}`, { source, sentAt: raw?.sentAt });
     const snapshot = normalizeSnapshot(raw);
     if (!snapshot) return;
     if (lastSnapshot && snapshot.sentAt < lastSnapshot.sentAt) return;
@@ -99,6 +104,7 @@
   }
 
   async function pollIndependentSnapshot() {
+  if (window.__Logger) window.__Logger.info('output', 'استطلاع اللقطة المستقلة');
     try {
       const response = await fetch('/api/output-snapshot', { cache: 'no-store', headers: { Accept: 'application/json' } });
       if (!response.ok) return;

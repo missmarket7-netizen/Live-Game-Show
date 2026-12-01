@@ -1,3 +1,7 @@
+
+// ═══ LOGGER INTEGRATION ═══
+window.__LOGGER_PAGE__ = 'live-bridge';
+
 /* ═══ LIVE_GAME_BRIDGE_V1 — جسر أحداث TikTok → اللعبة (مجاني 100%，طبقة إضافية فقط) ═══ */
 (function () {
 'use strict';
@@ -97,6 +101,7 @@ function enqueue(effect, p) {
 
 /* ── معالجات الأحداث ── */
 function onGift(p) {
+  if (window.__Logger) window.__Logger.info('tiktok', `هدية TikTok: ${p?.gift}`, { gift: p?.gift, sender: p?.name });
   var effect = GIFT_EFFECTS[norm(p.gift || p.giftKey || '')];
   if (!effect || CFG.mode === 'off') return;
   var team = teamOf(p);
@@ -104,6 +109,7 @@ function onGift(p) {
   enqueue(effect, p);
 }
 function onChat(p) {
+  if (window.__Logger) window.__Logger.info('tiktok', 'رسالة شات', { sender: p?.name, comment: p?.comment });
   if (!CFG.chatAnswers) return;
   var s = st(); if (!s || !gameVisible() || s.isRevealed) return;
   var q = s.questions && s.questions[s.currentIndex]; if (!q) return;
@@ -126,13 +132,18 @@ function onChat(p) {
   sound('correct', 0.5);
 }
 function onLike(p) {
+  if (window.__Logger) window.__Logger.info('tiktok', 'إعجاب', { count: p?.count });
   likeTotal += Number(p.count) || 1;
   if (likeTotal - likeMark >= CFG.likeStep) {
     likeMark = Math.floor(likeTotal / CFG.likeStep) * CFG.likeStep;
     confetti(); toast('🔥 ' + likeTotal + ' إعجاب — الجمهور يشعل اللايف!', 'LIKES'); sound('cheer', 0.5);
   }
 }
-function onStatus(d) { statusInfo = d || statusInfo; renderPanelStatus(); }
+function onStatus(d) { 
+  statusInfo = d || statusInfo; 
+  if (window.__Logger) window.__Logger.info('tiktok', 'حالة TikTok', { connected: d?.connected });
+  renderPanelStatus(); 
+}
 
 /* ── اللوحة ── */
 function panel() { var p = document.getElementById('liveBridgePanel'); if (!p) { p = document.createElement('div'); p.id = 'liveBridgePanel'; document.body.appendChild(p); } return p; }

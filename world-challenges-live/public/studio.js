@@ -1,3 +1,7 @@
+
+// ═══ LOGGER INTEGRATION ═══
+window.__LOGGER_PAGE__ = 'studio';
+
 (() => {
   'use strict';
 
@@ -194,6 +198,7 @@
   }
 
   function acceptGame(event) {
+  if (window.__Logger) window.__Logger.info('studio', 'استلام لقطة اللعبة', { channel: 'wcq-output-v1' });
     const message = event && event.data;
     if (!message || message.channel !== GAME_CHANNEL || message.type !== 'snapshot') return;
     const snapshotBuilder = window.WCQOutputSnapshot;
@@ -215,6 +220,7 @@
   }
 
   function acceptDirectorState(raw, sentAtValue) {
+  if (window.__Logger) window.__Logger.info('studio', 'استلام حالة المخرج', { sentAt: sentAtValue });
     const payload = raw && typeof raw === 'object' && raw.state && typeof raw.state === 'object' ? raw : null;
     const state = payload ? payload.state : raw;
     const sentAt = Number(payload ? payload.sentAt : sentAtValue) || 0;
@@ -224,6 +230,7 @@
   }
 
   async function pollServerGame() {
+  if (window.__Logger) window.__Logger.info('studio', 'استطلاع حالة اللعبة من الخادم');
     try {
       const response = await fetch('/api/output-snapshot', { cache: 'no-store' });
       if (response.status === 204) {
@@ -281,6 +288,7 @@
   }
 
   function showGift(payload) {
+  if (window.__Logger) window.__Logger.info('gift', 'هدية مباشرة في الاستوديو', { sender: payload?.name, gift: payload?.gift });
     if (!payload || typeof payload !== 'object') return;
     const sender = safeText(payload.name || payload.uniqueId || 'مشاهد كريم', 36);
     const gift = safeText(payload.gift || payload.giftKey || 'هدية', 28);
