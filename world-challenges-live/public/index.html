@@ -3,45 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>عالم التحديات — Live Game Show</title>
+<title>Soulsync Live Network — قدها · عالم التحديات · تحدي مارو</title>
 <link rel="icon" type="image/png" href="/images/logo.png">
 <link rel="manifest" href="/manifest.json?v=20261106">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=20261201-institutional-portal-v1">
+<link rel="stylesheet" href="/style.css?v=20261201-network-redesign-v2">
 <link rel="stylesheet" href="arena-extras.css?v=118" />
 </head>
 <body>
 <div class="app-shell">
 <section id="setupScreen" class="screen setup-screen">
-<div class="institutional-rail" aria-label="الهوية المؤسسية"><span class="powered-by">Powered by <b>Soulsync</b></span><span class="rail-divider"></span><span class="rail-partner"><img src="/images/qaddaha.png" alt="قدها"><b>قدها</b><small>شريك ترفيهي</small></span><span class="rail-partner"><img src="/images/mytwinlogo.png" alt="My Twin"><b>My Twin</b><small>شريك رقمي</small></span></div>
-<header class="topbar setup-topbar">
-<div class="brand-lockup"><img class="brand-mark" src="/images/logo.png" alt="عالم التحديات"><div><span class="eyebrow">LIVE GAME SHOW</span><strong>عالم التحديات</strong></div></div>
-<div class="sponsor-chip"><span>برعاية</span><b>قدها</b></div>
-<button data-operator-key-toggle class="icon-button operator-key-toggle" type="button" aria-label="مفتاح المشغّل" title="إعداد مفتاح المشغّل" aria-controls="operatorKeyPanel" aria-expanded="false">🔑</button>
-<button id="setupSoundBtn" class="icon-button" type="button" aria-label="الصوت">◉</button>
-</header>
-<section class="new-hero">
-<div class="hero-copy">
-<div class="signal-line"><i></i><b>قدها</b><span>LIVE BROADCAST / 01</span></div>
-<p class="hero-kicker">MARO PRESENTS / LIVE ENTERTAINMENT</p>
-<h1>مارو يقدم<br><span>عالم التحديات</span></h1>
-<p class="hero-subtitle">عرض ترفيهي مباشر يجمع المواجهة، الهدايا، الجمهور، واللحظة التي تُصنع على الهواء.</p>
-<div class="host-line"><span>الهوية التقديمية</span><strong>MARO · مروان حكيم</strong></div>
-<a id="broadcastStudioEntry" class="studio-entry-btn" href="/studio-control">
-<span class="studio-entry-mark" aria-hidden="true">LIVE / 01</span><span class="studio-entry-copy"><strong>ادخل استديو قدها</strong><small>لوحة المخرج · طبقات سينمائية · مخرج بث مستقل</small></span><span class="studio-entry-arrow" aria-hidden="true">←</span>
-</a>
-<button id="studioPanelToggle" class="studio-setup-shortcut" type="button" aria-controls="studioSetupPanel" aria-expanded="false">إعداد المنافسة والأسئلة <span aria-hidden="true">＋</span></button>
-</div>
-<div class="hero-app-visual">
-<span class="visual-label">OFFICIAL LIVE APP</span>
-<div class="hero-presenter-frame"><img class="hero-presenter" src="/images/studio-presenter-cutout.png" alt="مارو مقدم العرض"><span class="presenter-orbit presenter-orbit-one">MARO</span><span class="presenter-orbit presenter-orbit-two">ON AIR</span></div><img class="hero-logo" src="/images/logo.png" alt="شعار عالم التحديات">
-<span class="orbit-tag orbit-tag-one">PLAY</span>
-<span class="orbit-tag orbit-tag-two">LIVE</span>
-<span class="app-scanline"></span>
-</div>
-</section>
-<section class="experience-gates" aria-label="بوابات العرض"><div class="experience-gates-heading"><span class="section-kicker">THE ENTERTAINMENT PORTAL</span><h2>اختر مسار العرض</h2><p>كل بوابة لها وظيفة مستقلة؛ الاستديو للإدارة، والمواجهة للعبة، والفضاء قادمًا.</p></div><div class="experience-gates-grid"><a class="experience-gate gate-studio" href="/studio-control"><span class="gate-status">ACTIVE / PRIORITY</span><img src="/images/qaddaha.png" alt="قدها"><div><b>استديو قدها</b><small>مركز التحكم · المخرج · مخرج البث</small></div><strong>←</strong></a><a class="experience-gate gate-arena" href="#encounterPortal"><span class="gate-status">LIVE</span><img src="/images/studio-world-challenges.webp" alt="عالم التحديات"><div><b>بوابة المواجهة</b><small>الأسئلة · الفرق · الهدايا · الجمهور</small></div><strong>←</strong></a><a class="experience-gate gate-space" href="/space-station/"><span class="gate-status">COMING SOON</span><img src="/images/mytwinlogo.png" alt="ساحة الفضاء"><div><b>ساحة الفضاء</b><small>تجربة بين الجولات · قريبًا</small></div><strong>←</strong></a></div></section>
+<div class="institutional-rail" aria-label="الجهة المالكة والشركاء"><div class="owner-lockup"><img src="/images/brand-soulsync.jpg" alt="Soulsync"><span><small>الجهة المالكة</small><b>Soulsync</b></span></div><span class="rail-rule"></span><div class="partner-lockup"><img src="/images/brand-qaddaha-app.png" alt="قدها"><span><small>شريك ترفيهي</small><b>قدها</b></span></div><div class="partner-lockup"><img src="/images/mytwinlogo.png" alt="My Twin"><span><small>شريك رقمي</small><b>My Twin</b></span></div></div>
+<header class="topbar setup-topbar"><div class="brand-lockup"><img class="brand-mark" src="/images/brand-world-challenges-new.png" alt="عالم التحديات"><div><span class="eyebrow">SOULSYNC ENTERTAINMENT NETWORK</span><strong>منصة العروض المباشرة</strong></div></div><div class="sponsor-chip"><span>الشريك الترفيهي</span><b>قدها</b></div><button data-operator-key-toggle class="icon-button operator-key-toggle" type="button" aria-label="مفتاح المشغّل" title="إعداد مفتاح المشغّل" aria-controls="operatorKeyPanel" aria-expanded="false">🔑</button><button id="setupSoundBtn" class="icon-button" type="button" aria-label="الصوت">◉</button></header>
+<section class="new-hero home-hero"><div class="hero-background-character" aria-hidden="true"><img src="/images/brand-maro-new.png" alt=""></div><div class="hero-copy"><div class="network-kicker"><i></i><span>SOULSYNC ORIGINALS</span><b>01 / ON AIR</b></div><p class="hero-kicker">LIVE SHOW NETWORK · MARO HOST</p><h1>لحظتك<br><span>على الهواء</span></h1><p class="hero-subtitle">شبكة عروض تفاعلية تجمع التحدي، الجمهور، الهدايا، والقصص التي تُصنع مباشرة أمام المشاهدين.</p><div class="host-line"><span>الوجه التقديمي</span><strong>مارو · MARO</strong></div><a id="broadcastStudioEntry" class="studio-entry-btn" href="/studio-control"><span class="studio-entry-mark" aria-hidden="true">LIVE / 01</span><span class="studio-entry-copy"><strong>ادخل استديو قدها</strong><small>لوحة المخرج · طبقات سينمائية · مخرج بث مستقل</small></span><span class="studio-entry-arrow" aria-hidden="true">←</span></a><button id="studioPanelToggle" class="studio-setup-shortcut" type="button" aria-controls="studioSetupPanel" aria-expanded="false">إعداد المنافسة والأسئلة <span aria-hidden="true">＋</span></button></div><div class="hero-network-signature"><span class="visual-label">THE FACE OF LIVE</span><div class="signature-disc"><img src="/images/brand-qaddaha-new.png" alt="قدها"><span>قدها</span></div><div class="signature-meta"><b>MARO</b><small>Presenter / Creator / Live Host</small></div></div></section>
+<section class="channel-gates" aria-label="قنوات المنصة"><div class="channel-heading"><div><span class="section-kicker">SOULSYNC CHANNELS</span><h2>منصة واحدة · أكثر من عرض</h2></div><p>اختر العالم الذي تريد تشغيله، كل حساب له هويته ومساره الخاص.</p></div><div class="channel-grid"><a class="channel-card channel-qaddaha" href="/studio-control"><span class="channel-number">01</span><img src="/images/brand-qaddaha-new.png" alt="قدها"><div><b>قدها</b><small>استديو الترفيه ومركز التحكم</small></div><strong>←</strong></a><a class="channel-card channel-world" href="#encounterPortal"><span class="channel-number">02</span><img src="/images/brand-world-challenges-new.png" alt="عالم التحديات"><div><b>عالم التحديات</b><small>المواجهة والأسئلة والتحديات المباشرة</small></div><strong>←</strong></a><a class="channel-card channel-maro" href="#encounterPortal"><span class="channel-number">03</span><img src="/images/brand-maro-new.png" alt="تحدي مارو"><div><b>تحدي مارو</b><small>مساحة مارو الخاصة داخل شبكة العرض</small></div><strong>←</strong></a></div></section>
 <section id="studioSetupPanel" class="studio-setup-panel glass-card hidden" aria-labelledby="studioPanelTitle" aria-hidden="true">
 <div class="studio-panel-heading"><div><span class="section-kicker">QADDAHA / STUDIO CONTROL</span><h2 id="studioPanelTitle">إعداد المنافسة</h2></div><button id="studioPanelClose" class="close-button" type="button" aria-label="إغلاق إعداد المنافسة">×</button></div>
 <p class="studio-panel-intro">اختر أسئلتك وإيقاع الجولة. البدء هنا لا يعتمد على TikTok أو الاتصال الخارجي.</p>
@@ -60,14 +36,7 @@
 <p id="studioSetupStatus" class="studio-setup-status" role="status" aria-live="polite">المصدر المحلي جاهز. إذا تعذّر جلب الأسئلة ستبقى هذه اللوحة مفتوحة.</p>
 <div class="studio-panel-actions"><button id="studioStartBtn" class="primary-cta" type="button"><span class="cta-icon">▶</span><div><b>ابدأ المنافسة</b><small>تحميل من البنك المحلي وفتح شاشة اللعبة</small></div><span class="cta-arrow">←</span></button><a class="studio-output-link" href="/output" target="_blank" rel="noopener noreferrer">معاينة مخرج العرض /output</a></div>
 </section>
-<a class="space-lounge-entry" href="/space-station/" aria-label="الانتقال إلى ساحة استراحة الفضاء"><span class="space-lounge-entry-orbit"><img src="/images/logo.png" alt="ساحة الفضاء"></span><span><b>ساحة الفضاء · قريبًا</b><small>المحطة السينمائية قيد التحضير</small></span><strong>←</strong></a>
-<section class="intro-spotlight glass-card">
-<span class="spotlight-index">A / 01</span>
-<div class="spotlight-copy"><span>SPONSORED BY</span><strong>قدها</strong><small>التطبيق الرسمي للحظات التحدي والجوائز</small></div>
-<img src="/images/qaddaha.png" alt="قدها">
-<div class="spotlight-pulse"><span></span><span></span><span></span></div>
-<span class="spotlight-status"><i></i>READY TO GO LIVE</span>
-</section>
+<section class="network-note glass-card"><span class="network-note-mark">✦</span><div><b>شبكة Soulsync للعروض المباشرة</b><small>قدها · عالم التحديات · تحدي مارو · My Twin</small></div><img src="/images/brand-trophy.png" alt="كأس التحدي"></section>
 <section id="encounterPortal" class="setup-card glass-card">
 <div class="section-heading"><div><span class="section-kicker">01 / QUICK SETUP</span><h2>افتح بوابة المواجهة</h2></div><button id="savedQuestionsBtn" class="small-link" type="button">المحفوظات <span id="savedCount">0</span></button></div>
 <div class="mode-switch">
@@ -91,7 +60,7 @@
 </section>
 <section id="gameScreen" class="screen game-screen hidden">
 <header class="topbar live-topbar">
-<div class="brand-lockup compact-brand"><img class="brand-mark" src="/images/logo.png" alt=""><div><span class="eyebrow">ON AIR / 02</span><strong>عالم التحديات</strong></div></div>
+<div class="brand-lockup compact-brand"><img class="brand-mark" src="/images/brand-world-challenges-new.png" alt="عالم التحديات"><div><span class="eyebrow">SOULSYNC NETWORK / ON AIR</span><strong>عالم التحديات · تحدي مارو</strong></div></div>
 <div class="live-status"><b>LIVE</b><span id="showClock">00:00</span><span>◉</span></div>
 <button data-operator-key-toggle class="icon-button operator-key-toggle" type="button" aria-label="مفتاح المشغّل" title="إعداد مفتاح المشغّل" aria-controls="operatorKeyPanel" aria-expanded="false">🔑</button>
 <button id="soundToggle" class="icon-button sound-on" type="button">◉</button>
