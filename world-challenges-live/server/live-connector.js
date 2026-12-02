@@ -1,122 +1,79 @@
-/* ═══ طبقة استقبال TikTok LIVE — v5: حسابان مجانيان + ملفات متفاعلين (اسم وصورة) ═══ */
-import { createRequire } from "node:module";
-const requireCJS = createRequire(import.meta.url);
+/* موصل Euler Community لـTikTok LIVE؛ مفاتيح الخدمة خادمية والإدخال اليدوي دائمًا متاح. */
+import { EventEmitter } from "node:events";
+import WebSocket from "ws";
+import { liveChatFromEvent, liveErrorCode, liveGiftFromEvent, liveUserFromEvent, liveViewerCountFromEvent, isIntermediateGiftStreak } from "./live-event-mapper.js";
+import { requireOperatorWrite } from "./operator-auth.js";
+import { operatorApiWriteRateLimiter } from "./operator-rate-limit.js";
+import { buildEulerWebSocketUrl, decodeEulerFrame } from "./euler-live-transport.js";
 
-const PACKAGES = ["tiktok-live-connector", "piratetek-tiktok-live-js"];
-let ConnClass = null;
-let ConnPkg = null;
+export { buildEulerWebSocketUrl };
 
-function isConn(x) {
-  return typeof x === "function" && x.prototype &&
-    typeof x.prototype.connect === "function" &&
-    typeof x.prototype.on === "function";
-}
-function pick(mod) {
-  if (!mod) return null;
-  if (isConn(mod.WebcastPushConnection)) return mod.WebcastPushConnection;
-  if (isConn(mod.TikTokLiveConnection)) return mod.TikTokLiveConnection;
-  if (isConn(mod.default)) return mod.default;
-  if (mod.default && typeof mod.default === "object") {
-    if (isConn(mod.default.WebcastPushConnection)) return mod.default.WebcastPushConnection;
-    if (isConn(mod.default.TikTokLiveConnection)) return mod.default.TikTokLiveConnection;
-    for (const k of Object.keys(mod.default)) if (isConn(mod.default[k])) return mod.default[k];
-  }
-  for (const k of Object.keys(mod)) if (isConn(mod[k])) return mod[k];
-  return null;
-}
-async function loadConn() {
-  if (ConnClass) return ConnClass;
-  for (const pkg of PACKAGES) {
-    let mod = null;
-    try { mod = requireCJS(pkg); } catch (e) { mod = null; }
-    if (!mod) { try { mod = await import(pkg); } catch (e) { mod = null; } }
-    const found = pick(mod);
-    if (found) {
-      ConnClass = found; ConnPkg = pkg;
-      applySignConfig(mod);
-      console.log("✅ موصل تيك توك من:", pkg, "| فئة:", found.name || "anonymous");
-      return ConnClass;
-    }
-  }
-  throw new Error("لا توجد مكتبة موصل متاحة: " + PACKAGES.join(", "));
-}
-function applySignConfig(mod) {
-  const key = String(process.env.TIKTOK_SIGN_API_KEY || "").trim();
-  const endpoint = String(process.env.TIKTOK_SIGN_ENDPOINT || "").trim();
-  const cfg = (mod && mod.SignConfig) || (mod && mod.default && mod.default.SignConfig) || null;
-  if (!cfg) return;
-  try {
-    if (key) {
-      cfg.apiKey = key;
-      if (cfg.baseOptions && typeof cfg.baseOptions === "object") {
-        cfg.baseOptions.headers = Object.assign({}, cfg.baseOptions.headers || {}, { "x-api-key": key });
+let connectorPromise = null;
+const MAX_CONNECTIONS = 2;
+
+async function loadConnector() {
+  if (!connectorPromise) {
+    connectorPromise = import("tiktok-live-connector").then((mod) => {
+      if (typeof mod.deserializeWebSocketMessage !== "function" || !mod.WebcastEvent || !mod.ControlEvent || !mod.ControlAction) {
+        throw new Error("إصدار مكتبة TikTok LIVE غير متوافق مع واجهة المشروع.");
       }
-      console.log("🔑 مفتاح التوقيع من البيئة مضبوط");
-    }
-    if (endpoint && "signEndpoint" in cfg) { cfg.signEndpoint = endpoint; console.log("🔗 نقطة التوقيع من البيئة مضبوطة"); }
-  } catch (e) {}
+      return mod;
+    });
+  }
+  return connectorPromise;
+}
+
+function cleanUsername(value) {
+  return String(value || "").trim().replace(/^@/, "").slice(0, 100);
+}
+function accountKey(value) {
+  return cleanUsername(value).toLocaleLowerCase();
 }
 
 const ACCOUNTS = [
-  { username: String(process.env.TIKTOK_USERNAME || "").trim(), sessionId: String(process.env.TIKTOK_SESSION_ID || "").trim() },
-  { username: String(process.env.TIKTOK_USERNAME_2 || "").trim(), sessionId: String(process.env.TIKTOK_SESSION_ID_2 || "").trim() }
-].filter((a) => a.username);
+  { username: cleanUsername(process.env.TIKTOK_USERNAME) },
+  { username: cleanUsername(process.env.TIKTOK_USERNAME_2) }
+].filter((account, index, all) => account.username && all.findIndex((other) => accountKey(other.username) === accountKey(account.username)) === index);
+const EULERSTREAM_API_KEY = String(process.env.EULERSTREAM_API_KEY || "").trim();
 
-function normLiveText(v) {
-  return String(v || "").toLowerCase()
+function normLiveText(value) {
+  return String(value || "")
+    .toLocaleLowerCase()
     .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
     .replace(/[\u0622\u0623\u0625\u0671]/g, "ا")
-    .replace(/\s+/g, " ").trim();
+    .replace(/\s+/g, " ")
+    .trim();
 }
+
 const AUDIENCE_PREFIX = normLiveText(process.env.AUDIENCE_JOIN_PREFIX || "انضم");
 const AUDIENCE_GIRLS_COMMENT = normLiveText(process.env.AUDIENCE_GIRLS_COMMENT || "ملكة");
 const AUDIENCE_BOYS_COMMENT = normLiveText(process.env.AUDIENCE_BOYS_COMMENT || "ملك");
+const AUDIENCE_GIRLS_GIFT = normLiveText(process.env.AUDIENCE_GIRLS_GIFT || "");
+const AUDIENCE_BOYS_GIFT = normLiveText(process.env.AUDIENCE_BOYS_GIFT || "");
 const LOUNGE_JOIN_COMMENTS = new Set(["good live", "عالم التحديات", "تحدي مروان", "قدها"].map(normLiveText));
 const LOUNGE_GIFT_ACTIONS = [
-  { action: "CHEER", duration: 2600, names: ["قلب صغير", "small heart"] },
-  { action: "COMEDY", duration: 3200, names: ["كرة بتدور", "spinning ball"] },
+  { action: "CHEER", duration: 2600, names: ["قلب صغير", "small heart", "heart me"] },
+  { action: "COMEDY", duration: 3200, names: ["كرة بتدور", "كرة تدور", "spinning ball", "ball"] },
   { action: "DANCE", duration: 6200, names: ["قلب", "heart"] },
-  { action: "RUN_CHAOS", duration: 7200, names: ["العطر", "perfume"] },
-  { action: "FLIP_DANCE", duration: 7800, names: ["الدونتس", "donut"] },
-  { action: "SOLO_DANCE", duration: 9000, names: ["قلب بايدي", "heart hands"] },
+  { action: "RUN_CHAOS", duration: 7200, names: ["العطر", "عطر", "perfume"] },
+  { action: "FLIP_DANCE", duration: 7800, names: ["الدونتس", "دونتس", "donut", "doughnut"] },
+  { action: "SOLO_DANCE", duration: 9000, names: ["قلب بايدي", "قلب بيدي", "heart hands", "hands heart"] },
   { action: "ZERO_GRAVITY", duration: 11000, names: ["كورجي", "corgi"] }
-].map((r) => ({ ...r, names: r.names.map(normLiveText) }));
-const COMMUNITY_GIFTS = new Set(["love you", "love me", "أحبك", "أحبني"]);
+].map((rule) => ({ ...rule, names: rule.names.map(normLiveText) }));
+const COMMUNITY_GIFTS = new Set(["love you", "love me", "أحبك", "أحبني", "love"].map(normLiveText));
 
 const clients = new Set();
 const connections = new Map();
-const stats = { likes: new Map(), shares: new Map(), chats: new Map(), gifts: new Map() };
+const stats = { likes: new Map(), shares: new Map(), follows: new Map(), chats: new Map(), gifts: new Map() };
 const recent = { follows: [], gifts: [], joins: [], chats: [] };
-
-/* ═══ ملفات المتفاعلين: اسم + صورة لكل معرف ═══ */
 const profiles = new Map();
 const recentLikeKeys = [];
 const recentShareKeys = [];
-
-function noteProfile(d) {
-  const key = String((d && (d.uniqueId || d.nickname)) || "").trim();
-  if (!key) return "";
-  const prev = profiles.get(key) || {};
-  profiles.set(key, {
-    name: d.nickname || key,
-    uniqueId: d.uniqueId || "",
-    avatar: d.profilePictureUrl || prev.avatar || ""
-  });
-  return key;
-}
-function pushRecentKey(arr, key) {
-  if (!key) return;
-  const idx = arr.indexOf(key);
-  if (idx >= 0) arr.splice(idx, 1);
-  arr.unshift(key);
-  if (arr.length > 12) arr.pop();
-}
-function profileOf(key) {
-  return profiles.get(key) || { name: key, uniqueId: "", avatar: "" };
-}
-
+let followerCount = 0;
+let latestFollower = null;
 let lastEventAt = null;
-let lbTimer = null;
+let leaderboardTimer = null;
+
 const diagnostics = {
   processStartedAt: new Date().toISOString(),
   sse: { opened: 0, closed: 0, writeErrors: 0 },
@@ -128,63 +85,102 @@ const diagnostics = {
   }
 };
 
-function describeErr(e) {
-  if (e && typeof e === "object") {
-    if (e.message) return String(e.message);
-    try { return JSON.stringify(e).slice(0, 300); } catch (x) { return "خطأ غير معروف"; }
-  }
-  return String(e);
+function noteProfile(rawEvent) {
+  const user = liveUserFromEvent(rawEvent);
+  const key = String(user.uniqueId || user.name || "").trim();
+  if (!key) return "";
+  const previous = profiles.get(key) || {};
+  profiles.set(key, {
+    name: user.name || previous.name || key,
+    uniqueId: user.uniqueId || previous.uniqueId || "",
+    avatar: user.avatar || previous.avatar || ""
+  });
+  return key;
 }
+function profileOf(key) { return profiles.get(key) || { name: key, uniqueId: "", avatar: "" }; }
 function push(list, item, max) { list.unshift(item); if (list.length > max) list.pop(); }
-function bump(map, key, n) { if (key) map.set(key, (map.get(key) || 0) + n); }
-function giftNameOf(d) { return String(d.giftName || (d.gift && d.gift.name) || "").trim().toLowerCase(); }
+function bump(map, key, amount) {
+  if (!key) return;
+  const parsed = Number(amount);
+  const increment = Number.isFinite(parsed) && parsed > 0 ? parsed : 1;
+  map.set(key, (map.get(key) || 0) + increment);
+}
+function pushRecentKey(list, key) {
+  if (!key) return;
+  const index = list.indexOf(key);
+  if (index >= 0) list.splice(index, 1);
+  list.unshift(key);
+  if (list.length > 12) list.pop();
+}
 
 function getLeaderboard() {
-  const top = (m) => [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10)
+  const top = (map) => [...map.entries()]
+    .sort((left, right) => right[1] - left[1])
+    .slice(0, 10)
     .map(([key, count]) => Object.assign({ count }, profileOf(key)));
   return {
     likes: top(stats.likes),
     shares: top(stats.shares),
+    followers: top(stats.follows),
+    followerCount,
+    latestFollower,
     chats: top(stats.chats),
     gifts: top(stats.gifts),
     recentLikes: recentLikeKeys.slice(0, 3).map(profileOf),
     recentShares: recentShareKeys.slice(0, 3).map(profileOf)
   };
 }
+
 function overallStatus() {
-  const accounts = ACCOUNTS.map((a) => {
-    const c = connections.get(a.username);
-    return c
-      ? { username: a.username, status: c.status, connected: c.status === "live", error: c.lastErr, lastEventAt: c.lastEventAt }
-      : { username: a.username, status: "idle", connected: false, error: null, lastEventAt: null };
-  });
+  const accounts = Array.from(connections.values()).map((state) => ({
+    username: state.account.username,
+    status: state.status,
+    connected: state.status === "live",
+    errorCode: state.errorCode,
+    lastEventAt: state.lastEventAt
+  }));
   return {
-    connected: accounts.some((a) => a.connected),
-    accounts, lastEventAt,
-    connector: ConnPkg || "none",
-    signMode: process.env.TIKTOK_SIGN_API_KEY ? "env-key" : (process.env.TIKTOK_SIGN_ENDPOINT ? "env-endpoint" : "free-anonymous")
+    connected: accounts.some((account) => account.connected),
+    accounts,
+    lastEventAt,
+    connector: "eulerstream-websocket",
+    signMode: "euler-community",
+    apiKeyConfigured: Boolean(EULERSTREAM_API_KEY),
+    sessionUsed: false,
+    authenticatedWebsocketEnabled: false,
+    audienceImport: {
+      commentPrefix: Boolean(AUDIENCE_PREFIX),
+      girlsComment: Boolean(AUDIENCE_GIRLS_COMMENT),
+      boysComment: Boolean(AUDIENCE_BOYS_COMMENT),
+      girlsGift: Boolean(AUDIENCE_GIRLS_GIFT),
+      boysGift: Boolean(AUDIENCE_BOYS_GIFT)
+    }
   };
 }
-function broadcast(type, payload) {
+
+function broadcast(type, payload = {}) {
   lastEventAt = new Date().toISOString();
   diagnostics.events.broadcasts += 1;
   diagnostics.events.lastType = String(type || "unknown").slice(0, 64);
   diagnostics.events.lastAt = lastEventAt;
-  diagnostics.events.counts[diagnostics.events.lastType] =
-    (diagnostics.events.counts[diagnostics.events.lastType] || 0) + 1;
+  diagnostics.events.counts[diagnostics.events.lastType] = (diagnostics.events.counts[diagnostics.events.lastType] || 0) + 1;
   const data = JSON.stringify({ type, payload: Object.assign({}, payload, { ts: Date.now() }) });
-  for (const res of clients) {
-    try { res.write("data: " + data + "\n\n"); }
-    catch (e) { diagnostics.sse.writeErrors += 1; }
+  for (const response of clients) {
+    try { response.write(`data: ${data}\n\n`); }
+    catch { diagnostics.sse.writeErrors += 1; clients.delete(response); }
   }
 }
 function broadcastLeaderboardSoon() {
-  if (lbTimer) return;
-  lbTimer = setTimeout(() => { lbTimer = null; broadcast("leaderboard-update", getLeaderboard()); }, 3000);
+  if (leaderboardTimer) return;
+  leaderboardTimer = setTimeout(() => {
+    leaderboardTimer = null;
+    broadcast("leaderboard-update", getLeaderboard());
+  }, 3000);
+  leaderboardTimer.unref?.();
 }
 
-function audienceTeamFromComment(t0) {
-  const text = normLiveText(t0);
+function audienceTeamFromComment(comment) {
+  const text = normLiveText(comment);
   if (!text) return null;
   if (text === "ملكة" || (AUDIENCE_GIRLS_COMMENT && text === AUDIENCE_GIRLS_COMMENT)) return "girls";
   if (text === "ملك" || (AUDIENCE_BOYS_COMMENT && text === AUDIENCE_BOYS_COMMENT)) return "boys";
@@ -196,208 +192,325 @@ function audienceTeamFromComment(t0) {
   }
   return null;
 }
-function audienceTeamFromGiftName(k0) {
-  const key = normLiveText(k0);
-  const g = normLiveText(process.env.AUDIENCE_GIRLS_GIFT || "");
-  const b = normLiveText(process.env.AUDIENCE_BOYS_GIFT || "");
-  if (g && key === g) return "girls";
-  if (b && key === b) return "boys";
+function audienceTeamFromGift(giftKey) {
+  const key = normLiveText(giftKey);
+  if (AUDIENCE_GIRLS_GIFT && key === AUDIENCE_GIRLS_GIFT) return "girls";
+  if (AUDIENCE_BOYS_GIFT && key === AUDIENCE_BOYS_GIFT) return "boys";
   return null;
 }
-function loungeActionFromGift(k0) {
-  const key = normLiveText(k0);
-  return LOUNGE_GIFT_ACTIONS.find((r) => r.names.includes(key)) || null;
+function loungeActionFromGift(giftKey) {
+  const key = normLiveText(giftKey);
+  return LOUNGE_GIFT_ACTIONS.find((rule) => rule.names.includes(key)) || null;
 }
-function isLoungeJoinComment(t) { return LOUNGE_JOIN_COMMENTS.has(normLiveText(t)); }
 function broadcastJoin(team, payload) {
   if (!team || !payload || !payload.name) return;
   const item = Object.assign({}, payload, { team });
   push(recent.joins, item, 12);
   broadcast("audience-join", item);
 }
+function attachConnectionEvents(connection, account, state, api) {
+  const { WebcastEvent, ControlEvent } = api;
 
-function connOptions(account) {
-  const o = { processInitialData: true, enableExtendedGiftInfo: true };
-  if (account.sessionId) { o.sessionId = account.sessionId; o.authenticateWs = true; }
-  return o;
+  connection.on(WebcastEvent.FOLLOW, (event = {}) => {
+    const key = noteProfile(event);
+    const user = profileOf(key);
+    const item = { account: account.username, ...user };
+    followerCount += 1;
+    if (key) bump(stats.follows, key, 1);
+    latestFollower = { name: user.name || "متابع", uniqueId: user.uniqueId || "", ts: Date.now() };
+    push(recent.follows, item, 12);
+    broadcast("follow", item);
+    broadcastLeaderboardSoon();
+  });
+
+  connection.on(WebcastEvent.GIFT, (event = {}) => {
+    if (isIntermediateGiftStreak(event)) return;
+    const giftData = liveGiftFromEvent(event);
+    const giftKey = normLiveText(giftData.giftKey);
+    if (!giftKey) return;
+    const key = noteProfile(event);
+    const item = Object.assign({ account: account.username }, giftData, { giftKey });
+    if (key) bump(stats.gifts, key, item.diamonds || item.count);
+    push(recent.gifts, item, 12);
+    broadcast("gift", item);
+    broadcastLeaderboardSoon();
+    const loungeRule = loungeActionFromGift(giftKey);
+    if (loungeRule) broadcast("lounge-gift", Object.assign({}, item, { action: loungeRule.action, duration: loungeRule.duration }));
+    broadcastJoin(audienceTeamFromGift(giftKey), Object.assign({}, item, { source: "gift" }));
+    if (COMMUNITY_GIFTS.has(giftKey)) broadcast("community", item);
+  });
+
+  connection.on(WebcastEvent.LIKE, (event = {}) => {
+    const key = noteProfile(event);
+    const count = Number(event.likeCount ?? event.count ?? 1) || 1;
+    if (key) bump(stats.likes, key, count);
+    pushRecentKey(recentLikeKeys, key);
+    broadcast("like", Object.assign({ count }, profileOf(key)));
+    broadcastLeaderboardSoon();
+  });
+
+  connection.on(WebcastEvent.SHARE, (event = {}) => {
+    const key = noteProfile(event);
+    const count = Number(event.shareCount ?? event.count ?? 1) || 1;
+    if (key) bump(stats.shares, key, count);
+    pushRecentKey(recentShareKeys, key);
+    broadcast("share", Object.assign({ count }, profileOf(key)));
+    broadcastLeaderboardSoon();
+  });
+
+  connection.on(WebcastEvent.CHAT, (event = {}) => {
+    const chat = liveChatFromEvent(event);
+    if (!chat.comment) return;
+    const key = noteProfile(event);
+    if (key) bump(stats.chats, key, 1);
+    const item = Object.assign({ account: account.username }, chat);
+    push(recent.chats, item, 30);
+    broadcast("chat", item);
+    broadcastLeaderboardSoon();
+    if (LOUNGE_JOIN_COMMENTS.has(normLiveText(chat.comment))) broadcast("lounge-join", Object.assign({}, item, { source: "comment" }));
+    broadcastJoin(audienceTeamFromComment(chat.comment), Object.assign({}, item, { source: "comment" }));
+  });
+
+  connection.on(WebcastEvent.MEMBER, (event = {}) => {
+    broadcast("member", Object.assign({ account: account.username }, liveUserFromEvent(event)));
+  });
+
+  connection.on(WebcastEvent.ROOM_USER, (event = {}) => {
+    const count = liveViewerCountFromEvent(event);
+    if (count !== null) broadcast("viewerCount", { count });
+  });
+
+  connection.on(WebcastEvent.STREAM_END, () => {
+    if (state.stopped) return;
+    state.status = "waiting";
+    state.errorCode = "LIVE_OFFLINE";
+    broadcast("status", overallStatus());
+    state.retry(20000);
+  });
+
+  connection.on(ControlEvent.DISCONNECTED, () => {
+    if (state.stopped) return;
+    state.status = "waiting";
+    state.errorCode = "DISCONNECTED";
+    diagnostics.connector.disconnects += 1;
+    broadcast("status", overallStatus());
+    state.retry(10000);
+  });
+
+  connection.on(ControlEvent.ERROR, (error) => {
+    state.errorCode = liveErrorCode(error);
+    diagnostics.connector.errors += 1;
+    diagnostics.connector.lastErrorAt = new Date().toISOString();
+    diagnostics.connector.lastErrorClass = state.errorCode;
+    if (state.status !== "live") broadcast("status", overallStatus());
+  });
 }
 
 function startConnection(account) {
-  const st = { status: "idle", fails: 0, lastErr: null, lastEventAt: null, timer: null };
-  connections.set(account.username, st);
-  const retry = (ms) => {
-    if (st.timer) clearTimeout(st.timer);
+  const key = accountKey(account.username);
+  if (!key) return null;
+  const existing = connections.get(key);
+  if (existing) return existing;
+
+  const state = {
+    key, account, status: "idle", errorCode: null, fails: 0, lastEventAt: null,
+    connection: null, socket: null, timer: null, stopped: false, connecting: false, retry: null
+  };
+  connections.set(key, state);
+
+  state.retry = (delay) => {
+    if (state.stopped || state.timer) return;
     diagnostics.connector.reconnectsScheduled += 1;
     diagnostics.connector.lastReconnectScheduledAt = new Date().toISOString();
-    st.timer = setTimeout(connect, ms);
+    state.timer = setTimeout(() => {
+      state.timer = null;
+      void connect();
+    }, delay);
+    state.timer.unref?.();
   };
-  const classify = (msg) => {
-    if (/isn't online|not live|live ended|room not found|stream ended/i.test(msg)) return "waiting";
-    if (/business plan|sign|signature|euler/i.test(msg)) return "signblocked";
-    return "retry";
-  };
-  const fail = (msg) => {
-    st.lastErr = msg; st.fails += 1;
-    const kind = classify(msg);
+
+  const fail = (error) => {
+    if (state.stopped) return;
+    state.errorCode = liveErrorCode(error);
+    state.fails += 1;
+    state.status = state.errorCode === "LIVE_OFFLINE" ? "waiting" : "retry";
     diagnostics.connector.failures += 1;
     diagnostics.connector.lastErrorAt = new Date().toISOString();
-    diagnostics.connector.lastErrorClass = kind;
-    if (kind === "waiting") {
-      st.status = "waiting";
-      if (st.fails % 15 === 1) console.log("⏳ [" + account.username + "] ليس في بث الآن — إعادة المحاولة بهدوء");
-      retry(20000);
-    } else if (kind === "signblocked") {
-      st.status = "signblocked";
-      if (st.fails % 10 === 1) {
-        console.warn("🔒 [" + account.username + "] توقيع الطلبات مقيد حاليًا (سياسة TikTok/EulerStream) — إعادة المحاولة كل 60ث");
-        console.warn("   خيار مجاني: استضف Signer خاصك وضع TIKTOK_SIGN_ENDPOINT في Railway");
-      }
-      retry(60000);
-    } else {
-      st.status = "retry";
-      if (st.fails % 10 === 1) console.error("❌ [" + account.username + "] محاولة " + st.fails + ":", msg);
-      retry(Math.min(60000, 8000 * st.fails));
-    }
+    diagnostics.connector.lastErrorClass = state.errorCode;
+    if (state.fails === 1 || state.fails % 10 === 0) console.warn(`[Euler LIVE] اتصال ${state.errorCode}; إعادة المحاولة بهدوء.`);
     broadcast("status", overallStatus());
+    state.retry(state.errorCode === "LIVE_OFFLINE" ? 20000 : Math.min(60000, 8000 * state.fails));
   };
 
   async function connect() {
-    if (st.status === "live") return;
-    st.status = "connecting";
+    if (state.stopped || state.connecting || state.status === "live") return;
+    state.connecting = true;
+    state.status = "connecting";
     diagnostics.connector.attempts += 1;
+    broadcast("status", overallStatus());
     try {
-      const Conn = await loadConn();
-      const conn = new Conn(account.username, connOptions(account));
+      const api = await loadConnector();
+      const eventBus = new EventEmitter();
+      const socket = new WebSocket(buildEulerWebSocketUrl(account.username, EULERSTREAM_API_KEY), {
+        handshakeTimeout: 15000,
+        maxPayload: 8 * 1024 * 1024
+      });
+      state.socket = socket;
+      state.connection = {
+        disconnect: () => new Promise((resolve) => {
+          if (socket.readyState === WebSocket.CLOSED) return resolve();
+          const timeout = setTimeout(() => { socket.terminate(); resolve(); }, 2500);
+          socket.once("close", () => { clearTimeout(timeout); resolve(); });
+          try { socket.close(1000, "operator disconnect"); } catch { clearTimeout(timeout); resolve(); }
+        })
+      };
+      attachConnectionEvents(eventBus, account, state, api);
 
-      conn.connect().then(() => {
-        st.status = "live"; st.fails = 0; st.lastErr = null;
-        st.lastEventAt = new Date().toISOString();
+      socket.on("open", () => {
+        if (state.stopped) {
+          void state.connection?.disconnect();
+          return;
+        }
+        state.status = "live";
+        state.errorCode = null;
+        state.fails = 0;
+        state.lastEventAt = new Date().toISOString();
         diagnostics.connector.successfulConnections += 1;
-        console.log("✅ TikTok LIVE متصل:", account.username, "عبر", ConnPkg);
+        console.info(`[Euler LIVE] تم فتح WebSocket للحساب ${account.username}.`);
         broadcast("status", overallStatus());
-      }).catch((err) => fail(describeErr(err)));
-
-      conn.on("follow", (d) => {
-        noteProfile(d);
-        const item = { account: account.username, name: d.nickname || d.uniqueId || "متابع", uniqueId: d.uniqueId || "", avatar: d.profilePictureUrl || "" };
-        push(recent.follows, item, 10);
-        broadcast("follow", item);
       });
 
-      conn.on("gift", (d) => {
-        const name = giftNameOf(d);
-        if (!name) return;
-        noteProfile(d);
-        const count = Number(d.repeatCount || 1);
-        const item = {
-          account: account.username,
-          name: d.nickname || d.uniqueId || "مشاهد",
-          uniqueId: d.uniqueId || "",
-          avatar: d.profilePictureUrl || "",
-          gift: d.giftName || name, giftKey: name, count,
-          diamonds: Number(d.diamondCount || 0) * count
-        };
-        bump(stats.gifts, item.uniqueId || item.name, item.diamonds);
-        push(recent.gifts, item, 12);
-        broadcast("gift", item);
-        broadcastLeaderboardSoon();
-        const lounge = loungeActionFromGift(name);
-        if (lounge) broadcast("lounge-gift", Object.assign({}, item, { action: lounge.action, duration: lounge.duration }));
-        broadcastJoin(audienceTeamFromGiftName(name), Object.assign({}, item, { source: "gift" }));
-        if (COMMUNITY_GIFTS.has(name)) broadcast("community", item);
+      socket.on("message", (data) => {
+        void decodeEulerFrame(data, api).then(({ events }) => {
+          for (const item of events) {
+            eventBus.emit(item.event, item.data);
+            if (item.event === api.WebcastEvent.STREAM_END) {
+              state.status = "waiting";
+              state.errorCode = "LIVE_OFFLINE";
+              broadcast("status", overallStatus());
+              state.retry(20000);
+              try { socket.close(1000, "stream ended"); } catch {}
+            }
+          }
+        }).catch((error) => {
+          diagnostics.connector.errors += 1;
+          diagnostics.connector.lastErrorAt = new Date().toISOString();
+          diagnostics.connector.lastErrorClass = "EULER_DECODE_ERROR";
+          if (state.status !== "live") broadcast("status", overallStatus());
+          void error;
+        });
       });
 
-      conn.on("like", (d) => {
-        const key = noteProfile(d);
-        bump(stats.likes, key, d.likeCount || 1);
-        pushRecentKey(recentLikeKeys, key);
-        broadcast("like", Object.assign({ count: d.likeCount || 1 }, profileOf(key)));
-        broadcastLeaderboardSoon();
-      });
-
-      conn.on("share", (d) => {
-        const key = noteProfile(d);
-        bump(stats.shares, key, d.shareCount || 1);
-        pushRecentKey(recentShareKeys, key);
-        broadcast("share", Object.assign({ count: d.shareCount || 1 }, profileOf(key)));
-        broadcastLeaderboardSoon();
-      });
-
-      conn.on("chat", (d) => {
-        noteProfile(d);
-        const name = d.nickname || d.uniqueId || "مشاهد";
-        const text = d.comment || d.message || d.content || "";
-        bump(stats.chats, d.uniqueId || d.nickname, 1);
-        const item = { account: account.username, name, uniqueId: d.uniqueId || "", avatar: d.profilePictureUrl || "", comment: text };
-        push(recent.chats, item, 30);
-        broadcast("chat", item);
-        broadcastLeaderboardSoon();
-        if (isLoungeJoinComment(text)) broadcast("lounge-join", Object.assign({}, item, { source: "comment" }));
-        broadcastJoin(audienceTeamFromComment(text), Object.assign({}, item, { source: "comment" }));
-      });
-
-      conn.on("disconnected", () => {
-        st.status = "waiting";
-        diagnostics.connector.disconnects += 1;
-        console.warn("⚠️ انقطع الاتصال:", account.username);
-        broadcast("status", overallStatus());
-        retry(10000);
-      });
-      conn.on("error", (err) => {
-        const msg = describeErr(err);
-        st.lastErr = msg;
+      socket.on("error", (error) => {
+        state.errorCode = liveErrorCode(error);
         diagnostics.connector.errors += 1;
         diagnostics.connector.lastErrorAt = new Date().toISOString();
-        diagnostics.connector.lastErrorClass = "connector-error";
-        if (st.fails % 10 === 0) console.error("⚠️ [" + account.username + "]:", msg);
+        diagnostics.connector.lastErrorClass = state.errorCode;
+        if (state.status !== "live") broadcast("status", overallStatus());
       });
-    } catch (e) {
-      fail(describeErr(e));
+
+      socket.on("close", (code, reason) => {
+        state.socket = null;
+        state.connection = null;
+        if (state.stopped) return;
+        const text = Buffer.from(reason || []).toString("utf8").slice(0, 160);
+        const closeError = text ? new Error(text) : new Error(`Euler WebSocket closed (${code})`);
+        state.status = "waiting";
+        state.errorCode = liveErrorCode(closeError);
+        diagnostics.connector.disconnects += 1;
+        broadcast("status", overallStatus());
+        state.retry(state.errorCode === "LIVE_OFFLINE" ? 20000 : Math.min(60000, 8000 * Math.max(1, state.fails + 1)));
+      });
+    } catch (error) {
+      try { await state.connection?.disconnect(); } catch {}
+      fail(error);
+    } finally {
+      state.connecting = false;
     }
   }
-  connect();
+
+  void connect();
+  return state;
+}
+
+async function stopConnection(username) {
+  const key = accountKey(username);
+  const state = connections.get(key);
+  if (!state) return false;
+  state.stopped = true;
+  if (state.timer) clearTimeout(state.timer);
+  state.timer = null;
+  try { await state.connection?.disconnect(); } catch {}
+  state.status = "offline";
+  connections.delete(key);
+  broadcast("status", overallStatus());
+  return true;
 }
 
 export function attachLiveRoutes(app) {
-  app.post("/live/connect", (req, res) => {
-    const username = String(req.body?.uniqueId || req.body?.username || "")
-      .trim().replace(/^@/, "").slice(0, 100);
+  app.post("/live/connect", operatorApiWriteRateLimiter, requireOperatorWrite, (req, res) => {
+    const username = cleanUsername(req.body?.uniqueId || req.body?.username);
     if (!/^[A-Za-z0-9._-]{2,100}$/.test(username)) {
-      return res.status(400).json({ error: "أدخل username صالحًا للبث" });
+      return res.status(400).json({ error: "أدخل username صالحًا للبث؛ Room ID وحده لا يكفي." });
     }
-    if (!connections.has(username)) {
-      startConnection({ username, sessionId: "" });
+    if (!EULERSTREAM_API_KEY) {
+      return res.status(503).json({ error: "اتصال LIVE غير مفعّل: أضف EULERSTREAM_API_KEY كسر في Railway. يظل التشغيل اليدوي متاحًا." });
     }
-    return res.json({ ok: true, username, roomId: String(req.body?.roomId || "").trim().slice(0, 100), status: overallStatus() });
+    const key = accountKey(username);
+    const configured = ACCOUNTS.find((account) => accountKey(account.username) === key);
+    let state = connections.get(key);
+    if (!state) {
+      if (connections.size >= MAX_CONNECTIONS) {
+        return res.status(429).json({ error: "وصل المشروع إلى حد الاتصال المجاني بحسابين. افصل حسابًا أولًا." });
+      }
+      state = startConnection(configured || { username });
+    }
+    return res.json({ ok: true, username: state.account.username, status: overallStatus() });
+  });
+
+  app.post("/live/disconnect", operatorApiWriteRateLimiter, requireOperatorWrite, async (req, res) => {
+    const username = cleanUsername(req.body?.uniqueId || req.body?.username);
+    if (!/^[A-Za-z0-9._-]{2,100}$/.test(username)) {
+      return res.status(400).json({ error: "أدخل username صالحًا للفصل." });
+    }
+    const stopped = await stopConnection(username);
+    if (!stopped) return res.status(404).json({ error: "لا يوجد اتصال بهذا الحساب." });
+    return res.json({ ok: true, status: overallStatus() });
   });
 
   app.get("/live/events", (req, res) => {
-    res.writeHead(200, { "Content-Type": "text/event-stream", "Cache-Control": "no-cache", Connection: "keep-alive" });
-    res.write("data: " + JSON.stringify({ type: "hello", payload: overallStatus() }) + "\n\n");
-    res.write("data: " + JSON.stringify({ type: "leaderboard-update", payload: getLeaderboard() }) + "\n\n");
-    res.write("data: " + JSON.stringify({ type: "recent-follows", payload: { follows: recent.follows } }) + "\n\n");
-    res.write("data: " + JSON.stringify({ type: "recent-gifts", payload: { gifts: recent.gifts } }) + "\n\n");
-    res.write("data: " + JSON.stringify({ type: "recent-joins", payload: { joins: recent.joins } }) + "\n\n");
+    res.writeHead(200, {
+      "Content-Type": "text/event-stream",
+      "Cache-Control": "no-cache, no-transform",
+      Connection: "keep-alive",
+      "X-Accel-Buffering": "no"
+    });
+    res.write(`data: ${JSON.stringify({ type: "hello", payload: overallStatus() })}\n\n`);
+    res.write(`data: ${JSON.stringify({ type: "leaderboard-update", payload: getLeaderboard() })}\n\n`);
+    res.write(`data: ${JSON.stringify({ type: "recent-follows", payload: { follows: recent.follows } })}\n\n`);
+    res.write(`data: ${JSON.stringify({ type: "recent-gifts", payload: { gifts: recent.gifts } })}\n\n`);
+    res.write(`data: ${JSON.stringify({ type: "recent-joins", payload: { joins: recent.joins } })}\n\n`);
     clients.add(res);
     diagnostics.sse.opened += 1;
+    const heartbeat = setInterval(() => {
+      try { res.write(": keepalive\n\n"); }
+      catch { clients.delete(res); clearInterval(heartbeat); }
+    }, 15000);
+    heartbeat.unref?.();
     req.on("close", () => {
+      clearInterval(heartbeat);
       if (clients.delete(res)) diagnostics.sse.closed += 1;
     });
   });
-  app.get("/live/status", (req, res) => res.json(overallStatus()));
-  app.get("/live/diagnostics", (req, res) => {
+
+  app.get("/live/status", (_req, res) => res.json(overallStatus()));
+  app.get("/live/diagnostics", (_req, res) => {
     res.set("Cache-Control", "no-store");
-    const accounts = Array.from(connections.values());
     return res.json({
       status: "ok",
       processStartedAt: diagnostics.processStartedAt,
       sampledAt: new Date().toISOString(),
-      sse: {
-        activeClients: clients.size,
-        opened: diagnostics.sse.opened,
-        closed: diagnostics.sse.closed,
-        writeErrors: diagnostics.sse.writeErrors
-      },
+      sse: { activeClients: clients.size, opened: diagnostics.sse.opened, closed: diagnostics.sse.closed, writeErrors: diagnostics.sse.writeErrors },
       events: {
         broadcasts: diagnostics.events.broadcasts,
         lastType: diagnostics.events.lastType,
@@ -406,7 +519,8 @@ export function attachLiveRoutes(app) {
       },
       connector: {
         configuredAccounts: ACCOUNTS.length,
-        accountStates: accounts.map((accountState) => accountState.status),
+        activeAccounts: connections.size,
+        accountStates: Array.from(connections.values()).map((state) => state.status),
         attempts: diagnostics.connector.attempts,
         successfulConnections: diagnostics.connector.successfulConnections,
         failures: diagnostics.connector.failures,
@@ -420,14 +534,12 @@ export function attachLiveRoutes(app) {
       retention: "process-memory-only; counters reset when the server restarts"
     });
   });
-  app.get("/live/leaderboard", (req, res) => res.json(Object.assign({ enabled: true }, getLeaderboard())));
-  app.get("/live/recent-follows", (req, res) => res.json({ follows: recent.follows }));
-  app.get("/live/recent-gifts", (req, res) => res.json({ gifts: recent.gifts }));
-  app.get("/live/recent-chats", (req, res) => res.json({ chats: recent.chats }));
-  app.get("/live/audience", (req, res) => res.json({ joins: recent.joins }));
+  app.get("/live/leaderboard", (_req, res) => res.json({ enabled: true, ...getLeaderboard() }));
+  app.get("/live/recent-follows", (_req, res) => res.json({ follows: recent.follows }));
+  app.get("/live/recent-gifts", (_req, res) => res.json({ gifts: recent.gifts }));
+  app.get("/live/recent-chats", (_req, res) => res.json({ chats: recent.chats }));
+  app.get("/live/audience", (_req, res) => res.json({ joins: recent.joins }));
 
-  if (!ACCOUNTS.length) { console.warn("⚠️ لا توجد حسابات TikTok — طبقة الاستقبال معطلة"); return; }
-  ACCOUNTS.forEach(startConnection);
-  console.log("🎥 طبقة الاستقبال (مجانية):", ACCOUNTS.map((a) => a.username).join(" + "));
-  console.log("🔓 وضع التوقيع:", process.env.TIKTOK_SIGN_API_KEY ? "مفتاح من البيئة" : (process.env.TIKTOK_SIGN_ENDPOINT ? "نقطة من البيئة" : "مجاني مجهول"));
+  if (!EULERSTREAM_API_KEY) console.warn("[Euler LIVE] مفتاح المجتمع غير مضبوط؛ لوحة المضيف اليدوية تظل متاحة.");
+  else ACCOUNTS.forEach((account) => startConnection(account));
 }

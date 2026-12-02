@@ -1842,9 +1842,11 @@ function renderLiveStats(statsJson) {
   }
   const topLike = statsJson.likes && statsJson.likes[0];
   const topShare = statsJson.shares && statsJson.shares[0];
+  const followerCount = Number(statsJson.followerCount || 0);
   statsChip.innerHTML =
     '<div class="ls-row"><span class="ls-ico">👍</span><span>الأكثر إعجابا:</span><strong>' + (topLike ? liveEsc(topLike.name) + ' (' + topLike.count + ')' : '—') + '</strong></div>' +
-    '<div class="ls-row"><span class="ls-ico">📤</span><span>الأكثر مشاركة:</span><strong>' + (topShare ? liveEsc(topShare.name) + ' (' + topShare.count + ')' : '—') + '</strong></div>';
+    '<div class="ls-row"><span class="ls-ico">📤</span><span>الأكثر مشاركة:</span><strong>' + (topShare ? liveEsc(topShare.name) + ' (' + topShare.count + ')' : '—') + '</strong></div>' +
+    '<div class="ls-row"><span class="ls-ico">✦</span><span>متابعون جدد هذه الجلسة:</span><strong>' + followerCount.toLocaleString('ar') + '</strong></div>';
 }
 
 function startLeaderboardPoll() {
