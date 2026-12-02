@@ -709,10 +709,10 @@ function startTimer() {
     }
   }, 1000);
 }
-/* ═══ شريط الراعي الرسمي ═══ */
+/* ═══ شريط شركاء البرنامج — يحافظ على نقطة التهيئة القديمة للتوافق ═══ */
 function injectSponsor() {
-  const html = '<div class="sponsor-strip"><img src="/images/qaddaha.png" alt="قدها؟"><div class="ss-text"><small>الراعي الرسمي</small><strong>قدها؟</strong></div></div>';
-  [['setupScreen', '.setup-topbar'], ['gameScreen', '.live-topbar'], ['resultsScreen', '.results-hero']].forEach((pair) => {
+  const html = '<div class="sponsor-strip partner-live-strip" role="group" aria-label="شركاء البرنامج"><div class="partner-live-item"><img src="/images/brand-qaddaha-app.png" alt=""><span><small>الشريك الترفيهي</small><strong>تطبيق قدها؟</strong></span></div><i aria-hidden="true"></i><div class="partner-live-item"><img src="/images/mytwinlogo.png" alt=""><span><small>الشريك الرقمي</small><strong>تطبيق My Twin</strong></span></div></div>';
+  [['gameScreen', '.live-topbar'], ['resultsScreen', '.results-hero']].forEach((pair) => {
     const screen = document.getElementById(pair[0]);
     if (!screen) return;
     if (screen.querySelector('.sponsor-strip')) return;

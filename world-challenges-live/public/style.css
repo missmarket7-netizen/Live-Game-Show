@@ -2035,6 +2035,30 @@ body:has(#liveStatsChip) .floating-sound-controls {
 
 /* Landing stays presentation-first; live FX controls remain available inside the game floor. */
 body:has(#setupScreen:not(.hidden)) #bottomActionBar,
+body:has(#setupScreen:not(.hidden)) #liveDockBar,
 body:has(#setupScreen:not(.hidden)) .floating-sound-controls,
 body:has(#setupScreen:not(.hidden)) #floatingSoundBoard,
 body:has(#setupScreen:not(.hidden)) #floatingSoundBoardResults{display:none!important}
+
+/* SOULSYNC PARTNERS — الشراكة واضحة دون إشارة رعاية */
+.partner-live-strip{width:min(calc(100% - 24px),540px);max-width:540px;min-height:58px;justify-content:space-evenly;gap:10px;margin:6px auto 12px;padding:7px 12px;border:1px solid rgba(255,201,40,.28);border-radius:14px;background:linear-gradient(110deg,rgba(18,107,255,.09),rgba(255,201,40,.08),rgba(237,22,76,.07));box-shadow:0 10px 26px rgba(0,0,0,.22)}
+.partner-live-strip::before{display:none}.partner-live-strip>i{width:1px;height:30px;background:linear-gradient(180deg,transparent,rgba(255,201,40,.48),transparent)}.partner-live-item{position:relative;display:flex;align-items:center;gap:8px;min-width:0}.partner-live-item img{width:34px;height:34px;flex:0 0 auto;padding:3px;border:1px solid rgba(255,255,255,.18);border-radius:8px!important;object-fit:contain!important;background:rgba(255,255,255,.94);box-shadow:none!important}.partner-live-item span{display:flex;flex-direction:column;gap:1px;min-width:0}.partner-live-item small{color:#aab7d0;font-size:7px;white-space:nowrap}.partner-live-item strong{color:#fff;font-size:11px;font-weight:900;white-space:nowrap}
+.audience-sponsor{gap:6px;padding:5px 8px;border-color:rgba(255,201,40,.28);border-radius:12px;background:linear-gradient(110deg,rgba(18,107,255,.08),rgba(255,201,40,.08),rgba(237,22,76,.06));box-shadow:none}.audience-sponsor img{width:30px;height:30px;flex:0 0 auto;padding:2px;border-color:rgba(255,255,255,.24);border-radius:8px;object-fit:contain;background:rgba(255,255,255,.94)}.audience-sponsor span{font-size:7px;text-align:center;white-space:nowrap}.audience-sponsor b{font-size:10px}
+
+/* ترتيب الشاشة يطابق تسلسل الحلقة: هدايا، كباتن، نتيجة، سؤال، تحكم */
+.game-screen>.live-topbar,.game-screen>.show-stage,.game-screen>.active-gift-banner,.game-screen>.captain-command,.game-screen>.score-strip,.game-screen>.redesigned-question-card,.game-screen>.control-deck,.game-screen>.game-footer{order:0}
+
+/* مساحة افتتاحية أوسع على سطح المكتب؛ تبقى ساحة الأسئلة عمودية ومهيأة للبث */
+@media(min-width:900px){
+  body:has(#setupScreen:not(.hidden)) .app-shell{width:min(100%,1440px);max-width:1440px;padding:0 28px 36px;background:radial-gradient(ellipse at 50% -8%,#202a55 0,transparent 42%),linear-gradient(180deg,#090b17 0%,#05060d 70%)}
+  body:has(#setupScreen:not(.hidden)) .setup-screen{overflow:visible}
+  .setup-screen .setup-topbar{width:min(100%,1180px);margin-inline:auto}
+  .setup-screen .home-hero{width:min(100%,1180px);min-height:clamp(560px,calc(100svh - 190px),760px);margin:16px auto 0;padding-inline:clamp(28px,5vw,72px);border:1px solid rgba(255,255,255,.12);border-radius:24px}
+  .setup-screen .channel-gates{width:min(100%,1180px);margin:18px auto 16px}
+  .setup-screen .channel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .setup-screen .network-note{width:min(100%,920px);margin-inline:auto}
+  .setup-screen #studioSetupPanel{width:min(100%,920px);margin-inline:auto}
+  .setup-screen #encounterPortal{width:min(100%,760px);margin-inline:auto}
+  .setup-screen .setup-footer{width:min(100%,920px);margin-inline:auto}
+}
+@media(max-width:430px){.partner-live-strip{gap:6px;padding:6px 7px}.partner-live-item{gap:5px}.partner-live-item img{width:28px;height:28px}.partner-live-item small{font-size:6px}.partner-live-item strong{font-size:9px}.partner-live-strip>i{height:24px}.audience-sponsor{gap:4px;padding:4px 6px}.audience-sponsor img{width:24px;height:24px}.audience-sponsor span{font-size:6px}.audience-sponsor b{font-size:9px}}
