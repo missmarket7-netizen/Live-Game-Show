@@ -1226,17 +1226,20 @@ try {
     try {
       body = body && typeof body === "object" ? body : {};
       const raw = JSON.stringify(body);
-      const blocked = /signblocked|signature_missing|signaturemissing|business plan|euler/i.test(raw);
+      const blocked = /signblocked|signature_missing|signaturemissing|business plan|free_sign_rate_limit|sign_provider_error|euler_auth_error|euler_limit/i.test(raw);
       body.sign = Object.assign({}, body.sign, {
         blocked: blocked,
-        sessionConfigured: Boolean(process.env.TIKTOK_SESSION_ID),
-        selfSignerConfigured: Boolean(process.env.TIKTOK_SIGN_ENDPOINT || process.env.TIKTOK_SIGN_API_KEY),
+        eulerKeyConfigured: Boolean(process.env.EULERSTREAM_API_KEY),
+        sessionConfigured: false,
+        selfSignerConfigured: false,
         usernameConfigured: Boolean(process.env.TIKTOK_USERNAME),
         freePathNote: blocked
-          ? "المسار المجاني العام مقيد حاليًا من مزود التوقيع (Euler/Business). العرض مستمر بالإدخال اليدوي، أو اربط Signer ذاتيًا عبر TIKTOK_SIGN_ENDPOINT."
-          : "المسار المجاني يعمل بشكل طبيعي."
+          ? "قد يمنع مزود Euler الاتصال أو تفرض حدود الخطة؛ يستمر البرنامج بالإدخال اليدوي."
+          : process.env.EULERSTREAM_API_KEY
+            ? "موصل Euler المجتمعي مهيأ؛ اختبره أثناء بث فعلي، أو استخدم الإدخال اليدوي عند الحاجة."
+            : "أضف مفتاح Euler السري في Railway لتفعيل الاتصال؛ الإدخال اليدوي متاح."
       });
-      if (body.connected === false && !body.reason) body.reason = blocked ? "signblocked" : "disconnected";
+      if (body.connected === false && !body.reason) body.reason = !process.env.EULERSTREAM_API_KEY ? "euler_key_missing" : blocked ? "euler_provider_error" : "disconnected";
     } catch (e) {}
     return origJson(body);
   };

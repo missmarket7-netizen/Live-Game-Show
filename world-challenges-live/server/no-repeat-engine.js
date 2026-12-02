@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const VERSION = "NO_REPEAT_ENGINE_V1";
+const VERSION = "NO_REPEAT_ENGINE_V2";
 const LOCK_HOURS = 48;
 const SOFT_LOCK_HOURS = 24;
 
@@ -14,8 +14,6 @@ const FREE_CATEGORIES = new Set([
   "سرعة",
   "ألغاز"
 ]);
-const EXCLUDED_CATEGORIES = new Set(["سينما مصرية", "سينما عربية"]);
-
 const SKIP_FILES = new Set([
   "cycle_state.json",
   "cycle_state_engine.json",
@@ -507,15 +505,21 @@ function pickBalanced(items, count) {
 
   for (const q of source) {
     const cat = q.category || "متنوع";
-    if (!groups.has(cat)) groups.set(cat, []);
-    groups.get(cat).push(q);
+    const difficulty = normalizeDifficulty(q.difficulty);
+    if (!groups.has(cat)) groups.set(cat, new Map());
+    const levels = groups.get(cat);
+    if (!levels.has(difficulty)) levels.set(difficulty, []);
+    levels.get(difficulty).push(q);
   }
 
-  for (const entry of groups.entries()) {
-    groups.set(entry[0], shuffle(entry[1]));
+  for (const levels of groups.values()) {
+    for (const [difficulty, list] of levels.entries()) {
+      levels.set(difficulty, shuffle(list));
+    }
   }
 
   const categories = shuffle(Array.from(groups.keys()));
+  const difficulties = ["سهل", "متوسط", "صعب"];
   const selected = [];
   const used = new Set();
 
@@ -527,18 +531,25 @@ function pickBalanced(items, count) {
     for (const cat of categories) {
       if (selected.length >= count) break;
 
-      const list = groups.get(cat);
+      const levels = groups.get(cat);
+      let categoryAdded = false;
+      const preferred = selected.length % difficulties.length;
+      const levelOrder = difficulties.slice(preferred).concat(difficulties.slice(0, preferred));
 
-      while (list.length) {
-        const q = list.shift();
-        const key = questionKey(q);
-
-        if (key && !used.has(key)) {
-          used.add(key);
-          selected.push(q);
-          added = true;
-          break;
+      for (const difficulty of levelOrder) {
+        const list = levels.get(difficulty) || [];
+        while (list.length) {
+          const q = list.shift();
+          const key = questionKey(q);
+          if (key && !used.has(key)) {
+            used.add(key);
+            selected.push(q);
+            added = true;
+            categoryAdded = true;
+            break;
+          }
         }
+        if (categoryAdded) break;
       }
     }
 
@@ -585,7 +596,7 @@ export function installNoRepeatEngine(app) {
       const difficulty = req.query.difficulty || "متدرج";
       const rawAvoid = Array.isArray(req.query.avoid) ? req.query.avoid : (req.query.avoid ? [req.query.avoid] : []);
       const avoidSet = new Set(rawAvoid.flatMap((value) => String(value).split("|")).map(keyFromText).filter(Boolean));
-      const bank = loadBankQuestions().filter((q) => !EXCLUDED_CATEGORIES.has(q.category));
+      const bank = loadBankQuestions();
       const pool = applyFilters(bank.filter((q) => !avoidSet.has(questionKey(q))), count, category, difficulty);
       const selected = pickBalanced(pool, count).slice(0, count);
       const enriched = selected.map((q, i) => ({ ...q, id: "readonly_q_" + Date.now() + "_" + i, source: q.source || "bank" }));
@@ -605,7 +616,7 @@ export function installNoRepeatEngine(app) {
         const category = body.category || "اختيارات متنوعة";
         const difficulty = body.difficulty || "متدرج";
         const avoidSet = new Set((Array.isArray(body.avoid) ? body.avoid : []).map(keyFromText).filter(Boolean));
-        const bank = loadBankQuestions().filter((q) => !EXCLUDED_CATEGORIES.has(q.category));
+        const bank = loadBankQuestions();
         const pool = applyFilters(bank.filter((q) => !avoidSet.has(questionKey(q))), count, category, difficulty);
         const usage = await getUsageMap();
         const now = Date.now();
@@ -745,5 +756,5 @@ export function installNoRepeatEngine(app) {
     }
   });
 
-  console.log("✅ NO_REPEAT_ENGINE_V1 installed");
+  console.log("✅ NO_REPEAT_ENGINE_V2 installed");
 }

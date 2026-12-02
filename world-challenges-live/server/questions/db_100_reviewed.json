@@ -1,0 +1,1090 @@
+[
+  {
+    "category": "جغرافيا",
+    "difficulty": "سهل",
+    "question": "ما هي عاصمة كندا؟",
+    "options": [
+      "تورونتو",
+      "أوتاوا",
+      "فانكوفر",
+      "مونتريال"
+    ],
+    "correctIndex": 1,
+    "answer": "أوتاوا",
+    "explanation": "الإجابة الصحيحة: أوتاوا.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 1
+  },
+  {
+    "category": "تاريخ",
+    "difficulty": "سهل",
+    "question": "من هو أول رجل وطأت قدماه سطح القمر؟",
+    "options": [
+      "باز ألدرين",
+      "يوري جاجارين",
+      "نيل أرمسترونغ",
+      "مايكل كولينز"
+    ],
+    "correctIndex": 2,
+    "answer": "نيل أرمسترونغ",
+    "explanation": "الإجابة الصحيحة: نيل أرمسترونغ.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 2
+  },
+  {
+    "category": "جغرافيا",
+    "difficulty": "سهل",
+    "question": "في أي بلد يقع برج بيزا المائل؟",
+    "options": [
+      "فرنسا",
+      "إيطاليا",
+      "اليونان",
+      "إسبانيا"
+    ],
+    "correctIndex": 1,
+    "answer": "إيطاليا",
+    "explanation": "الإجابة الصحيحة: إيطاليا.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 3
+  },
+  {
+    "category": "جغرافيا",
+    "difficulty": "سهل",
+    "question": "ما هو أكبر محيط على وجه الأرض؟",
+    "options": [
+      "المحيط الأطلسي",
+      "المحيط الهندي",
+      "المحيط الهادئ",
+      "المحيط المتجمد الشمالي"
+    ],
+    "correctIndex": 2,
+    "answer": "المحيط الهادئ",
+    "explanation": "الإجابة الصحيحة: المحيط الهادئ.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 4
+  },
+  {
+    "category": "معلومات عامة",
+    "difficulty": "متوسط",
+    "question": "هل يُعرف مؤلف واحد محدد لكتاب «ألف ليلة وليلة»؟",
+    "options": [
+      "ابن المقفع",
+      "لا يُعرف مؤلف واحد محدد",
+      "أبو تمام",
+      "المتنبي"
+    ],
+    "correctIndex": 1,
+    "answer": "لا يُعرف مؤلف واحد محدد",
+    "explanation": "الكتاب مجموعة حكايات تراثية لا يُعرف لها مؤلف واحد محدد.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 5
+  },
+  {
+    "category": "جغرافيا",
+    "difficulty": "سهل",
+    "question": "ما هي أصغر دولة في العالم من حيث المساحة؟",
+    "options": [
+      "موناكو",
+      "الفاتيكان",
+      "ناورو",
+      "سان مارينو"
+    ],
+    "correctIndex": 1,
+    "answer": "الفاتيكان",
+    "explanation": "الإجابة الصحيحة: الفاتيكان.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 7
+  },
+  {
+    "category": "تاريخ",
+    "difficulty": "متوسط",
+    "question": "من قاد الرحلة الأوروبية التي وصلت إلى جزر الكاريبي عام 1492؟",
+    "options": [
+      "فرديناند ماجلان",
+      "ماركو بولو",
+      "كريستوفر كولومبوس",
+      "فاسكو دا جاما"
+    ],
+    "correctIndex": 2,
+    "answer": "كريستوفر كولومبوس",
+    "explanation": "وصل كولومبوس إلى جزر الكاريبي عام 1492؛ وكانت الأمريكتان مأهولتين بشعوبها قبل ذلك بآلاف السنين.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 8
+  },
+  {
+    "category": "جغرافيا",
+    "difficulty": "سهل",
+    "question": "ما هو النهر الذي يمر بالعاصمة المصرية القاهرة؟",
+    "options": [
+      "دجلة",
+      "الفرات",
+      "النيل",
+      "الأمازون"
+    ],
+    "correctIndex": 2,
+    "answer": "النيل",
+    "explanation": "الإجابة الصحيحة: النيل.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 9
+  },
+  {
+    "category": "جغرافيا",
+    "difficulty": "سهل",
+    "question": "أين تقع جبال الألب؟",
+    "options": [
+      "آسيا",
+      "أوروبا",
+      "أمريكا الشمالية",
+      "أفريقيا"
+    ],
+    "correctIndex": 1,
+    "answer": "أوروبا",
+    "explanation": "الإجابة الصحيحة: أوروبا.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 10
+  },
+  {
+    "category": "تاريخ",
+    "difficulty": "صعب",
+    "question": "بحسب بعض الروايات القديمة، إلى أي ملك تُنسب حدائق بابل المعلقة تقليديًا، مع بقاء النسبة محل خلاف؟",
+    "options": [
+      "حمورابي",
+      "نبوخذ نصر الثاني",
+      "سرجون الأكدي",
+      "آشور بانيبال"
+    ],
+    "correctIndex": 1,
+    "answer": "نبوخذ نصر الثاني",
+    "explanation": "هذه نسبة تقليدية غير محسومة؛ فالأدلة الأثرية وتحديد موقع الحدائق ما زالا محل نقاش.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 11
+  },
+  {
+    "category": "معلومات عامة",
+    "difficulty": "سهل",
+    "question": "ما هي الدولة التي تُعرف ببلاد الشمس المشرقة؟",
+    "options": [
+      "الصين",
+      "كوريا الجنوبية",
+      "اليابان",
+      "فيتنام"
+    ],
+    "correctIndex": 2,
+    "answer": "اليابان",
+    "explanation": "الإجابة الصحيحة: اليابان.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 12
+  },
+  {
+    "category": "تاريخ",
+    "difficulty": "صعب",
+    "question": "أي مدينة يصفها موقع اليونسكو بأنها من بين أقدم المدن المأهولة باستمرار؟",
+    "options": [
+      "القدس",
+      "دمشق",
+      "أثينا",
+      "روما"
+    ],
+    "correctIndex": 1,
+    "answer": "دمشق",
+    "explanation": "تصف اليونسكو دمشق بأنها من بين أقدم المدن المأهولة باستمرار، لا بأنها الأقدم قطعًا.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 14
+  },
+  {
+    "category": "جغرافيا",
+    "difficulty": "متوسط",
+    "question": "ما هي الجزر التي تُعرف باسم \"أرض النار\"؟",
+    "options": [
+      "تييرا ديل فويغو",
+      "جزر غالاباغوس",
+      "جزر المالديف",
+      "جزر الكاريبي"
+    ],
+    "correctIndex": 0,
+    "answer": "تييرا ديل فويغو",
+    "explanation": "الإجابة الصحيحة: تييرا ديل فويغو.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 15
+  },
+  {
+    "category": "تاريخ",
+    "difficulty": "صعب",
+    "question": "في أي دولة وقعت حرب المائة عام؟",
+    "options": [
+      "ألمانيا",
+      "فرنسا وإنجلترا",
+      "روسيا واليابان",
+      "إسبانيا والبرتغال"
+    ],
+    "correctIndex": 1,
+    "answer": "فرنسا وإنجلترا",
+    "explanation": "الإجابة الصحيحة: فرنسا وإنجلترا.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 16
+  },
+  {
+    "category": "تاريخ",
+    "difficulty": "صعب",
+    "question": "من هو المستكشف الأوروبي الذي قام بأول وصول أوروبي موثق إلى أستراليا عام 1606؟",
+    "options": [
+      "جيمس كوك",
+      "أبيل تاسمان",
+      "كريستوفر كولومبوس",
+      "ويليم يانسزون"
+    ],
+    "correctIndex": 3,
+    "answer": "ويليم يانسزون",
+    "explanation": "تذكر المكتبة الوطنية الأسترالية أن أول وصول أوروبي موثق كان لويليم يانسزون عام 1606؛ ويُفضّل تجنب لفظ «اكتشف» بلا تقييد.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 17
+  },
+  {
+    "category": "جغرافيا",
+    "difficulty": "سهل",
+    "question": "ما هو أكبر صحراء حارة في العالم؟",
+    "options": [
+      "صحراء غوبي",
+      "الصحراء الكبرى",
+      "الصحراء العربية",
+      "صحراء كالهاري"
+    ],
+    "correctIndex": 1,
+    "answer": "الصحراء الكبرى",
+    "explanation": "الإجابة الصحيحة: الصحراء الكبرى.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 18
+  },
+  {
+    "category": "جغرافيا",
+    "difficulty": "صعب",
+    "question": "ما أطول سلسلة جبلية قارية على اليابسة؟",
+    "options": [
+      "جبال الهيمالايا",
+      "جبال روكي",
+      "جبال الأنديز",
+      "جبال الألب"
+    ],
+    "correctIndex": 2,
+    "answer": "جبال الأنديز",
+    "explanation": "جبال الأنديز هي أطول سلسلة جبلية قارية فوق اليابسة.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 20
+  },
+  {
+    "category": "علوم",
+    "difficulty": "متوسط",
+    "question": "ما هو العنصر الأكثر وفرة في قشرة الأرض؟",
+    "options": [
+      "الحديد",
+      "الألومنيوم",
+      "الأكسجين",
+      "السيليكون"
+    ],
+    "correctIndex": 2,
+    "answer": "الأكسجين",
+    "explanation": "الإجابة الصحيحة: الأكسجين.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 21
+  },
+  {
+    "category": "علوم",
+    "difficulty": "سهل",
+    "question": "ما هو الكوكب الأحمر؟",
+    "options": [
+      "الزهرة",
+      "المريخ",
+      "المشتري",
+      "زحل"
+    ],
+    "correctIndex": 1,
+    "answer": "المريخ",
+    "explanation": "الإجابة الصحيحة: المريخ.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 22
+  },
+  {
+    "category": "علوم",
+    "difficulty": "سهل",
+    "question": "ما هي أصغر عظمة في جسم الإنسان؟",
+    "options": [
+      "عظمة الفك",
+      "عظمة الركاب )الموجودة في الأذن(",
+      "عظمة الأنف",
+      "عظمة الأصبع"
+    ],
+    "correctIndex": 1,
+    "answer": "عظمة الركاب )الموجودة في الأذن(",
+    "explanation": "الإجابة الصحيحة: عظمة الركاب )الموجودة في الأذن(.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 23
+  },
+  {
+    "category": "علوم",
+    "difficulty": "سهل",
+    "question": "ما هي وحدة قياس القوة في النظام الدولي للوحدات؟",
+    "options": [
+      "الجول",
+      "النيوتن",
+      "الوات",
+      "الباسكال"
+    ],
+    "correctIndex": 1,
+    "answer": "النيوتن",
+    "explanation": "الإجابة الصحيحة: النيوتن.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 25
+  },
+  {
+    "category": "علوم",
+    "difficulty": "متوسط",
+    "question": "ما هو المعدن السائل الوحيد في درجة حرارة الغرفة؟",
+    "options": [
+      "الذهب",
+      "الزئبق",
+      "الفضة",
+      "الرصاص"
+    ],
+    "correctIndex": 1,
+    "answer": "الزئبق",
+    "explanation": "الإجابة الصحيحة: الزئبق.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 26
+  },
+  {
+    "category": "علوم",
+    "difficulty": "صعب",
+    "question": "وفق أحدث الأرقام المعروضة في صفحات ناسا التي جرى التحقق منها في 1 ديسمبر 2026، أيهما يملك أقمارًا أكثر: زحل أم المشتري؟",
+    "options": [
+      "المشتري",
+      "زحل",
+      "أورانوس",
+      "نبتون"
+    ],
+    "correctIndex": 1,
+    "answer": "زحل",
+    "explanation": "تعرض صفحات ناسا عند التحقق 293 قمرًا مؤكدًا لزحل و115 قمرًا معترفًا بها رسميًا للمشتري؛ وقد تتغير الأرقام مع الاكتشافات.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 27
+  },
+  {
+    "category": "علوم",
+    "difficulty": "سهل",
+    "question": "ما هو العنصر الكيميائي الذي رمزه \"Au\"؟",
+    "options": [
+      "الفضة",
+      "الذهب",
+      "النحاس",
+      "الحديد"
+    ],
+    "correctIndex": 1,
+    "answer": "الذهب",
+    "explanation": "الإجابة الصحيحة: الذهب.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 29
+  },
+  {
+    "category": "علوم",
+    "difficulty": "سهل",
+    "question": "ما هو الغاز الذي يشكل الجزء الأكبر من الغلاف الجوي للأرض؟",
+    "options": [
+      "الأكسجين",
+      "النيتروجين",
+      "ثاني أكسيد الكربون",
+      "الأرجون"
+    ],
+    "correctIndex": 1,
+    "answer": "النيتروجين",
+    "explanation": "الإجابة الصحيحة: النيتروجين.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 32
+  },
+  {
+    "category": "علوم",
+    "difficulty": "صعب",
+    "question": "ما هو القانون الذي ينص على أن \"لكل فعل رد فعل مساوٍ له في المقدار ومعاكس له في الاتجاه\"؟",
+    "options": [
+      "قانون نيوتن الأول",
+      "قانون نيوتن الثاني",
+      "قانون نيوتن الثالث",
+      "قانون الجاذبية لنيوتن"
+    ],
+    "correctIndex": 2,
+    "answer": "قانون نيوتن الثالث",
+    "explanation": "الإجابة الصحيحة: قانون نيوتن الثالث.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 33
+  },
+  {
+    "category": "علوم",
+    "difficulty": "سهل",
+    "question": "ما هو أكبر حيوان على وجه الأرض؟",
+    "options": [
+      "الفيل الإفريقي",
+      "الحوت الأزرق",
+      "الديناصور",
+      "القرش الأبيض الكبير"
+    ],
+    "correctIndex": 1,
+    "answer": "الحوت الأزرق",
+    "explanation": "الإجابة الصحيحة: الحوت الأزرق.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 34
+  },
+  {
+    "category": "علوم",
+    "difficulty": "صعب",
+    "question": "ما هو الاسم العلمي للإنسان الحديث؟",
+    "options": [
+      "هومو إريكتوس",
+      "هومو سابينس",
+      "إنسان نياندرتال",
+      "هومو هابيليس"
+    ],
+    "correctIndex": 1,
+    "answer": "هومو سابينس",
+    "explanation": "الإجابة الصحيحة: هومو سابينس.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 35
+  },
+  {
+    "category": "علوم",
+    "difficulty": "سهل",
+    "question": "ما هو الكوكب الأكثر سخونة في المجموعة الشمسية؟",
+    "options": [
+      "عطارد",
+      "الزهرة",
+      "المريخ",
+      "الأرض"
+    ],
+    "correctIndex": 1,
+    "answer": "الزهرة",
+    "explanation": "الإجابة الصحيحة: الزهرة.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 37
+  },
+  {
+    "category": "علوم",
+    "difficulty": "صعب",
+    "question": "ما هو أكبر عضو داخلي في جسم الإنسان؟",
+    "options": [
+      "القلب",
+      "الكبد",
+      "الدماغ",
+      "الرئة"
+    ],
+    "correctIndex": 1,
+    "answer": "الكبد",
+    "explanation": "الإجابة الصحيحة: الكبد.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 39
+  },
+  {
+    "category": "علوم",
+    "difficulty": "سهل",
+    "question": "ما هو الغاز الذي تستخدمه النباتات في عملية التمثيل الضوئي؟",
+    "options": [
+      "الأكسجين",
+      "ثاني أكسيد الكربون",
+      "النيتروجين",
+      "الميثان"
+    ],
+    "correctIndex": 1,
+    "answer": "ثاني أكسيد الكربون",
+    "explanation": "الإجابة الصحيحة: ثاني أكسيد الكربون.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 40
+  },
+  {
+    "category": "معلومات عامة",
+    "difficulty": "سهل",
+    "question": "من هو الرسام الذي رسم لوحة \"الموناليزا\"؟",
+    "options": [
+      "فنسنت فان جوخ",
+      "ليوناردو دافنشي",
+      "بابلو بيكاسو",
+      "مايكل أنجلو"
+    ],
+    "correctIndex": 1,
+    "answer": "ليوناردو دافنشي",
+    "explanation": "الإجابة الصحيحة: ليوناردو دافنشي.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 41
+  },
+  {
+    "category": "معلومات عامة",
+    "difficulty": "صعب",
+    "question": "من هو مؤلف ملحمة \"الإلياذة\" و\"الأوديسة\"؟",
+    "options": [
+      "فرجيل",
+      "هوميروس",
+      "سوفوكليس",
+      "يوربيدس"
+    ],
+    "correctIndex": 1,
+    "answer": "هوميروس",
+    "explanation": "الإجابة الصحيحة: هوميروس.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 42
+  },
+  {
+    "category": "رياضة",
+    "difficulty": "متوسط",
+    "question": "ما الرياضة الأولمبية التي تضم مسابقات الجري والقفز والرمي؟",
+    "options": [
+      "كرة القدم",
+      "ألعاب القوى",
+      "الجمباز",
+      "السباحة"
+    ],
+    "correctIndex": 1,
+    "answer": "ألعاب القوى",
+    "explanation": "تضم ألعاب القوى مسابقات الجري والقفز والرمي ضمن البرنامج الأولمبي.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 43
+  },
+  {
+    "category": "معلومات عامة",
+    "difficulty": "سهل",
+    "question": "من هو الكاتب المسرحي الإنجليزي الشهير الذي كتب \"هاملت\" و\"روميو وجولييت\"؟",
+    "options": [
+      "تشارلز ديكنز",
+      "ويليام شكسبير",
+      "جين أوستن",
+      "جورج أورويل"
+    ],
+    "correctIndex": 1,
+    "answer": "ويليام شكسبير",
+    "explanation": "الإجابة الصحيحة: ويليام شكسبير.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 44
+  },
+  {
+    "category": "معلومات عامة",
+    "difficulty": "صعب",
+    "question": "أي فنان قام بنحت تمثال \"داود\" الشهير؟",
+    "options": [
+      "دوناتيلو",
+      "مايكل أنجلو",
+      "رفائيل",
+      "برنيني"
+    ],
+    "correctIndex": 1,
+    "answer": "مايكل أنجلو",
+    "explanation": "الإجابة الصحيحة: مايكل أنجلو.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 45
+  },
+  {
+    "category": "معلومات عامة",
+    "difficulty": "متوسط",
+    "question": "أي مدينة مغربية تحتضن جامعة القرويين التاريخية؟",
+    "options": [
+      "الرباط",
+      "فاس",
+      "مراكش",
+      "الدار البيضاء"
+    ],
+    "correctIndex": 1,
+    "answer": "فاس",
+    "explanation": "تقع جامعة القرويين التاريخية في مدينة فاس.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 46
+  },
+  {
+    "category": "معلومات عامة",
+    "difficulty": "سهل",
+    "question": "من هو الكوميدي الأمريكي الذي اشتهر بشخصية «المتشرد الصغير» (The Little Tramp)؟",
+    "options": [
+      "باستر كيتون",
+      "تشارلي شابلن",
+      "لوريل وهاردي",
+      "أبوت وكوستيلو"
+    ],
+    "correctIndex": 1,
+    "answer": "تشارلي شابلن",
+    "explanation": "اشتهر تشارلي شابلن بشخصية المتشرد الصغير في أفلامه الصامتة.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 47
+  },
+  {
+    "category": "معلومات عامة",
+    "difficulty": "سهل",
+    "question": "من هو الروائي المصري الحائز على جائزة نوبل في الأدب؟",
+    "options": [
+      "طه حسين",
+      "نجيب محفوظ",
+      "يوسف إدريس",
+      "محمود درويش"
+    ],
+    "correctIndex": 1,
+    "answer": "نجيب محفوظ",
+    "explanation": "الإجابة الصحيحة: نجيب محفوظ.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 49
+  },
+  {
+    "category": "معلومات عامة",
+    "difficulty": "متوسط",
+    "question": "ما هو نوع الموسيقى الذي اُشتهر به ألفيس بريسلي؟",
+    "options": [
+      "الجاز",
+      "الروك آند رول",
+      "الكلاسيكية",
+      "البلوز"
+    ],
+    "correctIndex": 1,
+    "answer": "الروك آند رول",
+    "explanation": "الإجابة الصحيحة: الروك آند رول.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 50
+  },
+  {
+    "category": "رياضة",
+    "difficulty": "سهل",
+    "question": "أي منتخب فاز بأول كأس عالم لكرة القدم في عام 1930؟",
+    "options": [
+      "البرازيل",
+      "أوروغواي",
+      "إيطاليا",
+      "الأرجنتين"
+    ],
+    "correctIndex": 1,
+    "answer": "أوروغواي",
+    "explanation": "الإجابة الصحيحة: أوروغواي.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 51
+  },
+  {
+    "category": "تاريخ",
+    "difficulty": "صعب",
+    "question": "من ألّف النشيد الوطني الفرنسي \"لامارسييز\"؟",
+    "options": [
+      "جان بابتيست لولي",
+      "رودجيه دي ليل",
+      "كلود ديبوسي",
+      "جورج بيزيه"
+    ],
+    "correctIndex": 1,
+    "answer": "رودجيه دي ليل",
+    "explanation": "الإجابة الصحيحة: رودجيه دي ليل.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 52
+  },
+  {
+    "category": "رياضة",
+    "difficulty": "صعب",
+    "question": "أي فن قتالي ياباني يركز على الرمي والتثبيت؟",
+    "options": [
+      "المصارعة",
+      "الجودو",
+      "التايكوندو",
+      "الملاكمة"
+    ],
+    "correctIndex": 1,
+    "answer": "الجودو",
+    "explanation": "يركز الجودو على الرمي والسيطرة والتثبيت، وهو فن قتالي ياباني.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 53
+  },
+  {
+    "category": "معلومات عامة",
+    "difficulty": "صعب",
+    "question": "من هو الشاعر الجاهلي الذي عُرف ب \"الملك الضليل\"؟",
+    "options": [
+      "عنترة بن شداد",
+      "امرؤ القيس",
+      "زهير بن أبي سُلمى",
+      "طرفة بن العبد"
+    ],
+    "correctIndex": 1,
+    "answer": "امرؤ القيس",
+    "explanation": "الإجابة الصحيحة: امرؤ القيس.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 56
+  },
+  {
+    "category": "معلومات عامة",
+    "difficulty": "سهل",
+    "question": "في أي مدينة يقع متحف اللوفر الشهير؟",
+    "options": [
+      "لندن",
+      "باريس",
+      "روما",
+      "برلين"
+    ],
+    "correctIndex": 1,
+    "answer": "باريس",
+    "explanation": "الإجابة الصحيحة: باريس.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 57
+  },
+  {
+    "category": "رياضة",
+    "difficulty": "سهل",
+    "question": "من هو اللاعب الذي يُعرف ب \"الجوهرة السوداء\" في كرة القدم؟",
+    "options": [
+      "دييغو مارادونا",
+      "بيليه",
+      "يوهان كرويف",
+      "زين الدين زيدان"
+    ],
+    "correctIndex": 1,
+    "answer": "بيليه",
+    "explanation": "الإجابة الصحيحة: بيليه.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 59
+  },
+  {
+    "category": "رياضة",
+    "difficulty": "سهل",
+    "question": "ما هو نوع فن الدفاع عن النفس الذي نشأ في اليابان ويعتمد على الرمي والتثبيت؟",
+    "options": [
+      "الكاراتيه",
+      "الجودو",
+      "الأيكيدو",
+      "السومو"
+    ],
+    "correctIndex": 1,
+    "answer": "الجودو",
+    "explanation": "الإجابة الصحيحة: الجودو.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 60
+  },
+  {
+    "category": "تكنولوجيا",
+    "difficulty": "سهل",
+    "question": "من أسس شركة مايكروسوفت مع بول ألين؟",
+    "options": [
+      "ستيف جوبز",
+      "بيل جيتس",
+      "مارك زوكربيرغ",
+      "لاري بيدج"
+    ],
+    "correctIndex": 1,
+    "answer": "بيل جيتس",
+    "explanation": "أسس بيل غيتس وبول ألين شركة مايكروسوفت عام 1975.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 65
+  },
+  {
+    "category": "تكنولوجيا",
+    "difficulty": "سهل",
+    "question": "ما هو جزء الكمبيوتر الذي يُعتبر \"عقل\" الجهاز؟",
+    "options": [
+      "القرص الصلب (HDD)",
+      "وحدة المعالجة المركزية (CPU)",
+      "ذاكرة الوصول العشوائي (RAM)",
+      "بطاقة الرسومات (GPU)"
+    ],
+    "correctIndex": 1,
+    "answer": "وحدة المعالجة المركزية (CPU)",
+    "explanation": "الإجابة الصحيحة: وحدة المعالجة المركزية (CPU).",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 72
+  },
+  {
+    "category": "تكنولوجيا",
+    "difficulty": "سهل",
+    "question": "أي تقنية لاسلكية تُستخدم عادة لربط الأجهزة بشبكة محلية؟",
+    "options": [
+      "Bluetooth",
+      "Wi-Fi",
+      "شبكة الجيل الرابع (4G)",
+      "USB"
+    ],
+    "correctIndex": 1,
+    "answer": "Wi-Fi",
+    "explanation": "تُستخدم Wi-Fi لربط الأجهزة لاسلكيًا بشبكة محلية.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 74
+  },
+  {
+    "category": "تكنولوجيا",
+    "difficulty": "متوسط",
+    "question": "أي حقل في البريد الإلكتروني يضيف مستلمًا يرى عناوين المستلمين الآخرين؟",
+    "options": [
+      "To",
+      "Cc",
+      "Bcc",
+      "Subject"
+    ],
+    "correctIndex": 1,
+    "answer": "Cc",
+    "explanation": "يُظهر حقل Cc للمستلمين عناوين المستلمين الآخرين؛ أما Bcc فيُخفيها عنهم وفق سلوك البريد المعتاد.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 76
+  },
+  {
+    "category": "تكنولوجيا",
+    "difficulty": "صعب",
+    "question": "ما اختصار ذاكرة القراءة فقط في الحاسوب؟",
+    "options": [
+      "ذاكرة الوصول العشوائي (RAM)",
+      "ذاكرة القراءة فقط (ROM)",
+      "الذاكرة الفلاشية Memory) (Flash",
+      "ذاكرة التخزين المؤقت Memory) (Cache"
+    ],
+    "correctIndex": 1,
+    "answer": "ذاكرة القراءة فقط (ROM)",
+    "explanation": "ROM اختصار Read-Only Memory، أي ذاكرة القراءة فقط؛ ولا يعني ذلك أن كل التخزين غير المتطاير هو ROM.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 78
+  },
+  {
+    "category": "تاريخ",
+    "difficulty": "سهل",
+    "question": "ما هو الاسم القديم لمدينة إسطنبول التركية؟",
+    "options": [
+      "أنقرة",
+      "القسطنطينية",
+      "أفسس",
+      "طروادة"
+    ],
+    "correctIndex": 1,
+    "answer": "القسطنطينية",
+    "explanation": "الإجابة الصحيحة: القسطنطينية.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 81
+  },
+  {
+    "category": "معلومات عامة",
+    "difficulty": "سهل",
+    "question": "ما هو اللون الذي يرمز إلى السلام في العديد من الثقافات؟",
+    "options": [
+      "الأحمر",
+      "الأبيض",
+      "الأسود",
+      "الأصفر"
+    ],
+    "correctIndex": 1,
+    "answer": "الأبيض",
+    "explanation": "الإجابة الصحيحة: الأبيض.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 82
+  },
+  {
+    "category": "معلومات عامة",
+    "difficulty": "صعب",
+    "question": "ما اسم المكتبة الوطنية الأمريكية التي يقع مقرها في واشنطن العاصمة؟",
+    "options": [
+      "مكتبة برلين الحكومية",
+      "مكتبة الكونغرس الأمريكية",
+      "المكتبة البريطانية",
+      "المكتبة الوطنية الفرنسية"
+    ],
+    "correctIndex": 1,
+    "answer": "مكتبة الكونغرس الأمريكية",
+    "explanation": "تقع مكتبة الكونغرس الأمريكية في واشنطن العاصمة.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 83
+  },
+  {
+    "category": "تاريخ",
+    "difficulty": "سهل",
+    "question": "ما اسم العملة الرسمية للمملكة المتحدة؟",
+    "options": [
+      "اليورو",
+      "الجنيه الإسترليني",
+      "الدولار",
+      "الفرنك"
+    ],
+    "correctIndex": 1,
+    "answer": "الجنيه الإسترليني",
+    "explanation": "الجنيه الإسترليني هو العملة الرسمية للمملكة المتحدة.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 85
+  },
+  {
+    "category": "معلومات عامة",
+    "difficulty": "سهل",
+    "question": "أي طبق إيطالي يُحضّر عادة من عجينة مخبوزة مع صلصة وإضافات؟",
+    "options": [
+      "الريزوتو",
+      "البيتزا",
+      "اللازانيا",
+      "التيراميسو"
+    ],
+    "correctIndex": 1,
+    "answer": "البيتزا",
+    "explanation": "البيتزا طبق إيطالي يعتمد عادة على عجينة مخبوزة مع صلصة وإضافات.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 86
+  },
+  {
+    "category": "علوم",
+    "difficulty": "سهل",
+    "question": "ما الكوكب الذي يُعرف مجازًا بجوهرة النظام الشمسي بسبب حلقاته؟",
+    "options": [
+      "المشتري",
+      "زحل",
+      "أورانوس",
+      "نبتون"
+    ],
+    "correctIndex": 1,
+    "answer": "زحل",
+    "explanation": "تشتهر حلقات زحل، وهي تتكون أساسًا من جسيمات جليدية وصخرية.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 87
+  },
+  {
+    "category": "معلومات عامة",
+    "difficulty": "سهل",
+    "question": "ما الحيوان الذي يُعد من الرموز الوطنية للصين؟",
+    "options": [
+      "النمر الصيني",
+      "الباندا العملاقة",
+      "التنين الصيني",
+      "الدب القطبي"
+    ],
+    "correctIndex": 1,
+    "answer": "الباندا العملاقة",
+    "explanation": "الباندا العملاقة رمز وطني معروف للصين؛ حُذفت صفة «مهدد بالانقراض» لتجنب تصنيف قديم أو ملتبس.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 88
+  },
+  {
+    "category": "علوم",
+    "difficulty": "متوسط",
+    "question": "ما هو العنصر الكيميائي الذي يُعرف ب \"ملك الفلزات\"؟",
+    "options": [
+      "الحديد",
+      "الذهب",
+      "البلاتين",
+      "النحاس"
+    ],
+    "correctIndex": 1,
+    "answer": "الذهب",
+    "explanation": "الإجابة الصحيحة: الذهب.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 89
+  },
+  {
+    "category": "معلومات عامة",
+    "difficulty": "سهل",
+    "question": "ما اسم أعلى ممثل دبلوماسي لدولة لدى دولة أخرى، والذي يرأس عادة سفارتها؟",
+    "options": [
+      "قنصل",
+      "سفير",
+      "مندوب",
+      "وكيل"
+    ],
+    "correctIndex": 1,
+    "answer": "سفير",
+    "explanation": "السفير هو أعلى ممثل دبلوماسي معتمد عادة لدى الدولة المضيفة ويرأس السفارة.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 90
+  },
+  {
+    "category": "جغرافيا",
+    "difficulty": "سهل",
+    "question": "ما هي الدولة التي تُعرف ب \"أرض الألف بحيرة\"؟",
+    "options": [
+      "السويد",
+      "فنلندا",
+      "كندا",
+      "النرويج"
+    ],
+    "correctIndex": 1,
+    "answer": "فنلندا",
+    "explanation": "الإجابة الصحيحة: فنلندا.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 92
+  },
+  {
+    "category": "معلومات عامة",
+    "difficulty": "صعب",
+    "question": "في نموذج الألوان التقليدي للرسم بالأصباغ، أي لون ليس لونًا أساسيًا؟",
+    "options": [
+      "الأحمر",
+      "الأخضر",
+      "الأزرق",
+      "الأصفر"
+    ],
+    "correctIndex": 1,
+    "answer": "الأخضر",
+    "explanation": "في نموذج الأصباغ التقليدي RYB، الألوان الأساسية هي الأحمر والأصفر والأزرق، والأخضر لون ثانوي.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 93
+  },
+  {
+    "category": "معلومات عامة",
+    "difficulty": "صعب",
+    "question": "في أي كوكبة يقع التجمع النجمي المعروف بالمغرفة الكبرى؟",
+    "options": [
+      "الجبار",
+      "الدب الأكبر",
+      "الدب الأصغر",
+      "ذات الكرسي"
+    ],
+    "correctIndex": 1,
+    "answer": "الدب الأكبر",
+    "explanation": "المغرفة الكبرى تجمع نجمي (asterism) يقع داخل كوكبة الدب الأكبر.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 95
+  },
+  {
+    "category": "معلومات عامة",
+    "difficulty": "سهل",
+    "question": "ما هو أشهر طبق مكسيكي تقليدي يعتمد على التورتيا المحشوة؟",
+    "options": [
+      "بوريتو",
+      "تاكو",
+      "ناتشوز",
+      "كاساديا"
+    ],
+    "correctIndex": 1,
+    "answer": "تاكو",
+    "explanation": "الإجابة الصحيحة: تاكو.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 96
+  },
+  {
+    "category": "معلومات عامة",
+    "difficulty": "سهل",
+    "question": "ما هو الاسم الذي يُطلق على فن طي الورق الياباني؟",
+    "options": [
+      "إيكيبانا",
+      "أوريغامي",
+      "بونساي",
+      "كيمونو"
+    ],
+    "correctIndex": 1,
+    "answer": "أوريغامي",
+    "explanation": "الإجابة الصحيحة: أوريغامي.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 97
+  },
+  {
+    "category": "علوم",
+    "difficulty": "صعب",
+    "question": "أي الحيوانين أكبر كتلة: قرش الحوت أم الحبار الضخم؟",
+    "options": [
+      "القرش الحوت",
+      "الحبار الضخم",
+      "الإخطبوط",
+      "سمكة الشمس المحيطية"
+    ],
+    "correctIndex": 0,
+    "answer": "القرش الحوت",
+    "explanation": "قرش الحوت أكبر كتلةً بوضوح؛ أما قياس 13 مترًا المنسوب للحبار الضخم فيشمل اللوامس ولا يثبت أنه الأضخم كتلة.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 99
+  },
+  {
+    "category": "علوم",
+    "difficulty": "سهل",
+    "question": "ما هو الاسم الذي يطلق على الجزء المركزي من الذرة؟",
+    "options": [
+      "الإلكترون",
+      "النواة",
+      "البروتون",
+      "النيوترون"
+    ],
+    "correctIndex": 1,
+    "answer": "النواة",
+    "explanation": "الإجابة الصحيحة: النواة.",
+    "source": "reviewed-100-questions",
+    "sourceQuestionNumber": 100
+  }
+]

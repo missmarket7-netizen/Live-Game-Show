@@ -457,8 +457,6 @@
       <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)">
         <label for="tiktokUsername">TikTok LIVE @username</label>
         <input id="tiktokUsername" maxlength="100" placeholder="مثال: creator_live" autocomplete="off">
-        <label for="tiktokRoomId" style="margin-top:8px">Room ID مرجعي اختياري</label>
-        <input id="tiktokRoomId" inputmode="numeric" maxlength="100" placeholder="للتوثيق فقط؛ الاتصال يعتمد @username" autocomplete="off">
         <div class="btn-row">
           <button class="btn accent" id="tiktokConnectBtn" type="button">اتصال مباشر</button>
           <button class="btn danger" id="tiktokDisconnectBtn" type="button">فصل</button>
@@ -468,7 +466,7 @@
           <div>الإعجابات: <b id="likeCount">0</b> · التعليقات: <b id="commentCount">0</b></div>
           <details style="margin-top:8px;font-size:10px;opacity:.82">
             <summary style="cursor:pointer;color:var(--cyan)">طريقة التفعيل والقيود</summary>
-            <p style="margin-top:6px;line-height:1.7">شغّل الخادم بأمر <b>npm start</b>، ثم أدخل @username للبث. Room ID مرجع اختياري ولا يستبدل username في الموصل الحالي. الموصل غير رسمي وقد يتغير مع TikTok، ولا تضع مفتاح التوقيع في المتصفح. مكتبة الاتصال الحالية AGPL-3.0-only؛ راجع الترخيص قبل النشر التجاري.</p>
+            <p style="margin-top:6px;line-height:1.7">اتصال LIVE المجتمعي يتطلب ضبط EULERSTREAM_API_KEY كسر في Railway. أدخل @username للبث فقط؛ مفتاح Euler يبقى على الخادم ولا يُرسل للمتصفح، وملفات جلسة TikTok لا تُستخدم ولا تُرسل إلى Euler. أوامر الاتصال والفصل تتطلب مفتاح المشغّل: تحقّق منه في الصفحة الرئيسية ثم افتح الاستراحة في التبويب نفسه. مزود النقل مجتمعي وغير رسمي وقد يتغير مع TikTok. عند غياب المفتاح، أضف المشاركين وشغّل المشهد يدويًا.</p>
           </details>
         </div>
       </div>

@@ -105,23 +105,26 @@ function handleLiveStatus(status) {
 }
 
 function liveUserKey(event) {
-  return event?.user?.id || event?.user?.uniqueId || event?.user?.nickname || '';
+  return event?.user?.idStr || event?.user?.id || event?.user?.uniqueId || event?.user?.nickname ||
+    event?.uniqueId || event?.userId || event?.name || event?.nickname || '';
 }
 
 function participantForLiveUser(event) {
-  const key = liveUserKey(event);
+  const key = String(liveUserKey(event) || '').trim();
   if (!key) return null;
   const existingId = state.live.participantIds.get(key);
   if (existingId && state.participants.has(existingId)) return state.participants.get(existingId);
-  const user = event.user || {};
+  const user = event.user || event;
+  const uniqueId = user.uniqueId || event.uniqueId || '';
+  const name = user.nickname || user.displayId || event.name || event.nickname || uniqueId || 'مشاهد';
   const id = `live-${key}`.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 70);
-  const mesh = addParticipant({ id, name: user.nickname || user.uniqueId || 'مشاهد', handle: user.uniqueId ? `@${user.uniqueId.replace(/^@/, '')}` : '@live_viewer' });
+  const mesh = addParticipant({ id, name, handle: uniqueId ? `@${String(uniqueId).replace(/^@/, '')}` : '@live_viewer' });
   if (mesh) state.live.participantIds.set(key, id);
   return mesh;
 }
 
 function giftTierFromEvent(event) {
-  const diamonds = Number(event?.diamondCount || 0);
+  const diamonds = Number(event?.diamonds || event?.diamondCount || 0);
   if (diamonds >= 1000) return 'mega';
   if (diamonds >= 300) return 'big';
   if (diamonds >= 30) return 'medium';
@@ -132,9 +135,9 @@ function handleLiveEvent(event) {
   if (!event?.type) return;
   if (event.type === 'viewerCount') { state.live.viewerCount = Number(event.count || 0); viewerCountLabel.textContent = state.live.viewerCount.toLocaleString('ar'); return; }
   if (event.type === 'like') { state.live.likes += Number(event.count || 1); likeCountLabel.textContent = state.live.likes.toLocaleString('ar'); return; }
-  if (event.type === 'comment') {
+  if (event.type === 'chat' || event.type === 'comment') {
     state.live.comments += 1; commentCountLabel.textContent = state.live.comments.toLocaleString('ar');
-    const text = String(event.text || '').toLowerCase();
+    const text = String(event.comment || event.text || event.message || '').toLowerCase();
     const participant = participantForLiveUser(event);
     if (participant && /(space|قدها|عالم التحديات|ساحة)/i.test(text)) { participant.userData.state = 'dance'; participant.userData.actionUntil = performance.now() + 4500; showToast(`🚀 ${participant.userData.name} دخل الرقص`); }
     return;
@@ -144,7 +147,7 @@ function handleLiveEvent(event) {
     runGiftAction(giftTierFromEvent(event), participant, event);
     return;
   }
-  if (event.type === 'follow' || event.type === 'share' || event.type === 'join') participantForLiveUser(event);
+  if (['follow', 'share', 'join', 'member', 'audience-join'].includes(event.type)) participantForLiveUser(event);
   if (event.type === 'liveEnd') { showToast('انتهى TikTok LIVE — عادت المحطة إلى الوضع اليدوي'); handleLiveStatus({ status: 'offline' }); }
 }
 
@@ -1500,15 +1503,18 @@ document.querySelectorAll('[data-gift]').forEach((btn) => {
 
 $('tiktokConnectBtn').addEventListener('click', async () => {
   const uniqueId = $('tiktokUsername').value.trim();
-  const roomId = $('tiktokRoomId').value.trim();
-  if (!uniqueId && !roomId) { showToast('اكتب @username أو Room ID الخاص بالبث أولًا'); return; }
+  if (!uniqueId) { showToast('اكتب @username لحساب البث أولًا'); return; }
   connectionStatus.textContent = 'TikTok — جارٍ الاتصال';
-  try { await liveClient.connect({ uniqueId, roomId }); } catch (error) { handleLiveStatus({ status: 'error', message: error.message }); }
+  try { await liveClient.connect({ uniqueId }); } catch (error) { handleLiveStatus({ status: 'error', message: error.message }); }
 });
 
 $('tiktokDisconnectBtn').addEventListener('click', async () => {
-  await liveClient.disconnect();
-  showToast('تم فصل TikTok LIVE والعودة للوضع اليدوي');
+  try {
+    await liveClient.disconnect({ uniqueId: $('tiktokUsername').value.trim() });
+    showToast('تم فصل TikTok LIVE والعودة للوضع اليدوي');
+  } catch (error) {
+    handleLiveStatus({ status: 'error', message: error.message });
+  }
 });
 
 $('hostToggle').addEventListener('click', () => {
