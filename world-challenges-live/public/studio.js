@@ -68,6 +68,7 @@ window.__LOGGER_PAGE__ = 'studio';
       scores: { girls: safeNumber(girls, -9999, 9999), boys: safeNumber(boys, -9999, 9999) },
       question: {
         text: safeText(question.text, 320),
+        media: safeText(question.media, 240),
         answer: safeText(question.answer, 160),
         category: safeText(question.category, 48),
         revealed: Boolean(question.revealed),
@@ -135,6 +136,33 @@ window.__LOGGER_PAGE__ = 'studio';
     const questionText = node('studioQuestionText');
     questionText.textContent = snapshot.ready && snapshot.question.text ? snapshot.question.text : 'استعدوا للحظة التحدي…';
     questionText.classList.toggle('is-long', questionText.textContent.length > 88);
+    const questionMedia = node('studioQuestionMedia');
+    const questionFrame = node('studioQuestionFrame');
+    const mediaPath = snapshot.ready ? snapshot.question.media : '';
+    if (questionFrame) questionFrame.classList.toggle('has-question-media', Boolean(mediaPath));
+    if (questionMedia && questionMedia.dataset.source !== mediaPath) {
+      questionMedia.dataset.source = mediaPath;
+      questionMedia.hidden = !mediaPath;
+      questionMedia.classList.toggle('is-loading', Boolean(mediaPath));
+      questionMedia.removeAttribute('src');
+      if (mediaPath) {
+        questionMedia.alt = 'وسيط السؤال المرئي · ' + safeText(snapshot.question.category, 48);
+        questionMedia.onload = () => {
+          if (questionMedia.dataset.source === mediaPath) questionMedia.classList.remove('is-loading');
+        };
+        questionMedia.onerror = () => {
+          if (questionMedia.dataset.source !== mediaPath) return;
+          questionMedia.hidden = true;
+          questionMedia.classList.remove('is-loading');
+          questionFrame.classList.remove('has-question-media');
+        };
+        questionMedia.src = mediaPath;
+      } else {
+        questionMedia.alt = '';
+        questionMedia.onload = null;
+        questionMedia.onerror = null;
+      }
+    }
 
     node('studioTimerValue').textContent = snapshot.ready ? String(snapshot.timer.remaining).padStart(2, '0') : '--';
     const bar = node('studioTimerProgress');

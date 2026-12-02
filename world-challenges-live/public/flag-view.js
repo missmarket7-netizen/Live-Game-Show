@@ -20,21 +20,37 @@
   function isFlagQuestion(q) {
     if (!q) return false;
     var category = String(q.category || '').trim();
-    var value = String(q.question || q.image || q.flag || '').trim();
-    return /خمن\s*الدولة|أعلام|flags/i.test(category) || /(?:^|\/)flags\/[a-z]{2}\.(?:svg|png|jpe?g|webp)(?:$|\?)/i.test(value);
+    var values = [q.image, q.imageUrl, q.media, q.asset, q.visual, q.flag, q.question];
+    var hasFlagPath = values.some(function (value) {
+      return /(?:^|\/)flags\/[a-z]{2}\.(?:svg|png|jpe?g|webp)(?:$|[?#])/i.test(String(value || '').trim());
+    });
+    return /^(?:خمن\s*الدولة|أعلام(?:\s*الدول)?)$/i.test(category)
+      || hasFlagPath
+      || /^علم\s+\S/i.test(String(q.question || '').trim());
   }
 
   function flagSource(q) {
-    var value = String(q.question || q.image || q.flag || '').trim().replace(/\\/g, '/');
-    value = value.replace(/^\.?\//, '');
-    value = value.replace(/^public\//i, '');
-    if (/^https?:\/\//i.test(value)) return value;
-    if (!/^flags\//i.test(value)) {
-      var code = value.match(/(?:^|\/)flags\/([a-z]{2})\.(?:svg|png|jpe?g|webp)/i);
-      value = code ? 'flags/' + code[1].toLowerCase() + '.svg' : 'flags/' + value.replace(/^\/+/, '');
+    if (!q) return null;
+    var values = [q.image, q.imageUrl, q.media, q.asset, q.visual, q.flag, q.question];
+    for (var i = 0; i < values.length; i += 1) {
+      var value = String(values[i] || '').trim().replace(/\\/g, '/');
+      var match = value.match(/(?:^|\/)flags\/([a-z]{2})\.(?:svg|png|jpe?g|webp)(?:$|[?#])/i);
+      if (match) return '/flags/' + match[1].toLowerCase() + '.svg';
     }
-    return '/' + value.replace(/^\/+/, '');
+
+    var resolver = window.resolveFlagPath;
+    if (typeof resolver !== 'function') return null;
+    var question = String(q.question || '').trim();
+    var answer = String(q.answer || '').trim();
+    var resolved = resolver(question) || (answer ? resolver('علم ' + answer) : null);
+    return typeof resolved === 'string' && /^\/flags\/[a-z]{2}\.svg$/i.test(resolved) ? resolved : null;
   }
+
+  function flagAltText() {
+    return 'علم الدولة';
+  }
+
+  window.WCQFlagView = Object.freeze({ isFlagQuestion: isFlagQuestion, resolveSource: flagSource, altText: flagAltText });
 
   function titleNode() {
     return document.getElementById('questionText');
@@ -47,7 +63,7 @@
 
     var img = document.createElement('img');
     img.className = 'flag-question-img stable-flag-img';
-    img.alt = q.answer ? 'علم ' + String(q.answer) : 'علم الدولة';
+    img.alt = flagAltText();
     img.draggable = false;
     img.loading = 'eager';
     img.decoding = 'async';
@@ -84,6 +100,15 @@
     }
 
     var src = flagSource(q);
+    if (!src) {
+      host.classList.remove('question-media-host', 'is-flag-visual');
+      host.classList.add('is-flag-question');
+      var missingText = 'تعذّر ربط ملف العلم بهذا السؤال';
+      var missingKey = String(stateNow().currentIndex) + '|missing';
+      if (lastKey !== missingKey || host.textContent !== missingText) host.textContent = missingText;
+      lastKey = missingKey;
+      return;
+    }
     var key = String(stateNow().currentIndex) + '|' + src;
     var current = host.querySelector('.stable-flag-wrap');
     if (!current || current.getAttribute('data-stable-flag') !== src || lastKey !== key) {

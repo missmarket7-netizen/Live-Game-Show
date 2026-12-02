@@ -16,6 +16,31 @@
     return Number.isFinite(number) ? Math.max(min, Math.min(max, number)) : fallback;
   }
 
+  function localMediaPath(value) {
+    let candidate = safeText(value, 240);
+    if (!candidate || /[?#%\\]/.test(candidate)) return '';
+    candidate = candidate.replace(/^public\//i, '/');
+    if (!candidate.startsWith('/')) candidate = '/' + candidate;
+    if (!/^\/(?:flags|guess|name|landmarks?|tourism|images)\/[a-z0-9._/-]+$/i.test(candidate)) return '';
+    const segments = candidate.split('/').slice(1);
+    if (segments.some((part) => !part || part === '.' || part === '..')) return '';
+    if (!/\.(?:svg|png|jpe?g|webp|gif)$/i.test(candidate)) return '';
+    return candidate;
+  }
+
+  function outputQuestionMedia(question) {
+    if (!question || typeof question !== 'object') return '';
+    for (const value of [question.image, question.imageUrl, question.media, question.asset, question.visual, question.flag, question.question]) {
+      const path = localMediaPath(value);
+      if (path) return path;
+    }
+    const category = safeText(question.category, 80);
+    const text = safeText(question.question, 320);
+    const isFlag = /^(?:خمن\s*الدولة|أعلام(?:\s*الدول)?)$/i.test(category) || /^علم\s+\S/i.test(text);
+    if (!isFlag || typeof root.resolveFlagPath !== 'function') return '';
+    return localMediaPath(root.resolveFlagPath(text) || (question.answer ? root.resolveFlagPath('علم ' + safeText(question.answer, 100)) : ''));
+  }
+
   function outputQuestionText(question) {
     const candidate = safeText(question && question.question, 320);
     const isMediaPath = /^(?:https?:\/\/|\/|(?:public\/)?(?:flags|guess|name|landmarks?|tourism|images)\/)|\.(?:svg|png|jpe?g|webp)(?:[?#]|$)/i.test(candidate);
@@ -62,6 +87,8 @@
       index: safeNumber(question.index, 0, 99, 0),
       total: safeNumber(question.total, 0, 99, 0)
     };
+    const media = outputQuestionMedia(question);
+    if (media) safeQuestion.media = media;
     if (answerReleased) safeQuestion.answer = safeText(question.answer, 160);
 
     return {
@@ -117,6 +144,7 @@
       question: {
         text: outputQuestionText(currentQuestion),
         category: safeText(currentQuestion && currentQuestion.category, 48),
+        media: outputQuestionMedia(currentQuestion),
         revealed,
         index: ready ? currentIndex + 1 : 0,
         total: questions.length

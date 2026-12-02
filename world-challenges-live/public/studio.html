@@ -8,10 +8,11 @@
   <title>مخرج استديو قدها — عالم التحديات</title>
   <link rel="preload" as="image" href="/images/qaddaha-studio-bg.webp">
   <link rel="preload" as="image" href="/images/studio-presenter-cutout.png">
-  <link rel="stylesheet" href="/studio.css?v=20261118-independent-studio-v1">
-  <script defer src="/output-snapshot.js?v=20261118-output-bridge-v1"></script>
+  <link rel="stylesheet" href="/studio.css?v=20261202-question-media-v1">
+  <script defer src="/flag-path-resolver.js?v=20261202-flag-resolver-v2"></script>
+  <script defer src="/output-snapshot.js?v=20261202-output-media-v2"></script>
   <script defer src="/studio-director-state.js?v=20261118-independent-studio-v1"></script>
-  <script defer src="/studio.js?v=20261118-independent-studio-v1"></script>
+  <script defer src="/studio.js?v=20261202-question-media-v1"></script>
 </head>
 <body class="studio-output-body">
   <main id="studioStage" class="studio-stage" data-view="wide" data-merged="false" aria-label="مخرج استديو قدها">
@@ -62,9 +63,10 @@
     </section>
 
     <section id="studioQuestionStage" class="question-stage" aria-label="السؤال الحالي">
-      <div class="question-card-frame">
+      <div id="studioQuestionFrame" class="question-card-frame">
         <div class="question-card-top"><span class="question-live-dot"></span><span id="studioQuestionCategory">سؤال المواجهة</span><small id="studioQuestionIndex">جاهزون؟</small></div>
         <p id="studioQuestionText" class="studio-question-text">استعدوا للحظة التحدي…</p>
+        <img id="studioQuestionMedia" class="studio-question-media" alt="" width="220" height="110" decoding="async" hidden>
         <div class="studio-timer-row">
           <div class="studio-timer-copy"><span id="studioTimerLabel">المؤقت جاهز</span><small>الوقت المتبقي</small></div>
           <div class="studio-timer-value"><b id="studioTimerValue">--</b><span>ث</span></div>

@@ -46,16 +46,26 @@ try {
   const readData = await readResponse.json();
   assert.equal(readData.questions.length, 30, 'readonly API should return the requested count');
   assert.ok(readData.questions.some((q) => q.category === 'سينما مصرية' || q.category === 'سينما عربية'), 'mixed selection should include cinema categories');
-  assert.ok(new Set(readData.questions.map((q) => q.difficulty)).size >= 2, 'mixed selection should span difficulty levels');
+  assert.equal(new Set(readData.questions.map((q) => q.difficulty)).size, 3, 'mixed selection should span all three difficulty levels');
+  assert.ok(new Set(readData.questions.map((q) => q.category)).size >= 12, 'a 30-question mixed draw should cover a broad set of categories');
+  for (const prefix of ['/flags/', '/guess/', '/name/']) {
+    assert.ok(readData.questions.some((q) => [q.question, q.image, q.flag].some((value) => typeof value === 'string' && value.startsWith(prefix))), `mixed selection must include ${prefix} assets`);
+  }
 
   const first = await postQuestions(30);
   const second = await postQuestions(30);
   assert.equal(first.questions.length, 30, 'first draw should return 30 questions');
   assert.equal(second.questions.length, 30, 'second draw should return 30 questions');
+  assert.equal(new Set(first.questions.map((q) => q.question)).size, first.questions.length, 'one draw must not contain duplicate question prompts');
   const firstKeys = new Set(first.questions.map((q) => q.question));
   assert.ok(second.questions.every((q) => !firstKeys.has(q.question)), 'second draw must not repeat questions still within the lock window');
   assert.ok(first.questions.some((q) => q.category === 'سينما مصرية' || q.category === 'سينما عربية'), 'persistent mixed draw should include cinema categories');
-  console.log(`Question cycle quality: OK (${readData.meta.bankSize} unique loaded questions; mixed categories/difficulties; 60 locked draws without repeats)`);
+  const cycle = [...first.questions, ...second.questions];
+  for (const prefix of ['/flags/', '/guess/', '/name/']) {
+    assert.ok(cycle.some((q) => [q.question, q.image, q.flag].some((value) => typeof value === 'string' && value.startsWith(prefix))), `persistent cycle must include ${prefix} assets`);
+  }
+  assert.equal(new Set(cycle.map((q) => q.question)).size, cycle.length, 'the 60-question cycle must be unique');
+  console.log(`Question cycle quality: OK (${readData.meta.bankSize} unique loaded questions; flags/name/guess included; balanced categories/difficulties; 60 unique locked draws)`);
 } finally {
   await new Promise((resolve) => server.close(resolve));
   fs.rmSync(tempRoot, { recursive: true, force: true });

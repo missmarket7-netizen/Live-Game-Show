@@ -293,7 +293,9 @@ try {
     assert.equal(page.status, 200, `${route} must remain publicly readable`);
     if (route === "/studio") {
       assert.match(page.text, /studio-director-state\.js/, "the OBS scene must load the shared director-state contract after a page reload");
-      assert.match(page.text, /studio\.js\?v=20261118-independent-studio-v1/);
+      assert.match(page.text, /studio\.js\?v=20261202-question-media-v1/);
+      assert.ok(page.text.indexOf("flag-path-resolver.js?v=20261202-flag-resolver-v2") < page.text.indexOf("output-snapshot.js?v=20261202-output-media-v2"), "the OBS scene must resolve Arabic flag names before snapshot normalization");
+      assert.match(page.text, /output-snapshot\.js\?v=20261202-output-media-v2/);
       assert.doesNotMatch(page.text, /directorKeyInput|X-Operator-Key|OPERATOR_WRITE_KEY/);
     }
     if (route === "/studio-control") {
@@ -303,7 +305,13 @@ try {
     if (route === "/output") {
       assert.doesNotMatch(page.text, /OPERATOR_WRITE_KEY|X-Operator-Key|operatorKey/);
       assert.doesNotMatch(page.text, new RegExp(operatorKey));
+      assert.ok(page.text.indexOf("flag-path-resolver.js?v=20261202-flag-resolver-v2") < page.text.indexOf("output-snapshot.js?v=20261202-output-media-v2"), "the OBS output must resolve Arabic flag names before snapshot normalization");
     }
+  }
+  for (const assetPath of ["/flags/om.svg", "/guess/016.jpg", "/name/001.jpg"]) {
+    const asset = await request(server.baseUrl, assetPath);
+    assert.equal(asset.status, 200, `${assetPath} must be served for broadcast question media`);
+    assert.match(asset.headers.get("content-type") || "", /^image\//, `${assetPath} must have an image content type`);
   }
   assert.equal((await request(server.baseUrl, "/api/health")).status, 200);
   assert.equal((await request(server.baseUrl, "/api/cycle-status")).status, 200);

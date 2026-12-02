@@ -78,6 +78,51 @@ test('الإجابة الحرة تظل مخفية قبل وقت الحكم وت�
   assert.equal(revealed.question.answer, 'إجابة حرة — الحكم للمقدم');
 });
 
+test('تمرر لقطة اللعبة مسار وسائط محليًا للأعلام والصور دون كشف الإجابة أو قبول مسارات غير آمنة', () => {
+  const flag = create(gameState({ questions: [{ question: '/flags/om.svg', image: '/flags/om.svg', answer: 'سلطنة عُمان', category: 'خمن الدولة' }] }), () => 'سرّي');
+  const guess = create(gameState({ questions: [{ question: '/guess/016.jpg', image: '/guess/016.jpg', answer: 'عُمان', category: 'خمن الدولة أو المدينة' }] }), () => 'سرّي');
+  const name = create(gameState({ questions: [{ question: '/name/001.jpg', image: '/name/001.jpg', answer: 'منار', category: 'خمن الاسم' }] }), () => 'سرّي');
+  const external = create(gameState({ questions: [{ question: 'https://example.invalid/flag.svg', category: 'خمن الدولة' }] }), () => 'سرّي');
+  const traversal = create(gameState({ questions: [{ question: '/flags/../../server/server.js', category: 'خمن الدولة' }] }), () => 'سرّي');
+  const previousResolver = globalThis.resolveFlagPath;
+  globalThis.resolveFlagPath = (text) => text === 'علم عُمان' ? '/flags/om.svg' : null;
+  let textFlag;
+  try {
+    textFlag = create(gameState({ questions: [{ question: 'علم عُمان', answer: 'سلطنة عُمان', category: 'خمن الدولة' }] }), () => 'سرّي');
+  } finally {
+    if (previousResolver) globalThis.resolveFlagPath = previousResolver;
+    else delete globalThis.resolveFlagPath;
+  }
+
+  assert.equal(flag.question.media, '/flags/om.svg');
+  assert.equal(guess.question.media, '/guess/016.jpg');
+  assert.equal(name.question.media, '/name/001.jpg');
+  assert.equal(textFlag.question.media, '/flags/om.svg');
+  for (const snapshot of [flag, guess, name, textFlag]) {
+    assert.equal(Object.hasOwn(snapshot.question, 'answer'), false);
+  }
+  assert.equal(Object.hasOwn(external.question, 'media'), false);
+  assert.equal(Object.hasOwn(traversal.question, 'media'), false);
+});
+
+test('تستهلك واجهتا الاستديو وOBS وسيط السؤال وتعرضانه كصورة محلية', async () => {
+  const [studio, studioPage, studioCss, output, outputPage, outputCss] = await Promise.all([
+    read('../public/studio.js'), read('../public/studio.html'), read('../public/studio.css'),
+    read('../public/output.js'), read('../public/output.html'), read('../public/output.css')
+  ]);
+  for (const page of [studioPage, outputPage]) {
+    const resolverPosition = page.indexOf('flag-path-resolver.js?v=20261202-flag-resolver-v2');
+    const snapshotPosition = page.indexOf('output-snapshot.js?v=20261202-output-media-v2');
+    assert.ok(resolverPosition >= 0 && snapshotPosition > resolverPosition, 'each output page must load the Arabic flag resolver before normalizing snapshot media');
+  }
+  assert.match(studio, /question\.media/);
+  assert.match(studioPage, /id="studioQuestionMedia"/);
+  assert.match(studioCss, /\.studio-question-media/);
+  assert.match(output, /question\.media/);
+  assert.match(outputPage, /id="questionMedia"/);
+  assert.match(outputCss, /\.output-question-media/);
+});
+
 test('منشئ الحالة مرتبط فعليًا باللعبة والاستديو ومحمول قبل الملفات التي تستخدمه', async () => {
   const [index, app, studio] = await Promise.all([
     read('../public/index.html'),

@@ -44,6 +44,33 @@ window.__LOGGER_PAGE__ = 'output';
     node('questionText').textContent = snapshot.ready && snapshot.question.text
       ? snapshot.question.text
       : 'جاهزون؟ بانتظار بداية المنافسة';
+    const questionMedia = node('questionMedia');
+    const questionCard = node('questionCard');
+    const mediaPath = snapshot.ready ? snapshot.question.media || '' : '';
+    if (questionCard) questionCard.classList.toggle('has-question-media', Boolean(mediaPath));
+    if (questionMedia && questionMedia.dataset.source !== mediaPath) {
+      questionMedia.dataset.source = mediaPath;
+      questionMedia.hidden = !mediaPath;
+      questionMedia.classList.toggle('is-loading', Boolean(mediaPath));
+      questionMedia.removeAttribute('src');
+      if (mediaPath) {
+        questionMedia.alt = 'وسيط السؤال المرئي · ' + (snapshot.question.category || 'السؤال');
+        questionMedia.onload = () => {
+          if (questionMedia.dataset.source === mediaPath) questionMedia.classList.remove('is-loading');
+        };
+        questionMedia.onerror = () => {
+          if (questionMedia.dataset.source !== mediaPath) return;
+          questionMedia.hidden = true;
+          questionMedia.classList.remove('is-loading');
+          questionCard.classList.remove('has-question-media');
+        };
+        questionMedia.src = mediaPath;
+      } else {
+        questionMedia.alt = '';
+        questionMedia.onload = null;
+        questionMedia.onerror = null;
+      }
+    }
     const answer = node('answerText');
     if (answer) {
       answer.textContent = snapshot.question.answer || '';

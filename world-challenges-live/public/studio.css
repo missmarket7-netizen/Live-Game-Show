@@ -31,3 +31,10 @@ html,body{width:100%;height:100%;min-height:100%;margin:0;overflow:hidden;backgr
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 .studio-live-pill.is-local{border-color:rgba(120,232,255,.48);color:#a4efff}
+
+
+/* وسيط السؤال البصري: أبعاد ثابتة وبلا تحميل متكرر أثناء بث اللقطة كل ثانية. */
+.studio-question-media{display:block;width:min(72%,220px);height:clamp(54px,9vh,108px);margin:0 auto 5px;border:1px solid rgba(225,231,255,.2);border-radius:12px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.28));transition:opacity .16s ease}
+.studio-question-media[hidden]{display:none!important}
+.studio-question-media.is-loading{opacity:0}
+.question-card-frame.has-question-media .studio-question-text{min-height:clamp(42px,8vh,76px);max-height:11vh;margin:5px 0;font-size:clamp(15px,4.2vw,24px)}

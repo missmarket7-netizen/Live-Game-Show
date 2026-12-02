@@ -80,6 +80,8 @@ if (!code) return null;
 return '/flags/' + code + '.svg';
 }
 
+window.resolveFlagPath = resolveFlagPath;
+
 /* تعديل isVisualQuestion في app.js */
 var origIsVisual = window.isVisualQuestion;
 if (typeof origIsVisual === 'function') {
