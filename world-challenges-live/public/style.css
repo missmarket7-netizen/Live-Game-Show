@@ -2062,3 +2062,24 @@ body:has(#setupScreen:not(.hidden)) #floatingSoundBoardResults{display:none!impo
   .setup-screen .setup-footer{width:min(100%,920px);margin-inline:auto}
 }
 @media(max-width:430px){.partner-live-strip{gap:6px;padding:6px 7px}.partner-live-item{gap:5px}.partner-live-item img{width:28px;height:28px}.partner-live-item small{font-size:6px}.partner-live-item strong{font-size:9px}.partner-live-strip>i{height:24px}.audience-sponsor{gap:4px;padding:4px 6px}.audience-sponsor img{width:24px;height:24px}.audience-sponsor span{font-size:6px}.audience-sponsor b{font-size:9px}}
+
+
+/* Captain rails: girls on the right, boys on the left; one captain per vertical row. */
+.game-screen .captain-columns{direction:ltr;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:clamp(6px,1.4vw,12px)}
+.game-screen .captain-columns>.captain-column:first-child{grid-column:3;grid-row:1;direction:rtl}
+.game-screen .captain-columns>.captain-column:last-child{grid-column:1;grid-row:1;direction:rtl}
+.game-screen .captain-columns>.captain-vs{grid-column:2;grid-row:1}
+.game-screen .captain-slots{grid-template-columns:minmax(0,1fr);gap:5px;width:100%;overflow:visible;padding:0}
+.game-screen .captain-slot{grid-template-columns:20px minmax(0,1fr) 35px;min-height:38px}
+.game-screen .captain-slot input{max-width:none;text-align:right;font-size:10px}
+@media(max-width:720px){
+  .game-screen .captain-columns{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .game-screen .captain-columns>.captain-column:first-child{grid-column:2;grid-row:1}
+  .game-screen .captain-columns>.captain-column:last-child{grid-column:1;grid-row:1}
+  .game-screen .captain-columns>.captain-vs{display:none}
+  .game-screen .captain-slots{gap:4px}
+  .game-screen .captain-slot{grid-template-columns:14px minmax(0,1fr) 26px;gap:3px;min-height:36px;padding:3px}
+  .game-screen .captain-slot input{font-size:clamp(8px,2.4vw,10px)}
+  .game-screen .captain-slot .captain-done{width:26px;min-height:26px;padding:2px}
+  .game-screen .captain-slot .slot-number{font-size:6px}
+}
