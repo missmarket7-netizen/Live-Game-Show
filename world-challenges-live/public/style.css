@@ -2433,3 +2433,9 @@ body.lfa-keyboard-open .game-screen > .control-deck { position:relative; bottom:
   from { opacity: 0; transform: translate(-50%, -50%) scale(.92); }
   to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
+
+/* QUESTION_ONLY_SURFACE_V8 — لا شارات مستطيلة داخل مساحة السؤال */
+.game-screen > .redesigned-question-card > .ax-badge,
+.game-screen > .redesigned-question-card .ax-badge {
+  display: none !important;
+}
