@@ -2278,3 +2278,55 @@ body.lfa-keyboard-open .game-screen > .control-deck { position:relative; bottom:
   margin-top: 8px !important;
   bottom: auto !important;
 }
+
+/* QUESTION_CONTROLS_COMPACT_STACK — أزرار صغيرة، عمودية، بلا تمرير أفقي */
+.game-screen > .control-deck {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 6px !important;
+  overflow-x: hidden !important;
+  overflow-y: visible !important;
+}
+.game-screen > .control-deck .timer-control {
+  display: grid !important;
+  grid-template-columns: 46px minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+.game-screen > .control-deck .timer-ring {
+  width: 46px !important;
+  height: 46px !important;
+}
+.game-screen > .control-deck .deck-actions,
+.game-screen > .control-deck .score-actions,
+.game-screen > .control-deck .show-actions {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 5px !important;
+  margin-top: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  flex-wrap: initial !important;
+}
+.game-screen > .control-deck .deck-button,
+.game-screen > .control-deck .mini-control,
+.game-screen > .control-deck .text-control {
+  width: min(100%, 260px) !important;
+  margin-inline: auto !important;
+  min-height: 32px !important;
+  padding: 5px 8px !important;
+  font-size: 9px !important;
+  white-space: normal !important;
+  flex: none !important;
+}
+.game-screen > .control-deck button {
+  width: min(100%, 260px) !important;
+  max-width: 260px !important;
+  margin-inline: auto !important;
+  min-height: 32px !important;
+  padding: 5px 8px !important;
+  font-size: 9px !important;
+  white-space: normal !important;
+  flex: none !important;
+}
