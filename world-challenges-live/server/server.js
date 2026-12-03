@@ -1108,7 +1108,6 @@ app.post("/api/save-questions", async (req, res) => {
     return res.json({
       saved: clean.length,
       total: all.length,
-      storage: PRIMARY_DATA_DIR,
       persistent: hasPersistentStorage()
     });
   } catch (err) {
@@ -1125,7 +1124,6 @@ app.get("/api/saved-questions", async (req, res) => {
     return res.json({
       questions: generated,
       count: generated.length,
-      storage: PRIMARY_DATA_DIR,
       persistent: hasPersistentStorage()
     });
   } catch (err) {
