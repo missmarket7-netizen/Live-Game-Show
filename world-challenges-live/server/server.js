@@ -17,6 +17,22 @@ import "../public/studio-director-state.js";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const app = express();
+app.disable("x-powered-by");
+
+function createRequestId() {
+  return `req_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+}
+
+app.use((req, res, next) => {
+  const requestId = createRequestId();
+  req.requestId = requestId;
+  res.setHeader("X-Request-Id", requestId);
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  next();
+});
+
 app.use("/api", protectOperatorApiWrites, operatorApiWriteRateLimiter);
 let latestOutputSnapshot = null;
 let latestOutputSnapshotReceivedAt = 0;
@@ -115,6 +131,12 @@ function normalizeText(value) {
     .replace(/\s+/g, " ")
     .trim()
     .toLowerCase();
+}
+
+function sendInternalError(req, res, publicMessage, error) {
+  const requestId = req.requestId || createRequestId();
+  console.error(`[api-error:${requestId}]`, error?.name || "Error", error?.message || "unknown error");
+  return res.status(500).json({ error: publicMessage, requestId });
 }
 
 function shuffleArray(input) {
@@ -1067,10 +1089,7 @@ app.post("/api/generate", async (req, res) => {
       }
     });
   } catch (err) {
-    return res.status(500).json({
-      error: "فشل توليد الأسئلة",
-      details: err.message
-    });
+    return sendInternalError(req, res, "فشل توليد الأسئلة", err);
   }
 });
 
@@ -1093,10 +1112,7 @@ app.post("/api/save-questions", async (req, res) => {
       persistent: hasPersistentStorage()
     });
   } catch (err) {
-    return res.status(500).json({
-      error: "فشل حفظ الأسئلة",
-      details: err.message
-    });
+    return sendInternalError(req, res, "فشل حفظ الأسئلة", err);
   }
 });
 
@@ -1113,10 +1129,7 @@ app.get("/api/saved-questions", async (req, res) => {
       persistent: hasPersistentStorage()
     });
   } catch (err) {
-    return res.status(500).json({
-      error: "فشل قراءة الأسئلة المحفوظة",
-      details: err.message
-    });
+    return sendInternalError(req, res, "فشل قراءة الأسئلة المحفوظة", err);
   }
 });
 app.get("/api/cycle/state", async (req, res) => {
@@ -1125,7 +1138,7 @@ app.get("/api/cycle/state", async (req, res) => {
     const st = await getCycleState();
     const all = await getAllQuestions();
     return res.json({ cycle: st.cycle, served: st.served.length, bank: all.length, remaining: Math.max(0, all.length - st.served.length), persistent: hasPersistentStorage() });
-  } catch (e) { return res.status(500).json({ error: "فشل قراءة حالة الدورة", details: e.message }); }
+  } catch (e) { return sendInternalError(req, res, "فشل قراءة حالة الدورة", e); }
 });
 app.post("/api/cycle/reset", async (req, res) => {
   res.set("Cache-Control", "no-store");
@@ -1136,7 +1149,7 @@ app.post("/api/cycle/reset", async (req, res) => {
       return st.served.length;
     });
     return res.json({ ok: true, cycle: 1, servedBefore: before, servedNow: 0 });
-  } catch (e) { return res.status(500).json({ error: "فشل تصفير الدورة", details: e.message }); }
+  } catch (e) { return sendInternalError(req, res, "فشل تصفير الدورة", e); }
 });
 installNoRepeatEngine(app);
 
@@ -1259,6 +1272,18 @@ app.use((req, res, next) => {
   }
 
   return res.status(404).send("index.html not found");
+});
+
+app.use((err, req, res, next) => {
+  if (res.headersSent) return next(err);
+  const requestId = req.requestId || createRequestId();
+  if (err?.type === "entity.too.large") {
+    return res.status(413).json({ error: "حجم الطلب أكبر من الحد المسموح.", requestId });
+  }
+  if (err instanceof SyntaxError && err.status === 400 && "body" in err) {
+    return res.status(400).json({ error: "صيغة JSON غير صالحة.", requestId });
+  }
+  return sendInternalError(req, res, "حدث خطأ داخلي أثناء معالجة الطلب.", err);
 });
 
 const PORT = Number(process.env.PORT || 3000);
