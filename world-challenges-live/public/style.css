@@ -2142,3 +2142,128 @@ body:has(#setupScreen:not(.hidden)) #floatingSoundBoardResults{display:none!impo
   .game-screen > .redesigned-question-card .options-grid { grid-template-columns: 1fr; gap: 7px; }
   .game-screen > .redesigned-question-card .option-btn { min-height: 50px; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LIVE FOCUS ARENA V1 — طبقة العرض التفاعلية لصفحة المواجهة
+   لا تغيّر معرفات الوظائف أو منطق الأسئلة؛ تعتمد على transform/opacity فقط.
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  --lfa-ease: cubic-bezier(.23, 1, .32, 1);
+  --lfa-dock-space: 72px;
+  --lfa-safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+.game-screen,
+.game-screen * { -webkit-tap-highlight-color: transparent; }
+.game-screen button,
+.game-screen [role="button"] { -webkit-user-select:none; user-select:none; touch-action:manipulation; }
+.game-screen button:focus:not(:focus-visible),
+.game-screen [role="button"]:focus:not(:focus-visible) { outline:none!important; box-shadow:none!important; }
+.game-screen input:focus:not(:focus-visible) { outline:2px solid rgba(53,230,247,.45); outline-offset:1px; }
+body:has(#gameScreen:not(.hidden)) { overflow-x:hidden; background:#050610; }
+body:has(#gameScreen:not(.hidden)) .app-shell { width:100%; max-width:1440px; min-height:100svh; margin-inline:auto; padding-inline:0; border-inline:0; }
+body:has(#gameScreen:not(.hidden)) .game-screen { width:100%; max-width:none; padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right)); }
+
+.game-screen[data-focus-zone="question"] > .show-stage,
+.game-screen[data-focus-zone="question"] > .captain-command,
+.game-screen[data-focus-zone="question"] > .score-strip { opacity:.72; transform:scale(.975); }
+.game-screen[data-focus-zone="question"] > .redesigned-question-card { opacity:1; transform:scale(1); }
+.game-screen > .show-stage,
+.game-screen > .captain-command,
+.game-screen > .score-strip,
+.game-screen > .redesigned-question-card,
+.game-screen > .control-deck { transition:transform 220ms var(--lfa-ease),opacity 180ms ease-out,box-shadow 220ms var(--lfa-ease),border-color 180ms ease-out; transform-origin:center; will-change:transform,opacity; }
+.game-screen[data-focus-zone="question"] > .show-stage { padding-block:5px; }
+.game-screen[data-focus-zone="question"] > .show-stage .redesigned-gift-stage { min-height:106px; transform:scale(.84); transform-origin:center; }
+.game-screen[data-focus-zone="question"] > .captain-command { padding-block:8px; }
+.game-screen[data-focus-zone="question"] > .captain-command .captain-slots { gap:3px; }
+.game-screen[data-focus-zone="question"] > .captain-command .captain-slot { min-height:31px; }
+.game-screen[data-focus-zone="question"] > .score-strip { margin-block:5px; }
+.game-screen[data-focus-zone="gifts"] > .show-stage,
+.game-screen[data-focus-zone="captains"] > .captain-command,
+.game-screen[data-focus-zone="score"] > .score-strip,
+.game-screen[data-focus-zone="question"] > .redesigned-question-card,
+.game-screen[data-focus-zone="controls"] > .control-deck { opacity:1; transform:scale(1); border-color:rgba(200,255,81,.45); box-shadow:0 20px 55px rgba(0,0,0,.32),0 0 0 1px rgba(200,255,81,.08); }
+.game-screen[data-focus-zone="gifts"] > .captain-command,
+.game-screen[data-focus-zone="gifts"] > .redesigned-question-card,
+.game-screen[data-focus-zone="gifts"] > .score-strip,
+.game-screen[data-focus-zone="captains"] > .show-stage,
+.game-screen[data-focus-zone="captains"] > .redesigned-question-card,
+.game-screen[data-focus-zone="captains"] > .score-strip,
+.game-screen[data-focus-zone="score"] > .show-stage,
+.game-screen[data-focus-zone="score"] > .captain-command,
+.game-screen[data-focus-zone="score"] > .redesigned-question-card { opacity:.58; transform:scale(.97); }
+.game-screen[data-focus-zone="controls"] > .redesigned-question-card { opacity:.9; }
+.game-screen[data-focus-zone="question"] > .show-stage .redesigned-gift-stage { min-height:106px; }
+.game-screen[data-focus-zone="gifts"] > .show-stage .redesigned-gift-stage { min-height:clamp(190px,28svh,280px); transform:scale(1); }
+.game-screen[data-focus-zone="gifts"] > .show-stage .gift-button { transform:scale(1.04); }
+.game-screen[data-focus-zone="gifts"] > .active-gift-banner:not(.hidden) { animation:lfaPanelIn 220ms var(--lfa-ease) both; }
+.game-screen[data-focus-zone="captains"] > .captain-command { padding-block:14px; }
+.game-screen[data-focus-zone="captains"] > .captain-command .captain-slot { min-height:42px; }
+.game-screen[data-focus-zone="score"] > .score-strip .team-score { min-height:84px; }
+.game-screen > .redesigned-question-card { position:relative; z-index:3; min-height:clamp(220px,38svh,470px); }
+.game-screen[data-focus-zone="question"] > .redesigned-question-card .question-main h1 { font-size:clamp(27px,5vw,56px); line-height:1.34; text-shadow:0 3px 22px rgba(53,230,247,.16); }
+.game-screen[data-focus-zone="question"] > .redesigned-question-card .question-media-host .question-visual-frame img { max-height:min(42svh,390px); }
+
+.game-screen > .control-deck { position:sticky; bottom:calc(var(--lfa-dock-space) + var(--lfa-safe-bottom)); z-index:20; margin-top:8px; padding:10px; background:linear-gradient(180deg,rgba(8,10,26,.92),rgba(5,7,19,.98)); border-color:rgba(255,201,40,.28); box-shadow:0 -12px 30px rgba(5,6,16,.38),0 12px 34px rgba(0,0,0,.25); }
+.game-screen > .control-deck .deck-button,
+.game-screen > .control-deck .mini-control,
+.game-screen > .control-deck .text-control { min-height:44px; }
+.game-screen > .control-deck .deck-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.game-screen > .control-deck .deck-actions .next-button { box-shadow:0 0 18px rgba(53,230,247,.18); }
+
+body:has(#gameScreen:not(.hidden)) #liveDockBar { z-index:1200; min-height:48px; justify-content:center; padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right)); background:rgba(5,8,24,.96); box-shadow:0 -10px 28px rgba(0,0,0,.34); }
+body:has(#gameScreen:not(.hidden)) #bottomActionBar,
+body:has(#gameScreen:not(.hidden)) .floating-sound-controls,
+body:has(#gameScreen:not(.hidden)) .floating-sound-controls--results { display:none!important; }
+body:has(#gameScreen:not(.hidden)) #liveDockBar #liveDockControls { order:-1; }
+body:has(#gameScreen:not(.hidden)) #soundToggle,
+body:has(#gameScreen:not(.hidden)) [data-operator-key-toggle] { display:none!important; }
+
+#captainToast,
+#captainRevealOverlay,
+#roundEndOverlay,
+#confettiCanvas { pointer-events:none; }
+#captainToast:not(.hidden),
+#captainRevealOverlay:not(.hidden) { animation:lfaCelebrationIn 260ms var(--lfa-ease) both; }
+#captainRevealOverlay:not(.hidden) h2,
+#captainToast:not(.hidden) strong { text-shadow:0 0 22px rgba(255,201,40,.6),0 3px 12px rgba(0,0,0,.55); }
+#confettiCanvas { z-index:1250!important; }
+@keyframes lfaPanelIn { from{opacity:0;transform:translateY(8px) scale(.98)} to{opacity:1;transform:translateY(0) scale(1)} }
+@keyframes lfaCelebrationIn { from{opacity:0;transform:translateY(10px) scale(.92)} to{opacity:1;transform:translateY(0) scale(1)} }
+
+body.lfa-keyboard-open #liveDockBar,
+body.lfa-keyboard-open #liveStatsChip,
+body.lfa-keyboard-open #floatingSoundBoard,
+body.lfa-keyboard-open #bottomActionBar { visibility:hidden!important; pointer-events:none!important; }
+body.lfa-keyboard-open .game-screen > .captain-command { opacity:1!important; transform:none!important; padding-block:14px!important; box-shadow:0 20px 55px rgba(0,0,0,.35)!important; }
+body.lfa-keyboard-open .game-screen > .captain-command .captain-slot { min-height:44px!important; }
+body.lfa-keyboard-open .game-screen > .control-deck { position:relative; bottom:auto; }
+@media(max-width:720px){
+  :root{--lfa-dock-space:70px}
+  body:has(#gameScreen:not(.hidden)) .game-screen{padding-inline:8px}
+  .game-screen > .redesigned-question-card{min-height:clamp(230px,38svh,390px)}
+  .game-screen > .control-deck{bottom:calc(var(--lfa-dock-space) + var(--lfa-safe-bottom))}
+  .game-screen > .control-deck .timer-control{display:grid;grid-template-columns:58px minmax(0,1fr);align-items:center;gap:7px}
+  .game-screen > .control-deck .timer-ring{width:54px;height:54px}
+  .game-screen > .control-deck .deck-actions{margin-top:7px}
+  .game-screen > .control-deck .score-actions{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .game-screen[data-focus-zone="question"] > .show-stage .redesigned-gift-stage{min-height:92px}
+  .game-screen[data-focus-zone="gifts"] > .show-stage .redesigned-gift-stage{min-height:202px}
+  .game-screen[data-focus-zone="question"] > .captain-command .captain-slot{min-height:32px}
+  body:has(#gameScreen:not(.hidden)) #liveDockBar{gap:4px 7px}
+  body:has(#gameScreen:not(.hidden)) #liveDockBar .ls-row span{display:none}
+  body:has(#gameScreen:not(.hidden)) #liveDockBar .ls-row strong{max-width:27vw}
+}
+@media(max-width:430px){
+  :root{--lfa-dock-space:66px}
+  .game-screen > .redesigned-question-card{min-height:248px}
+  .game-screen[data-focus-zone="question"] > .redesigned-question-card .question-main h1{font-size:clamp(25px,7.4vw,32px)}
+  .game-screen > .control-deck{padding:8px}
+  .game-screen > .control-deck .deck-button{font-size:10px;padding-inline:6px}
+  .game-screen > .control-deck .show-actions{max-height:46px;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap}
+  .game-screen > .control-deck .show-actions .text-control{flex:0 0 auto}
+  body:has(#gameScreen:not(.hidden)) #liveDockBar{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+  .game-screen > .show-stage,.game-screen > .captain-command,.game-screen > .score-strip,.game-screen > .redesigned-question-card,.game-screen > .control-deck,#captainToast:not(.hidden),#captainRevealOverlay:not(.hidden){transition:opacity 120ms ease-out!important;animation:none!important}
+}
