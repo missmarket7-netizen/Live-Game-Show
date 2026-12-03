@@ -2302,12 +2302,22 @@ body.lfa-keyboard-open .game-screen > .control-deck { position:relative; bottom:
 .game-screen > .control-deck .score-actions,
 .game-screen > .control-deck .show-actions {
   display: grid !important;
-  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   gap: 5px !important;
   margin-top: 0 !important;
   max-height: none !important;
   overflow: visible !important;
   flex-wrap: initial !important;
+}
+.game-screen > .control-deck .deck-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+.game-screen > .control-deck .deck-actions button,
+.game-screen > .control-deck .score-actions button,
+.game-screen > .control-deck .show-actions button {
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
 }
 .game-screen > .control-deck .deck-button,
 .game-screen > .control-deck .mini-control,
