@@ -149,7 +149,7 @@ function initOperatorSecurity() {
   });
 }
 const soundFiles = {
-  'gift-rose': ['gift-rose'], 'gift-donut': ['gift-dount', 'gift-donut'], 'gift-corgi': ['gift-corgi'],
+  'gift-rose': ['gift-rose'], 'gift-donut': ['gift-donut'], 'gift-corgi': ['gift-corgi'],
   'gift-heart': ['gift-heart'], 'gift-tiktok': ['gift-tiktok'], 'gift-cat': ['gift-cat'],
   'gift-crown': ['gift-crown'], begin: ['begin'], end: ['end'], learn: ['learn'], 'boys-mood': ['boys-mood'],
   'girls-captin': ['girls-captin'], 'boys-captin': ['boys-captin'], 'girls-galaxy': ['girls-galaxy', 'boys-galaxy', 'celebration'],
@@ -187,7 +187,7 @@ function ensureAudioBus(ctx) {
   if (!ctx || audioMaster) return;
   try {
     audioMaster = ctx.createGain();
-    audioMaster.gain.value = AUDIO_BROADCAST_MODE ? 0.82 : AUDIO_OUTPUT_GAIN;
+    audioMaster.gain.value = AUDIO_BROADCAST_MODE ? 1.0 : AUDIO_OUTPUT_GAIN;
     audioLimiter = ctx.createDynamicsCompressor();
     audioLimiter.threshold.value = COMPRESSOR.thresholdDb;
     audioLimiter.knee.value = COMPRESSOR.kneeDb;
@@ -329,16 +329,20 @@ function getAudio(key) {
   if (audioCache[key]) return audioCache[key];
 
   const candidates = soundFiles[key] || [key];
-  const audio = new Audio('/sounds/' + candidates[0] + '.mp3?v=20261203-audio-stable');
-  audio.preload = 'auto';
-
   let index = 0;
-  audio.addEventListener('error', () => {
+  const audio = new Audio();
+  audio.preload = 'auto';
+  const setCandidate = () => {
+    audio.src = '/sounds/' + candidates[index] + '.mp3?v=20261203-audio-balance-v1';
+    audio.load();
+  };
+  audio.__advanceSoundCandidate = () => {
+    if (index + 1 >= candidates.length) return false;
     index += 1;
-    if (index < candidates.length) {
-      audio.src = '/sounds/' + candidates[index] + '.mp3?v=20261113-audio-compressed';
-    }
-  });
+    setCandidate();
+    return true;
+  };
+  setCandidate();
 
   audioCache[key] = audio;
   return audio;
@@ -347,13 +351,29 @@ function getAudio(key) {
 function htmlPlay(key, volume, onEnd) {
   try {
     const audio = getAudio(key);
-    audio.currentTime = 0;
-    audio.volume = outputVolume(volume);
-    audio.onended = onEnd || null;
-    audio.onerror = onEnd || null;
-    audio.play().catch(() => {
-      if (onEnd) onEnd();
-    });
+    const attempt = () => {
+      audio.currentTime = 0;
+      audio.volume = outputVolume(volume);
+      audio.onended = onEnd || null;
+      audio.onerror = () => {
+        if (audio.__advanceSoundCandidate && audio.__advanceSoundCandidate()) {
+          setTimeout(attempt, 0);
+        } else if (onEnd) {
+          onEnd();
+        }
+      };
+      const playback = audio.play();
+      if (playback && typeof playback.catch === 'function') {
+        playback.catch(() => {
+          if (audio.__advanceSoundCandidate && audio.__advanceSoundCandidate()) {
+            setTimeout(attempt, 0);
+          } else if (onEnd) {
+            onEnd();
+          }
+        });
+      }
+    };
+    attempt();
   } catch (e) {
     if (onEnd) onEnd();
   }
