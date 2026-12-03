@@ -1466,7 +1466,17 @@ async function fetchQuestions(apiParams) {
       jsonBody = await fallback.json();
       setOperatorAuthStatus('وضع البنك المحلي الآمن يعمل؛ أضف مفتاح المشغل لتفعيل منع التكرار الدائم.', 'info');
     }
-    const rawQs = Array.isArray(jsonBody.questions) ? jsonBody.questions : [];
+    let rawQs = Array.isArray(jsonBody.questions) ? jsonBody.questions : [];
+    // إذا أفرغت الفلاتر الحالية البنك مؤقتًا، أعد المحاولة بخليط متوسط
+    // حتى لا تنتقل الصفحة إلى شاشة فارغة رغم أن البنك نفسه متاح.
+    if (!rawQs.length && apiParams.category !== 'اختيارات متنوعة') {
+      const retryParams = new URLSearchParams({ category: 'اختيارات متنوعة', difficulty: 'متوسط', count: String(apiParams.count || 10) });
+      const retry = await fetch('/api/questions-readonly?' + retryParams.toString(), { cache: 'no-store' });
+      if (retry.ok) {
+        const retryBody = await retry.json();
+        rawQs = Array.isArray(retryBody.questions) ? retryBody.questions : [];
+      }
+    }
     if (!rawQs.length) throw new Error('Empty');
     return rawQs.map((item) => Object.assign({}, item, { source: item.source || 'bank' }));
   } catch (fetchErr) {

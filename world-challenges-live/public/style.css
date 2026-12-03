@@ -2267,3 +2267,14 @@ body.lfa-keyboard-open .game-screen > .control-deck { position:relative; bottom:
 @media(prefers-reduced-motion:reduce){
   .game-screen > .show-stage,.game-screen > .captain-command,.game-screen > .score-strip,.game-screen > .redesigned-question-card,.game-screen > .control-deck,#captainToast:not(.hidden),#captainRevealOverlay:not(.hidden){transition:opacity 120ms ease-out!important;animation:none!important}
 }
+
+/* QUESTION_CONTROLS_ORDER_FIX — الأزرار أسفل السؤال كما في ترتيب المواجهة السابق */
+.game-screen > .score-strip { order: 4 !important; }
+.game-screen > .redesigned-question-card { order: 5 !important; }
+.game-screen > .control-deck {
+  order: 6 !important;
+  position: relative !important;
+  inset: auto !important;
+  margin-top: 8px !important;
+  bottom: auto !important;
+}
