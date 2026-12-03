@@ -2340,3 +2340,96 @@ body.lfa-keyboard-open .game-screen > .control-deck { position:relative; bottom:
   white-space: normal !important;
   flex: none !important;
 }
+
+/* QUESTION_PRESENTATION_V7 — السؤال هو المساحة الأساسية بدون بطاقة تنبيه زائدة */
+.game-screen > .redesigned-question-card {
+  min-height: clamp(180px, 30svh, 360px) !important;
+  padding: clamp(12px, 2vw, 24px) clamp(10px, 2.5vw, 28px) !important;
+}
+.game-screen > .redesigned-question-card .question-live-bar {
+  max-width: 760px !important;
+  margin-inline: auto !important;
+  padding-bottom: 6px !important;
+  opacity: .78;
+}
+.game-screen > .redesigned-question-card .question-meta {
+  width: min(100%, 760px) !important;
+  margin: 12px auto 0 !important;
+}
+.game-screen > .redesigned-question-card .question-main {
+  width: min(100%, 760px) !important;
+  margin: 14px auto 0 !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+.game-screen > .redesigned-question-card .question-main h1 {
+  min-height: 0 !important;
+  font-size: clamp(21px, 3.8vw, 40px) !important;
+  line-height: 1.45 !important;
+  letter-spacing: -.035em !important;
+  text-align: center;
+}
+.game-screen > .redesigned-question-card .question-number {
+  width: 36px !important;
+  height: 36px !important;
+  font-size: 12px !important;
+}
+.game-screen > .redesigned-question-card .question-lock-note {
+  display: none !important;
+}
+.game-screen > .redesigned-question-card .options-grid {
+  width: min(100%, 760px) !important;
+  margin: 18px auto 0 !important;
+}
+.game-screen > .redesigned-question-card .option-btn {
+  min-height: 52px !important;
+  padding-block: 10px !important;
+  font-size: 12px !important;
+}
+
+/* MESSAGES_CENTERED_COMPACT — رسائل البداية وانتهاء العداد في منتصف الشاشة */
+.captain-toast:not(.hidden) {
+  top: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: 50% !important;
+  width: min(86vw, 300px) !important;
+  min-width: 0 !important;
+  padding: 12px 14px !important;
+  gap: 7px !important;
+  transform: translate(-50%, -50%) !important;
+  animation: captainToastCentered .28s var(--ease) both !important;
+}
+.captain-toast .toast-icon {
+  width: 30px !important;
+  height: 30px !important;
+  font-size: 15px !important;
+}
+.captain-toast small { font-size: 7px !important; }
+.captain-toast strong {
+  margin-top: 1px !important;
+  font-size: 14px !important;
+  line-height: 1.35 !important;
+}
+.loading-card,
+#roundEndOverlay .overlay-card {
+  width: min(86vw, 340px) !important;
+  padding: 14px !important;
+}
+.loading-card h2 { margin: 8px 0 2px !important; font-size: 16px !important; }
+.loading-card p { font-size: 9px !important; }
+#roundEndOverlay .overlay-card h2 { font-size: 18px !important; }
+#roundEndOverlay .overlay-card > p { font-size: 11px !important; }
+
+/* TOUCH_FEEDBACK_CONTROLS — نفس تصغير الوحدات عند لمس وحدة الأزرار */
+.game-screen > .control-deck button {
+  transition: transform 160ms var(--ease), border-color 160ms, background 160ms, opacity 160ms !important;
+  touch-action: manipulation;
+}
+.game-screen > .control-deck button:active {
+  transform: scale(.95) !important;
+}
+@keyframes captainToastCentered {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(.92); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
