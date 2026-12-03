@@ -517,6 +517,18 @@ function escapeHtml(v) {
   return String(v).replace(/[&<>'"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[c]));
 }
 
+function safeImageUrl(rawValue) {
+  const raw = String(rawValue || '').trim();
+  if (!raw) return '';
+  try {
+    const url = new URL(raw, window.location.origin);
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return '';
+    return url.href;
+  } catch (_) {
+    return '';
+  }
+}
+
 function shuffle(list) {
   const arr = list.slice();
   for (let i = arr.length - 1; i > 0; i -= 1) {
@@ -1842,7 +1854,7 @@ function showFollowWelcome(followName, followAvatar, followUid) {
   welcomeCard.className = 'live-follow-card';
   welcomeCard.innerHTML =
     '<div class="lfc-heart">💖</div>' +
-    (followAvatar ? '<img class="lfc-avatar" src="' + liveEsc(followAvatar) + '" alt="">' : '') +
+    (safeImageUrl(followAvatar) ? '<img class="lfc-avatar" src="' + liveEsc(safeImageUrl(followAvatar)) + '" alt="">' : '') +
     '<div class="lfc-text">' +
       '<small>متابع جديد انضم للعائلة</small>' +
       '<strong>' + liveEsc(followName) + '</strong>' +
