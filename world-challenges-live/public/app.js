@@ -180,24 +180,22 @@ const activeSources = {};
 const AUDIO_OUTPUT_GAIN = 1.0;
 const AUDIO_VOLUME_BOOST = 1.6;
 const AUDIO_BROADCAST_MODE = true;
-const COMPRESSOR = { thresholdDb: -3, kneeDb: 6, ratio: 1.8, attack: 0.004, release: 0.25 };
+const COMPRESSOR = { thresholdDb: -8, kneeDb: 8, ratio: 2.4, attack: 0.004, release: 0.22 };
 const RAPID_REPEAT_MIN_MS = 120;
 
 function ensureAudioBus(ctx) {
   if (!ctx || audioMaster) return;
   try {
     audioMaster = ctx.createGain();
-    audioMaster.gain.value = AUDIO_OUTPUT_GAIN;
+    audioMaster.gain.value = AUDIO_BROADCAST_MODE ? 0.82 : AUDIO_OUTPUT_GAIN;
+    audioLimiter = ctx.createDynamicsCompressor();
+    audioLimiter.threshold.value = COMPRESSOR.thresholdDb;
+    audioLimiter.knee.value = COMPRESSOR.kneeDb;
+    audioLimiter.ratio.value = COMPRESSOR.ratio;
+    audioLimiter.attack.value = COMPRESSOR.attack;
+    audioLimiter.release.value = COMPRESSOR.release;
+    audioLimiter.connect(audioMaster);
     audioMaster.connect(ctx.destination);
-    if (!AUDIO_BROADCAST_MODE) {
-      audioLimiter = ctx.createDynamicsCompressor();
-      audioLimiter.threshold.value = COMPRESSOR.thresholdDb;
-      audioLimiter.knee.value = COMPRESSOR.kneeDb;
-      audioLimiter.ratio.value = COMPRESSOR.ratio;
-      audioLimiter.attack.value = COMPRESSOR.attack;
-      audioLimiter.release.value = COMPRESSOR.release;
-      audioLimiter.connect(audioMaster);
-    }
   } catch (e) {
     audioMaster = null;
     audioLimiter = null;
@@ -226,10 +224,9 @@ function getCtx() {
 function unlockAudio() {
   const ctx = getCtx();
   if (ctx && ctx.state !== 'running') {
-    try {
-      ctx.resume();
-    } catch (e) {}
+    try { return ctx.resume(); } catch (e) {}
   }
+  return Promise.resolve();
 }
 
 ['pointerdown', 'touchstart', 'click', 'keydown'].forEach((evt) => {
@@ -279,7 +276,7 @@ function loadBuffer(key) {
 
 function preloadSounds(keys) {
   const list = keys || Object.keys(soundFiles);
-  list.reduce((chain, key) => chain.then(() => loadBuffer(key)), Promise.resolve());
+  return Promise.all(list.map((key) => loadBuffer(key).catch(() => null)));
 }
 
 function startBuffer(key, buffer, volume, onEnd) {
@@ -332,8 +329,8 @@ function getAudio(key) {
   if (audioCache[key]) return audioCache[key];
 
   const candidates = soundFiles[key] || [key];
-  const audio = new Audio('/sounds/' + candidates[0] + '.mp3?v=20261113-audio-compressed');
-  audio.preload = 'none';
+  const audio = new Audio('/sounds/' + candidates[0] + '.mp3?v=20261203-audio-stable');
+  audio.preload = 'auto';
 
   let index = 0;
   audio.addEventListener('error', () => {
@@ -368,16 +365,17 @@ function playSound(key, volume) {
   const safeVolume = volume == null ? 0.55 : volume;
   unlockAudio();
 
-  if (!getCtx()) {
+  const ctx = getCtx();
+  if (!ctx) {
     htmlPlay(key, safeVolume);
     return;
   }
 
-  loadBuffer(key).then((buffer) => {
+  Promise.resolve(unlockAudio()).then(() => loadBuffer(key)).then((buffer) => {
     if (!state.soundEnabled) return;
-    if (!startBuffer(key, buffer, safeVolume)) {
-      htmlPlay(key, safeVolume);
-    }
+    if (!startBuffer(key, buffer, safeVolume)) htmlPlay(key, safeVolume);
+  }).catch(() => {
+    if (state.soundEnabled) htmlPlay(key, safeVolume);
   });
 }
 
