@@ -3127,6 +3127,64 @@ body:has(#gameScreen:not(.hidden)) .game-screen {
   line-height: 1.35 !important;
 }
 
+/* AUDIO_HEADER_V1 — زر الصوت ثابت في يسار الهيدر داخل كل حالات التطبيق */
+.setup-topbar,
+.game-screen > .live-topbar {
+  position: relative !important;
+}
+.sound-header-toggle,
+.game-screen > .live-topbar #soundToggle {
+  position: absolute !important;
+  left: clamp(10px, 2.5vw, 28px) !important;
+  top: 50% !important;
+  right: auto !important;
+  z-index: 30 !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  padding: 0 !important;
+  transform: translateY(-50%) !important;
+  border: 1px solid rgba(255, 211, 110, .55) !important;
+  border-radius: 10px !important;
+  background: rgba(8, 10, 24, .88) !important;
+  color: var(--gold-hot, #ffd36e) !important;
+  font-size: 17px !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+.sound-header-toggle:hover,
+.game-screen > .live-topbar #soundToggle:hover {
+  border-color: var(--neon-lime, #c8ff51) !important;
+  background: rgba(200, 255, 81, .16) !important;
+}
+.sound-header-toggle.sound-on,
+.game-screen > .live-topbar #soundToggle.sound-on {
+  color: var(--neon-lime, #c8ff51) !important;
+  box-shadow: 0 0 18px rgba(200, 255, 81, .2) !important;
+}
+body:has(#gameScreen:not(.hidden)) .game-screen > .live-topbar #soundToggle {
+  display: grid !important;
+}
+#bottomActionBar #soundToggleBar {
+  display: none !important;
+}
+@media (max-width: 430px) {
+  .sound-header-toggle,
+  .game-screen > .live-topbar #soundToggle {
+    left: 8px !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    border-radius: 9px !important;
+    font-size: 15px !important;
+  }
+}
+
 /* IDENTITY_MEDIA_V1 — picture keeps the existing image selectors and flex layout intact. */
 .identity-picture {
   display: contents;
