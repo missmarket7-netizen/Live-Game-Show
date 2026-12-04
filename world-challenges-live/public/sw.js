@@ -1,4 +1,4 @@
-const CACHE_NAME = "wcq-v20261202-live-game-show-v9";
+const CACHE_NAME = "wcq-v20261202-live-game-show-v10";
 const APP_SHELL = [
 "/",
 "/index.html",
@@ -19,18 +19,20 @@ const APP_SHELL = [
 "/output.css?v=20261202-question-media-v1",
 "/output.js?v=20261202-question-media-v1",
 "/studio",
+"/studio/control/",
 "/studio-control",
-"/studio.css?v=20261202-question-media-v1",
+"/studio/assets/studio.css?v=20261202-question-media-v1",
 "/studio-director-state.js?v=20261118-independent-studio-v1",
-"/studio.js?v=20261202-question-media-v1",
-"/studio-control.css?v=20261118-independent-studio-v1",
-"/studio-control.js?v=20261118-independent-studio-v1",
+"/studio/assets/studio.js?v=20261202-question-media-v1",
+"/studio/assets/studio-control.css?v=20261118-independent-studio-v1",
+"/studio/assets/studio-control.js?v=20261118-independent-studio-v1",
 "/images/qaddaha.png",
 "/images/logo.png",
 "/images/girl-team.png",
 "/images/boy-team.png"
 ];
 const MEDIA_PREFIX = /^\/(flags|guess|name|images|sounds)\//;
+const MAROO_PREFIX = /^\/studio\/maroo(?:\/|$)/;
 self.addEventListener("install", (event) => {
 event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
@@ -40,7 +42,7 @@ event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => ke
 self.addEventListener("fetch", (event) => {
 const request = event.request;
 const url = new URL(request.url);
-if (request.method !== "GET" || url.pathname.startsWith("/api/") || url.pathname.startsWith("/live/")) return;
+if (request.method !== "GET" || url.pathname.startsWith("/api/") || url.pathname.startsWith("/live/") || MAROO_PREFIX.test(url.pathname)) return;
 /* الوسائط الثابتة: cache-first مع تحديث خلفي — لا سقوط عند اهتزاز الشبكة */
 if (url.origin === self.location.origin && MEDIA_PREFIX.test(url.pathname)) {
 event.respondWith((async () => {

@@ -107,7 +107,7 @@ test('تمرر لقطة اللعبة مسار وسائط محليًا للأعل
 
 test('تستهلك واجهتا الاستديو وOBS وسيط السؤال وتعرضانه كصورة محلية', async () => {
   const [studio, studioPage, studioCss, output, outputPage, outputCss] = await Promise.all([
-    read('../public/studio.js'), read('../public/studio.html'), read('../public/studio.css'),
+    read('../public/studio/assets/studio.js'), read('../public/studio/index.html'), read('../public/studio/assets/studio.css'),
     read('../public/output.js'), read('../public/output.html'), read('../public/output.css')
   ]);
   for (const page of [studioPage, outputPage]) {
@@ -127,7 +127,7 @@ test('منشئ الحالة مرتبط فعليًا باللعبة والاست�
   const [index, app, studio] = await Promise.all([
     read('../public/index.html'),
     read('../public/app.js'),
-    read('../public/studio.js')
+    read('../public/studio/assets/studio.js')
   ]);
   const helperPosition = index.indexOf('output-snapshot.js');
   const appPosition = index.indexOf('app.js?v=');
@@ -141,8 +141,8 @@ test('منشئ الحالة مرتبط فعليًا باللعبة والاست�
 
 test('لوحة تحكم المخرج تطبّع اللقطة الواردة والمخزنة قبل العرض أو إعادة الحفظ', async () => {
   const [control, controlPage] = await Promise.all([
-    read('../public/studio-control.js'),
-    read('../public/studio-control.html')
+    read('../public/studio/assets/studio-control.js'),
+    read('../public/studio/control/index.html')
   ]);
   const helperPosition = controlPage.indexOf('output-snapshot.js');
   const controllerPosition = controlPage.indexOf('studio-control.js?v=');

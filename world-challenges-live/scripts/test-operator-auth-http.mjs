@@ -288,7 +288,7 @@ try {
   assert.equal(saved.status, 200, "authorized save should use the isolated data root");
   assert.equal((await request(server.baseUrl, "/api/reset-cycle", { method: "POST", key: operatorKey, body: {} })).status, 200);
 
-  for (const route of ["/", "/output", "/studio", "/studio-control"]) {
+  for (const route of ["/", "/output", "/studio", "/studio/control/", "/studio-control"]) {
     const page = await request(server.baseUrl, route);
     assert.equal(page.status, 200, `${route} must remain publicly readable`);
     if (route === "/studio") {
@@ -298,9 +298,13 @@ try {
       assert.match(page.text, /output-snapshot\.js\?v=20261202-output-media-v2/);
       assert.doesNotMatch(page.text, /directorKeyInput|X-Operator-Key|OPERATOR_WRITE_KEY/);
     }
-    if (route === "/studio-control") {
+    if (route === "/studio/control/") {
       assert.match(page.text, /directorKeyForm/, "the controller must offer explicit operator-key verification");
-      assert.match(page.text, /studio-control\.js\?v=20261118-independent-studio-v1/);
+      assert.match(page.text, /assets\/studio-control\.js\?v=20261118-independent-studio-v1/);
+    }
+    if (route === "/studio-control") {
+      assert.match(page.text, /location\.replace\('\/studio\/control\/' \+ window\.location\.search/,
+        "the legacy controller URL must redirect to the new page while retaining query data");
     }
     if (route === "/output") {
       assert.doesNotMatch(page.text, /OPERATOR_WRITE_KEY|X-Operator-Key|operatorKey/);
