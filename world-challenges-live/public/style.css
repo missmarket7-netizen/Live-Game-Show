@@ -2486,3 +2486,110 @@ body.lfa-keyboard-open .game-screen > .control-deck { position:relative; bottom:
     line-height: 1.58 !important;
   }
 }
+
+/* QUESTION_LAYOUT_V2 — تحكم ثابت، أزرار ثانوية أصغر، وسطح بصري موحّد */
+body:has(#gameScreen:not(.hidden)),
+body:has(#gameScreen:not(.hidden)) .app-shell,
+body:has(#gameScreen:not(.hidden)) .game-screen {
+  background:
+    radial-gradient(circle at 50% -12%, rgba(38, 73, 145, .42), transparent 42%),
+    linear-gradient(180deg, #0b1024 0%, #070a17 58%, #04050c 100%) !important;
+  background-attachment: fixed !important;
+}
+body:has(#gameScreen:not(.hidden)) .app-shell {
+  box-shadow: none !important;
+}
+
+/* يبقى شريط التحكم ظاهرًا أثناء التمرير ولا يدخل في تكبير/تصغير مناطق العرض */
+.game-screen > .control-deck,
+.game-screen[data-focus-zone] > .control-deck,
+.game-screen[data-focus-zone="controls"] > .control-deck {
+  position: sticky !important;
+  bottom: calc(var(--lfa-dock-space, 0px) + env(safe-area-inset-bottom)) !important;
+  z-index: 120 !important;
+  transform: none !important;
+  opacity: 1 !important;
+  will-change: auto !important;
+  margin-top: 10px !important;
+  padding: 9px !important;
+  border-color: rgba(255, 201, 40, .3) !important;
+  background: linear-gradient(180deg, rgba(10, 14, 34, .97), rgba(5, 7, 18, .99)) !important;
+  box-shadow: 0 -12px 30px rgba(3, 5, 14, .5), 0 12px 30px rgba(0, 0, 0, .24) !important;
+}
+.game-screen > .control-deck .timer-control {
+  grid-template-columns: 58px minmax(0, 1fr) !important;
+}
+.game-screen > .control-deck .timer-ring {
+  width: 56px !important;
+  height: 56px !important;
+}
+.game-screen > .control-deck .timer-start {
+  min-height: 36px !important;
+  padding: 5px 9px !important;
+  font-size: 10px !important;
+}
+
+/* كشف الإجابة والسؤال التالي هما الإجراءان الأساسيان */
+.game-screen > .control-deck .deck-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 7px !important;
+}
+.game-screen > .control-deck .deck-actions .deck-button {
+  min-height: 48px !important;
+  padding: 8px 10px !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+}
+
+/* أزرار النقاط والجولات ثانوية وصغيرة، وأزرار الجولات في صف واحد */
+.game-screen > .control-deck .score-actions,
+.game-screen > .control-deck .show-actions {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+}
+.game-screen > .control-deck .show-actions {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+.game-screen > .control-deck .mini-control,
+.game-screen > .control-deck .text-control {
+  min-height: 28px !important;
+  width: 100% !important;
+  max-width: none !important;
+  padding: 4px 5px !important;
+  font-size: 8px !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+}
+
+/* السؤال متوازن بصريًا في سطرين كحد أقصى */
+.game-screen > .redesigned-question-card .question-main h1 {
+  width: min(100%, 760px) !important;
+  min-height: 2.9em !important;
+  margin-inline: auto !important;
+  font-size: clamp(25px, 4vw, 46px) !important;
+  line-height: 1.45 !important;
+  letter-spacing: 0 !important;
+  text-align: center !important;
+  text-wrap: balance !important;
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  overflow: hidden !important;
+}
+@media (max-width: 720px) {
+  .game-screen > .control-deck .deck-actions .deck-button {
+    min-height: 46px !important;
+    font-size: 11px !important;
+  }
+  .game-screen > .control-deck .mini-control,
+  .game-screen > .control-deck .text-control {
+    font-size: 7.5px !important;
+    padding-inline: 3px !important;
+  }
+  .game-screen > .redesigned-question-card .question-main h1 {
+    min-height: 2.9em !important;
+    font-size: clamp(23px, 7vw, 32px) !important;
+    line-height: 1.45 !important;
+  }
+}
