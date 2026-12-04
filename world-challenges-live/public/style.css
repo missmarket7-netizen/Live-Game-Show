@@ -2766,3 +2766,152 @@ body:has(#gameScreen:not(.hidden)) .game-screen {
 @media (prefers-reduced-motion: reduce) {
   .game-screen > .redesigned-question-card { animation: none; }
 }
+
+/* QUESTION_MEDIA_SAFE_LAYOUT_V3 — الكارت يتمدد مع كل نوع سؤال ولا تُغطى الإجابة */
+.game-screen > .redesigned-question-card,
+.game-screen > .redesigned-question-card.glass-card {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  scroll-margin-bottom: 24px;
+}
+
+.game-screen > .redesigned-question-card #questionText.question-media-host {
+  display: block !important;
+  width: min(100%, 920px) !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  -webkit-line-clamp: unset !important;
+  text-overflow: clip !important;
+  line-height: 1.25 !important;
+}
+.game-screen > .redesigned-question-card #questionText.question-media-host .question-visual-frame {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: min(100%, 680px) !important;
+  min-height: clamp(170px, 27svh, 340px) !important;
+  max-height: none !important;
+  margin: 12px auto 0 !important;
+  padding: clamp(10px, 2vw, 20px) !important;
+  border: 1px solid rgba(93, 226, 255, .24) !important;
+  border-radius: 18px !important;
+  background: linear-gradient(145deg, rgba(9, 17, 42, .9), rgba(5, 8, 22, .96)) !important;
+  overflow: visible !important;
+}
+.game-screen > .redesigned-question-card #questionText.question-media-host .question-visual-frame img {
+  display: block !important;
+  width: auto !important;
+  max-width: min(100%, 620px) !important;
+  height: auto !important;
+  max-height: min(48svh, 390px) !important;
+  min-height: 0 !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  margin: 0 auto !important;
+}
+.game-screen > .redesigned-question-card #questionText.question-media-host figcaption {
+  display: block !important;
+  max-width: 100% !important;
+  margin-top: 8px !important;
+  color: rgba(220, 231, 255, .72) !important;
+  font-size: clamp(8px, 1.5vw, 11px) !important;
+  line-height: 1.4 !important;
+  text-align: center !important;
+}
+.game-screen > .redesigned-question-card #questionText.is-flag-visual .question-visual-frame {
+  min-height: clamp(150px, 23svh, 280px) !important;
+}
+.game-screen > .redesigned-question-card #questionText.is-flag-visual .question-visual-frame img {
+  width: min(82%, 360px) !important;
+  max-height: min(34svh, 260px) !important;
+}
+.game-screen > .redesigned-question-card #questionText:not(.question-media-host) {
+  display: block !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  -webkit-line-clamp: unset !important;
+  text-overflow: clip !important;
+}
+.game-screen > .redesigned-question-card #answerReveal.answer-reveal:not(.hidden) {
+  display: block !important;
+  width: min(100%, 860px) !important;
+  min-height: 72px !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: clamp(18px, 3vw, 28px) auto 4px !important;
+  padding: 14px clamp(12px, 2.5vw, 24px) !important;
+  overflow: visible !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+.game-screen > .redesigned-question-card #answerReveal #answerText,
+.game-screen > .redesigned-question-card #answerReveal #explanationText {
+  position: relative !important;
+  z-index: 2 !important;
+  overflow-wrap: anywhere !important;
+  white-space: normal !important;
+}
+.game-screen > .redesigned-question-card #answerReveal #answerText {
+  display: block !important;
+  line-height: 1.45 !important;
+}
+.game-screen > .redesigned-question-card #answerReveal #explanationText {
+  margin-bottom: 0 !important;
+  line-height: 1.7 !important;
+}
+.game-screen > .control-deck,
+.game-screen[data-focus-zone] > .control-deck,
+.game-screen[data-focus-zone="controls"] > .control-deck {
+  position: relative !important;
+  inset: auto !important;
+  bottom: auto !important;
+  top: auto !important;
+  z-index: 20 !important;
+  transform: none !important;
+  margin-top: 10px !important;
+}
+@media (max-width: 720px) {
+  .game-screen > .redesigned-question-card {
+    padding: 18px 10px 22px !important;
+    margin-bottom: 10px !important;
+  }
+  .game-screen > .redesigned-question-card #questionText.question-media-host .question-visual-frame {
+    width: 100% !important;
+    min-height: 180px !important;
+    padding: 10px !important;
+  }
+  .game-screen > .redesigned-question-card #questionText.question-media-host .question-visual-frame img {
+    max-width: 100% !important;
+    max-height: min(42svh, 310px) !important;
+  }
+  .game-screen > .redesigned-question-card #questionText.is-flag-visual .question-visual-frame img {
+    width: min(86%, 310px) !important;
+    max-height: min(31svh, 220px) !important;
+  }
+  .game-screen > .redesigned-question-card #answerReveal.answer-reveal:not(.hidden) {
+    min-height: 78px !important;
+    margin-top: 18px !important;
+    padding: 13px 11px !important;
+  }
+}
+@media (max-width: 430px) {
+  .game-screen > .redesigned-question-card #questionText.question-media-host .question-visual-frame {
+    min-height: 170px !important;
+    border-radius: 14px !important;
+  }
+  .game-screen > .redesigned-question-card #questionText.question-media-host .question-visual-frame img {
+    max-height: 210px !important;
+  }
+  .game-screen > .redesigned-question-card #questionText.is-flag-visual .question-visual-frame {
+    min-height: 150px !important;
+  }
+  .game-screen > .control-deck {
+    margin-bottom: 12px !important;
+  }
+}
