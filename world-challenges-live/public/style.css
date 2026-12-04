@@ -2593,3 +2593,176 @@ body:has(#gameScreen:not(.hidden)) .app-shell {
     line-height: 1.45 !important;
   }
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   QUESTION STAGE RESTORE V2 — كارت سؤال مستقل، تحكم ثابت، خلفية سينمائية موحدة
+   هذه الطبقة تلغي سلوك Live Focus الحركي ولا تغيّر ترتيب أو مواضع أزرار التحكم.
+   ═══════════════════════════════════════════════════════════════════════════ */
+body:has(#gameScreen:not(.hidden)) {
+  background:
+    radial-gradient(ellipse at 50% -12%, rgba(77, 91, 209, .34), transparent 42%),
+    radial-gradient(ellipse at 14% 48%, rgba(255, 79, 154, .10), transparent 32%),
+    radial-gradient(ellipse at 86% 72%, rgba(53, 230, 247, .10), transparent 34%),
+    #050610;
+}
+body:has(#gameScreen:not(.hidden)) .app-shell,
+body:has(#gameScreen:not(.hidden)) .game-screen {
+  background: transparent;
+}
+body:has(#gameScreen:not(.hidden)) .app-shell {
+  width: 100%;
+  max-width: 1440px;
+  border-inline: 0;
+}
+body:has(#gameScreen:not(.hidden)) .game-screen {
+  width: 100%;
+  max-width: none;
+  padding-inline: max(10px, env(safe-area-inset-left)) max(10px, env(safe-area-inset-right));
+}
+
+/* السؤال مستقل بصريًا، ولا يمكن لأي جزء آخر أن يغطي إجابة السؤال */
+.game-screen > .redesigned-question-card,
+.game-screen > .redesigned-question-card.glass-card {
+  position: relative;
+  z-index: 30;
+  isolation: isolate;
+  width: min(100%, 980px);
+  min-height: clamp(240px, 36svh, 500px);
+  margin: 14px auto 16px;
+  padding: clamp(20px, 3.4vw, 38px) clamp(14px, 3.5vw, 42px) clamp(22px, 3.8vw, 42px);
+  border: 1px solid rgba(255, 201, 40, .48);
+  border-radius: 24px;
+  background:
+    linear-gradient(145deg, rgba(29, 37, 84, .97), rgba(8, 11, 29, .985)),
+    radial-gradient(circle at 50% 0, rgba(53, 230, 247, .15), transparent 52%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, .035),
+    0 20px 70px rgba(0, 0, 0, .48),
+    inset 0 1px rgba(255, 255, 255, .13),
+    0 0 42px rgba(53, 230, 247, .08);
+  overflow: visible;
+  opacity: 1;
+  transform: none;
+  transition: border-color 180ms ease-out, box-shadow 180ms ease-out;
+}
+.game-screen > .redesigned-question-card::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 7px;
+  border: 1px solid rgba(255, 255, 255, .075);
+  border-radius: 18px;
+  pointer-events: none;
+}
+.game-screen > .redesigned-question-card::after {
+  content: 'QUESTION STAGE / ON AIR';
+  position: absolute;
+  top: -9px;
+  right: 22px;
+  padding: 3px 9px;
+  border: 1px solid rgba(255, 201, 40, .45);
+  border-radius: 999px;
+  background: #10152f;
+  color: #ffd36e;
+  font: 700 8px var(--display);
+  letter-spacing: .12em;
+  direction: ltr;
+  pointer-events: none;
+}
+.game-screen > .redesigned-question-card .question-main,
+.game-screen > .redesigned-question-card .options-grid,
+.game-screen > .redesigned-question-card .answer-reveal,
+.game-screen > .redesigned-question-card .question-lock-note {
+  position: relative;
+  z-index: 2;
+}
+.game-screen > .redesigned-question-card .question-main h1 {
+  max-width: 860px;
+  margin-inline: auto;
+  color: #fff;
+  font-size: clamp(26px, 4.4vw, 52px);
+  line-height: 1.42;
+  text-shadow: 0 4px 24px rgba(53, 230, 247, .18);
+}
+.game-screen > .redesigned-question-card .answer-reveal {
+  position: relative;
+  z-index: 40;
+  margin-top: 18px;
+  border: 1px solid rgba(200, 255, 81, .7);
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(200, 255, 81, .16), rgba(7, 16, 31, .94));
+  box-shadow: 0 0 28px rgba(200, 255, 81, .13), inset 0 1px rgba(255, 255, 255, .12);
+}
+.game-screen > .redesigned-question-card .answer-reveal.hidden { display: none !important; }
+
+/* إلغاء تأثيرات التركيز القديمة على المناطق الأخرى؛ العناصر تبقى في وضعها المعتاد */
+.game-screen[data-focus-zone] > .show-stage,
+.game-screen[data-focus-zone] > .captain-command,
+.game-screen[data-focus-zone] > .score-strip,
+.game-screen[data-focus-zone] > .redesigned-question-card,
+.game-screen[data-focus-zone] > .control-deck {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.game-screen > .control-deck {
+  position: relative;
+  bottom: auto;
+  z-index: 20;
+  margin-top: 8px;
+  transition: none;
+}
+.game-screen > .control-deck .deck-actions {
+  display: flex;
+}
+.game-screen > .control-deck .deck-button,
+.game-screen > .control-deck .mini-control,
+.game-screen > .control-deck .text-control {
+  min-height: 44px;
+}
+
+/* كباتن أعلى قليلًا مع الحفاظ على شكلها وأماكن التحكم نفسها */
+.game-screen > .captain-command {
+  position: relative;
+  z-index: 10;
+}
+.game-screen > .captain-command .captain-slot {
+  min-height: 44px;
+  padding-block: 5px;
+  border-color: rgba(255, 255, 255, .16);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .07), 0 7px 16px rgba(0, 0, 0, .16);
+}
+.game-screen > .captain-command .captain-slot input {
+  min-height: 32px;
+}
+.game-screen > .captain-command .captain-done {
+  min-height: 32px;
+}
+
+/* حيوية فاخرة منخفضة التكلفة: نبضات على الإطار فقط، لا إعادة تخطيط */
+@keyframes questionLuxuryPulse {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(255,255,255,.035), 0 20px 70px rgba(0,0,0,.48), inset 0 1px rgba(255,255,255,.13), 0 0 42px rgba(53,230,247,.08); }
+  50% { box-shadow: 0 0 0 1px rgba(255,255,255,.05), 0 22px 74px rgba(0,0,0,.5), inset 0 1px rgba(255,255,255,.15), 0 0 54px rgba(255,201,40,.12); }
+}
+.game-screen > .redesigned-question-card { animation: questionLuxuryPulse 7s ease-in-out infinite; }
+@media (max-width: 720px) {
+  body:has(#gameScreen:not(.hidden)) .game-screen { padding-inline: 8px; }
+  .game-screen > .redesigned-question-card {
+    min-height: 250px;
+    margin-top: 11px;
+    border-radius: 18px;
+    padding: 20px 11px 22px;
+  }
+  .game-screen > .redesigned-question-card::after { right: 14px; font-size: 7px; }
+  .game-screen > .redesigned-question-card .question-main h1 { font-size: clamp(24px, 7.2vw, 32px); line-height: 1.43; }
+  .game-screen > .captain-command .captain-slot { min-height: 42px; padding-block: 4px; }
+  .game-screen > .captain-command .captain-slot input { min-height: 30px; }
+}
+@media (max-width: 430px) {
+  .game-screen > .redesigned-question-card { min-height: 244px; }
+  .game-screen > .redesigned-question-card::before { inset: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game-screen > .redesigned-question-card { animation: none; }
+}
