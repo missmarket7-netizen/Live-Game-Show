@@ -3077,3 +3077,8 @@ body:has(#gameScreen:not(.hidden)) .game-screen {
 @media (prefers-reduced-motion: reduce) {
   .game-screen > .redesigned-question-card { animation: none !important; }
 }
+
+/* IDENTITY_MEDIA_V1 — picture keeps the existing image selectors and flex layout intact. */
+.identity-picture {
+  display: contents;
+}

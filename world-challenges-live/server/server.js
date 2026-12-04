@@ -1,6 +1,7 @@
 import { installNoRepeatEngine } from "./no-repeat-engine.js";
 import "dotenv/config";
 import express from "express";
+import compression from "compression";
 import path from "node:path";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -18,6 +19,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const app = express();
 app.disable("x-powered-by");
+
+// Compress text responses for mobile/live viewers; compression skips already-compressed media.
+app.use(compression({ threshold: 1024 }));
 
 function createRequestId() {
   return `req_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
@@ -1190,6 +1194,9 @@ app.use(express.static(staticRoot, {
       res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
     } else if (/[?&]v=[^&]+/i.test(requestUrl)) {
       res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+    }
+    if (/\.avif$/i.test(filePath)) {
+      res.setHeader("Content-Type", "image/avif");
     }
   }
 }));
