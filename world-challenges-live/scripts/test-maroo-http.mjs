@@ -54,7 +54,7 @@ try {
   assert.ok(csp, 'Maroo document must define a Content Security Policy');
   assert.match(csp, /connect-src 'self'/, 'the browser must block telemetry/network connections outside this origin');
   assert.doesNotMatch(csp, /https?:\/\//, 'CSP must not allow external origins');
-  for (const marker of ['lang="ar"', 'dir="rtl"', 'accept=".vrm', 'محاكاة لحركة الفم', 'لا رفع ولا إرسال إطارات أو صوت', 'THIRD_PARTY_NOTICES.md']) assert.ok(page.includes(marker), `page must retain ${marker}`);
+  for (const marker of ['lang="ar"', 'dir="rtl"', 'accept=".vrm', 'محاكاة لحركة الفم', 'لا رفع ولا إرسال إطارات أو صوت', 'THIRD_PARTY_NOTICES.md', 'id="cameraDevice"', 'id="refreshCameras"', 'id="cameraDevicesStatus"', 'id="outputBackground"', 'id="enterOutputMode"', 'id="exitOutputMode"', 'value="transparent"', 'value="green"', 'لا ينشئ اتصالًا بـTikTok']) assert.ok(page.includes(marker), `page must retain ${marker}`);
   assert.match(page, /\/studio\/maroo\/assets\/maroo-app\.js/);
   assert.match(page, /\/studio\/maroo\/studio\.css/);
   assert.doesNotMatch(page, /https?:\/\//, 'the Maroo document should not require CDN or remote font/runtime loads');
@@ -81,6 +81,13 @@ try {
   ]);
   assert.doesNotMatch(app, /\b(?:fetch|WebSocket|XMLHttpRequest|sendBeacon|FormData)\s*\(/, 'camera/microphone/model paths must not send data over a network');
   assert.match(app, /installSameOriginFetch/, 'the tracker must install the local-only network fence');
+  assert.match(app, /getUserMedia\(buildCameraConstraints\(ui\.cameraDevice\.value\)\)/, 'the selected camera must be used for capture');
+  assert.match(app, /switchCameraSource\(selectedDeviceId/, 'camera changes must use the tested stop/select/start sequence');
+  assert.match(app, /enumerateDevices\(\)/, 'the camera picker must enumerate devices exposed by the browser');
+  assert.match(app, /document\.documentElement\.classList\.toggle\('maroo-output-mode'/, 'output mode must remain inside the current document');
+  assert.match(app, /event\.key === 'Escape'.*setOutputMode\(false\)/, 'output mode must offer an Escape exit');
+  assert.match(css, /maroo-output-mode\[data-output-background="green"\]/, 'green output mode must style the capture surface');
+  assert.match(css, /background:transparent!important/, 'transparent output mode must clear both page and viewport backgrounds');
   assert.match(app, /catch \(error\) \{\s*if \(session === state\.micGeneration\) \{\s*stopMicrophone\(\);/, 'microphone streams must be released when setup fails after permission');
   assert.match(networkPolicy, /target\.origin === new URL\(baseUrl\)\.origin/);
   assert.match(serviceWorker, /MAROO_PREFIX\.test\(url\.pathname\)/, 'Maroo resources must bypass Service Worker caching');

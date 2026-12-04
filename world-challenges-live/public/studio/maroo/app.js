@@ -4,11 +4,14 @@ import { VRMLoaderPlugin, VRMUtils } from '@pixiv/three-vrm';
 import { FilesetResolver, FaceLandmarker, PoseLandmarker, HandLandmarker } from '@mediapipe/tasks-vision';
 import { applyNeutral, armSample, bodyArmRotations, calibrateNeutral, clamp, fingerFlexion, landmarkToAvatarPoint, smoothLandmarks, smoothValue } from './tracking-math.js';
 import { installSameOriginFetch } from './network-policy.js';
+import { buildCameraConstraints, listVideoInputs, switchCameraSource } from './camera-utils.js';
 
 const $ = (id) => document.getElementById(id);
 const ui = {
   canvas: $('avatarCanvas'), empty: $('emptyState'), modelState: $('modelState'), file: $('vrmFile'), fileStatus: $('fileStatus'),
   startCamera: $('startCamera'), stopCamera: $('stopCamera'), cameraStatus: $('cameraStatus'), video: $('cameraPreview'),
+  cameraDevice: $('cameraDevice'), refreshCameras: $('refreshCameras'), cameraDevicesStatus: $('cameraDevicesStatus'),
+  outputBackground: $('outputBackground'), enterOutputMode: $('enterOutputMode'), exitOutputMode: $('exitOutputMode'),
   calibrate: $('calibrate'), motionLimit: $('motionLimit'), motionLimitValue: $('motionLimitValue'),
   startMic: $('startMic'), micStatus: $('micStatus'), performance: $('performanceState'), fps: $('fpsState')
 };
@@ -24,7 +27,7 @@ const state = {
   face: null, pose: null, hands: null, faceSmooth: null, poseSmooth: null, handsSmooth: null,
   neutral: null, faceValues: new Map(), audioLevel: 0, limit: 0.7,
   fpsCount: 0, fpsStart: performance.now(), lastFrame: 0, cameraLost: false,
-  cameraGeneration: 0, micGeneration: 0, fallbackPromise: null, expressionSmooth: new Map()
+  cameraGeneration: 0, micGeneration: 0, fallbackPromise: null, expressionSmooth: new Map(), cameraSwitching: false, outputMode: false
 };
 const FACE_TO_VRM = {
   eyeBlinkLeft: 'blinkLeft', eyeBlinkRight: 'blinkRight',
@@ -38,6 +41,44 @@ function setStatus(element, message, kind = '') {
   else delete element.dataset.state;
 }
 function setModelStatus(message) { ui.modelState.textContent = message; }
+function syncOutputBackground() {
+  document.body.dataset.outputBackground = ui.outputBackground.value === 'green' ? 'green' : 'transparent';
+}
+function setOutputMode(active) {
+  state.outputMode = Boolean(active && state.vrm && state.stream);
+  syncOutputBackground();
+  document.documentElement.classList.toggle('maroo-output-mode', state.outputMode);
+  document.body.classList.toggle('maroo-output-mode', state.outputMode);
+  ui.enterOutputMode.hidden = state.outputMode;
+  ui.exitOutputMode.hidden = !state.outputMode;
+}
+async function refreshCameraDevices(preferredDeviceId = '') {
+  if (!navigator.mediaDevices?.enumerateDevices) {
+    ui.cameraDevice.disabled = true;
+    setStatus(ui.cameraDevicesStatus, 'قائمة الكاميرات غير متاحة في هذا المتصفح؛ سيُستخدم المصدر الافتراضي.');
+    return;
+  }
+  try {
+    const currentId = preferredDeviceId || ui.cameraDevice.value || state.stream?.getVideoTracks?.()[0]?.getSettings?.().deviceId || '';
+    const cameras = listVideoInputs(await navigator.mediaDevices.enumerateDevices());
+    const defaultOption = document.createElement('option');
+    defaultOption.value = '';
+    defaultOption.textContent = 'الكاميرا الافتراضية / الأمامية';
+    const options = cameras.map(({ deviceId, label }) => {
+      const option = document.createElement('option');
+      option.value = deviceId;
+      option.textContent = label;
+      return option;
+    });
+    ui.cameraDevice.replaceChildren(defaultOption, ...options);
+    ui.cameraDevice.disabled = cameras.length === 0;
+    ui.cameraDevice.value = cameras.some(({ deviceId }) => deviceId === currentId) ? currentId : '';
+    setStatus(ui.cameraDevicesStatus, cameras.length ? `عُثر على ${cameras.length} كاميرا يراها المتصفح. لا يظهر الهاتف هنا إلا إذا عرضه Android كنظام كاميرا.` : 'لم تظهر كاميرات قابلة للاختيار؛ سيُستخدم المصدر الافتراضي عند بدء التتبع.');
+  } catch {
+    ui.cameraDevice.disabled = true;
+    setStatus(ui.cameraDevicesStatus, 'تعذر تحديث قائمة الكاميرات. جرّب التحديث أو استخدم المصدر الافتراضي.', 'error');
+  }
+}
 function getBone(name) { return state.vrm?.humanoid?.getNormalizedBoneNode(name) || null; }
 function assignBoneRotation(name, x = 0, y = 0, z = 0) {
   const bone = getBone(name);
@@ -249,9 +290,7 @@ async function startCamera() {
   ui.stopCamera.disabled = false;
   setStatus(ui.cameraStatus, 'بانتظار موافقتك ثم تحميل النماذج محليًا…');
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({
-      video: { width: { ideal: 640, max: 640 }, height: { ideal: 360, max: 360 }, frameRate: { ideal: 15, max: 20 }, facingMode: 'user' }, audio: false
-    });
+    const stream = await navigator.mediaDevices.getUserMedia(buildCameraConstraints(ui.cameraDevice.value));
     if (state.stopping || state.cameraGeneration !== session) { stream.getTracks().forEach((track) => track.stop()); return; }
     state.stream = stream;
     ui.video.srcObject = stream;
@@ -274,6 +313,8 @@ async function startCamera() {
     ui.calibrate.disabled = true;
     setStatus(ui.cameraStatus, `التتبع يعمل محليًا عبر ${delegate}. لا تُرسل الصور إلى الشبكة.`, 'success');
     ui.performance.textContent = 'الأداء: معدل مستهدف منخفض · 640×360';
+    ui.enterOutputMode.disabled = false;
+    void refreshCameraDevices(stream.getVideoTracks()[0]?.getSettings?.().deviceId || '');
     state.fpsStart = performance.now(); state.fpsCount = 0;
   } catch (error) {
     const lost = state.cameraLost;
@@ -283,6 +324,7 @@ async function startCamera() {
 }
 
 async function stopCamera(showStatus = true) {
+  if (state.outputMode) setOutputMode(false);
   state.cameraGeneration += 1;
   state.stopping = true;
   const stream = state.stream;
@@ -305,6 +347,7 @@ async function stopCamera(showStatus = true) {
   ui.startCamera.disabled = !state.vrm;
   ui.stopCamera.disabled = true;
   ui.calibrate.disabled = true;
+  ui.enterOutputMode.disabled = true;
   ui.fps.textContent = '— fps';
   ui.performance.textContent = 'الأداء: بانتظار التتبع';
   if (showStatus) setStatus(ui.cameraStatus, 'أُوقف التتبع وأُغلقت مسارات الكاميرا محليًا. يمكنك إعادة المحاولة.', 'success');
@@ -519,6 +562,30 @@ function stopMicrophone() {
 ui.file.addEventListener('change', (event) => { const file = event.target.files?.[0]; if (file) void loadVrmFile(file); event.target.value = ''; });
 ui.startCamera.addEventListener('click', () => void startCamera());
 ui.stopCamera.addEventListener('click', () => void stopCamera());
+ui.refreshCameras.addEventListener('click', () => void refreshCameraDevices());
+ui.cameraDevice.addEventListener('change', () => {
+  if (!state.stream || state.cameraSwitching) return;
+  const selectedDeviceId = ui.cameraDevice.value;
+  state.cameraSwitching = true;
+  void (async () => {
+    try {
+      await switchCameraSource(selectedDeviceId, {
+        stopCamera,
+        selectDevice: (deviceId) => { ui.cameraDevice.value = deviceId; },
+        startCamera
+      });
+    } finally {
+      state.cameraSwitching = false;
+      void refreshCameraDevices();
+    }
+  })();
+});
+ui.outputBackground.addEventListener('change', syncOutputBackground);
+ui.enterOutputMode.addEventListener('click', () => setOutputMode(true));
+ui.exitOutputMode.addEventListener('click', () => setOutputMode(false));
+window.addEventListener('keydown', (event) => { if (event.key === 'Escape' && state.outputMode) setOutputMode(false); });
+syncOutputBackground();
+navigator.mediaDevices?.addEventListener?.('devicechange', () => void refreshCameraDevices());
 ui.calibrate.addEventListener('click', calibrate);
 ui.startMic.addEventListener('click', () => void startMicrophone());
 ui.motionLimit.addEventListener('input', () => { state.limit = Number(ui.motionLimit.value) / 100; ui.motionLimitValue.value = `${ui.motionLimit.value}%`; });

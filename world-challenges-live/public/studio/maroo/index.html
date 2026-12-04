@@ -26,6 +26,7 @@
       <div class="viewport-card">
         <div class="viewport-top"><span>معاينة ثلاثية الأبعاد</span><span id="modelState" class="tag">اختر ملف VRM</span></div>
         <div class="viewport-wrap"><canvas id="avatarCanvas" aria-label="معاينة VRM ثلاثية الأبعاد"></canvas>
+          <button id="exitOutputMode" class="output-exit" type="button" hidden>العودة إلى الإعداد</button>
           <div id="emptyState" class="empty-state"><div class="avatar-outline" aria-hidden="true">M</div><strong>لم يتم تحميل شخصية</strong><span>الملف المحلي فقط بصيغة .vrm</span></div>
         </div>
         <div class="viewport-bottom"><span id="performanceState">الأداء: بانتظار التتبع</span><span id="fpsState">— fps</span></div>
@@ -44,6 +45,8 @@
           <h2>٢. تتبع الكاميرا</h2>
           <div class="button-row"><button id="startCamera" class="primary" type="button" disabled>السماح بالكاميرا وبدء التتبع</button><button id="stopCamera" class="secondary" type="button" disabled>إيقاف</button></div>
           <p id="cameraStatus" class="status-line" role="status" aria-live="polite">لن تُطلب صلاحية الكاميرا إلا بعد الضغط على زر البدء.</p>
+          <label class="camera-source-control" for="cameraDevice"><span>مصدر الكاميرا الذي يراه المتصفح</span><span class="camera-source-row"><select id="cameraDevice" disabled><option value="">الكاميرا الافتراضية / الأمامية</option></select><button id="refreshCameras" class="secondary" type="button">تحديث القائمة</button></span></label>
+          <p id="cameraDevicesStatus" class="status-line" role="status" aria-live="polite">تظهر أسماء الكاميرات بعد منح الإذن. الهاتف لا يظهر على اللابتوب إلا إذا عرضه نظام Android ككاميرا.</p>
           <div class="video-frame"><video id="cameraPreview" playsinline muted aria-label="معاينة الكاميرا المحلية"></video><span>معاينة محلية</span></div>
           <div class="button-row calibration-row"><button id="calibrate" class="secondary" type="button" disabled>معايرة الوضع الطبيعي</button><label class="limit-control">حد الحركة <input id="motionLimit" type="range" min="35" max="100" value="70"><output id="motionLimitValue">70%</output></label></div>
           <p class="note">تُجرى الاستدلالات بمعدل منخفض لتقليل الحمل. تتبع الرأس والذراعين والأصابع تقريب مبسّط ويتأثر بوضع الكاميرا والهيكل.</p>
@@ -54,6 +57,13 @@
           <button id="startMic" class="secondary" type="button" disabled>السماح بالميكروفون</button>
           <p id="micStatus" class="status-line" role="status" aria-live="polite">الميكروفون متوقف. إذنه منفصل واختياري.</p>
           <p class="note">محاكاة لحركة الفم بحسب مستوى amplitude الصوتي فقط؛ ليست تعرفًا على phonemes أو الكلام.</p>
+        </section>
+
+        <section class="card output-mode-card">
+          <h2>٤. مخرج الشخصية المحلي</h2>
+          <label class="background-control" for="outputBackground"><span>خلفية وضع الإخراج</span><select id="outputBackground"><option value="transparent">شفافة لمصدر Browser محلي</option><option value="green">أخضر لالتقاط الشاشة/اختبار المفتاح اللوني</option></select></label>
+          <button id="enterOutputMode" class="primary output-mode-button" type="button" disabled>ملء الشاشة بالشخصية</button>
+          <p class="note">يعرض هذا الوضع الشخصية محليًا فقط ولا ينشئ اتصالًا بـTikTok. يلزم اختبار طريقة التقاط الهاتف على اللابتوب وبرنامج البث قبل اعتمادها.</p>
         </section>
 
         <section class="card limits-card">
