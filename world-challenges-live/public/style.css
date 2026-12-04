@@ -2439,3 +2439,50 @@ body.lfa-keyboard-open .game-screen > .control-deck { position:relative; bottom:
 .game-screen > .redesigned-question-card .ax-badge {
   display: none !important;
 }
+
+/* QUESTION_ONLY_CARD_V1 — السؤال هو المحتوى الرئيسي بلا تعليمات أو شارات زائدة */
+.game-screen > .redesigned-question-card .question-live-bar,
+.game-screen > .redesigned-question-card .question-meta,
+.game-screen > .redesigned-question-card .question-overline,
+.game-screen > .redesigned-question-card .question-lock-note,
+.game-screen > .redesigned-question-card .options-grid .think-pill,
+.game-screen > .redesigned-question-card .question-visual-frame figcaption,
+.game-screen > .redesigned-question-card .huge-flag-hint {
+  display: none !important;
+}
+.game-screen > .redesigned-question-card .question-main {
+  display: block !important;
+  width: min(100%, 920px) !important;
+  margin: 0 auto !important;
+  text-align: center !important;
+}
+.game-screen > .redesigned-question-card .question-number {
+  display: none !important;
+}
+.game-screen > .redesigned-question-card .question-main > div {
+  display: block !important;
+  width: 100% !important;
+}
+.game-screen > .redesigned-question-card .question-main h1 {
+  width: 100% !important;
+  max-width: 920px !important;
+  margin: 0 auto !important;
+  min-height: 0 !important;
+  color: #fff !important;
+  font-size: clamp(25px, 4.2vw, 52px) !important;
+  font-weight: 900 !important;
+  line-height: 1.55 !important;
+  letter-spacing: 0 !important;
+  text-wrap: balance !important;
+  text-align: center !important;
+  text-shadow: 0 4px 24px rgba(53,230,247,.18) !important;
+}
+.game-screen > .redesigned-question-card .options-grid:empty {
+  display: none !important;
+}
+@media (max-width: 720px) {
+  .game-screen > .redesigned-question-card .question-main h1 {
+    font-size: clamp(24px, 7.2vw, 34px) !important;
+    line-height: 1.58 !important;
+  }
+}
