@@ -2915,3 +2915,165 @@ body:has(#gameScreen:not(.hidden)) .game-screen {
     margin-bottom: 12px !important;
   }
 }
+
+/* QUESTION_FOCUS_CARD_V4 — مساحة أكبر ووضوح أعلى دون تداخل مع لوحة التحكم */
+.game-screen > .redesigned-question-card,
+.game-screen > .redesigned-question-card.glass-card {
+  width: min(100%, 1120px) !important;
+  min-height: clamp(340px, 50svh, 680px) !important;
+  margin-top: 18px !important;
+  margin-bottom: 18px !important;
+  padding: clamp(28px, 4vw, 54px) clamp(22px, 5vw, 72px) clamp(32px, 5vw, 58px) !important;
+  border-width: 2px !important;
+  border-color: rgba(255, 201, 40, .62) !important;
+  border-radius: clamp(22px, 3vw, 32px) !important;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.045),
+    0 28px 90px rgba(0,0,0,.52),
+    inset 0 1px rgba(255,255,255,.16),
+    0 0 64px rgba(53,230,247,.1) !important;
+}
+.game-screen > .redesigned-question-card .question-main {
+  width: min(100%, 980px) !important;
+  margin-inline: auto !important;
+  gap: clamp(16px, 2vw, 28px) !important;
+}
+.game-screen > .redesigned-question-card .question-main h1 {
+  max-width: 980px !important;
+  font-size: clamp(30px, 4.8vw, 62px) !important;
+  line-height: 1.48 !important;
+  text-shadow: 0 5px 28px rgba(53,230,247,.23) !important;
+}
+.game-screen > .redesigned-question-card #questionText.question-media-host .question-visual-frame {
+  width: min(100%, 820px) !important;
+  min-height: clamp(250px, 35svh, 440px) !important;
+  padding: clamp(16px, 2.5vw, 28px) !important;
+  border-radius: 22px !important;
+  border-color: rgba(93,226,255,.36) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.08), 0 18px 42px rgba(0,0,0,.24) !important;
+}
+.game-screen > .redesigned-question-card #questionText.question-media-host .question-visual-frame img {
+  max-width: min(100%, 760px) !important;
+  max-height: min(56svh, 460px) !important;
+}
+.game-screen > .redesigned-question-card #questionText.is-flag-visual .question-visual-frame {
+  min-height: clamp(220px, 30svh, 360px) !important;
+}
+.game-screen > .redesigned-question-card #questionText.is-flag-visual .question-visual-frame img {
+  width: min(78%, 430px) !important;
+  max-height: min(42svh, 320px) !important;
+}
+.game-screen > .redesigned-question-card #answerReveal.answer-reveal:not(.hidden) {
+  min-height: 96px !important;
+  margin-top: clamp(26px, 4vw, 38px) !important;
+  padding: 20px clamp(18px, 3vw, 34px) !important;
+  border-width: 2px !important;
+  border-radius: 20px !important;
+  box-shadow: 0 0 36px rgba(200,255,81,.16), inset 0 1px rgba(255,255,255,.14) !important;
+}
+.game-screen > .redesigned-question-card #answerReveal #answerText {
+  font-size: clamp(22px, 3.2vw, 38px) !important;
+}
+.game-screen > .redesigned-question-card #answerReveal #explanationText {
+  font-size: clamp(11px, 1.7vw, 16px) !important;
+}
+.game-screen > .control-deck {
+  width: min(100%, 1120px) !important;
+  margin-top: 12px !important;
+  margin-bottom: 18px !important;
+  z-index: 25 !important;
+}
+
+/* HOME_HERO_SAFE_ZONE_V2 — حماية النص وزر الاستديو من بطاقة مارو في الشاشات العمودية */
+@media (max-width: 720px) {
+  .setup-screen .home-hero {
+    min-height: max(680px, calc(100svh - 100px)) !important;
+    height: auto !important;
+    padding-bottom: 178px !important;
+  }
+  .setup-screen .home-hero .hero-copy {
+    max-width: 88% !important;
+    padding-bottom: 154px !important;
+  }
+  .setup-screen .hero-network-signature {
+    z-index: 5 !important;
+    bottom: 14px !important;
+  }
+  .setup-screen .studio-entry-btn {
+    position: relative !important;
+    z-index: 6 !important;
+  }
+  .setup-screen .channel-gates,
+  .setup-screen .network-note,
+  .setup-screen #encounterPortal {
+    position: relative !important;
+    z-index: 2 !important;
+  }
+  .game-screen > .redesigned-question-card {
+    min-height: clamp(320px, 48svh, 560px) !important;
+    margin-top: 14px !important;
+    margin-bottom: 14px !important;
+    padding: 26px 15px 30px !important;
+    border-radius: 22px !important;
+  }
+  .game-screen > .redesigned-question-card .question-main h1 {
+    font-size: clamp(28px, 8.5vw, 40px) !important;
+    line-height: 1.5 !important;
+  }
+  .game-screen > .redesigned-question-card #questionText.question-media-host .question-visual-frame {
+    min-height: clamp(220px, 34svh, 360px) !important;
+    padding: 14px !important;
+    border-radius: 18px !important;
+  }
+  .game-screen > .redesigned-question-card #questionText.question-media-host .question-visual-frame img {
+    max-height: min(46svh, 340px) !important;
+  }
+  .game-screen > .redesigned-question-card #questionText.is-flag-visual .question-visual-frame {
+    min-height: clamp(190px, 29svh, 300px) !important;
+  }
+  .game-screen > .redesigned-question-card #questionText.is-flag-visual .question-visual-frame img {
+    width: min(84%, 340px) !important;
+    max-height: min(37svh, 270px) !important;
+  }
+  .game-screen > .redesigned-question-card #answerReveal.answer-reveal:not(.hidden) {
+    min-height: 88px !important;
+    margin-top: 24px !important;
+    padding: 17px 14px !important;
+  }
+  .game-screen > .redesigned-question-card #answerReveal #answerText {
+    font-size: clamp(20px, 6vw, 30px) !important;
+  }
+  .game-screen > .redesigned-question-card #answerReveal #explanationText {
+    font-size: 11px !important;
+  }
+  .game-screen > .control-deck {
+    margin-top: 10px !important;
+    margin-bottom: 22px !important;
+  }
+}
+@media (max-width: 430px) {
+  .setup-screen .home-hero {
+    min-height: max(660px, calc(100svh - 80px)) !important;
+    padding-bottom: 164px !important;
+  }
+  .setup-screen .home-hero .hero-copy {
+    max-width: 94% !important;
+    padding-bottom: 144px !important;
+  }
+  .setup-screen .hero-network-signature {
+    width: 132px !important;
+    bottom: 11px !important;
+  }
+  .game-screen > .redesigned-question-card {
+    min-height: 330px !important;
+    padding: 23px 11px 28px !important;
+    border-radius: 19px !important;
+  }
+  .game-screen > .redesigned-question-card #questionText.question-media-host .question-visual-frame {
+    min-height: 205px !important;
+    padding: 11px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game-screen > .redesigned-question-card { animation: none !important; }
+}
