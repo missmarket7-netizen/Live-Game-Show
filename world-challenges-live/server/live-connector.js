@@ -1,4 +1,4 @@
-/* موصل Euler Community لـTikTok LIVE؛ مفاتيح الخدمة خادمية والإدخال اليدوي دائمًا متاح. */
+/* موصل TikTok LIVE المجاني/ Euler؛ مفاتيح الخدمة خادمية والإدخال اليدوي دائمًا متاح. */
 import { EventEmitter } from "node:events";
 import WebSocket from "ws";
 import { liveChatFromEvent, liveErrorCode, liveGiftFromEvent, liveUserFromEvent, liveViewerCountFromEvent, isIntermediateGiftStreak } from "./live-event-mapper.js";
@@ -14,7 +14,7 @@ const MAX_CONNECTIONS = 2;
 async function loadConnector() {
   if (!connectorPromise) {
     connectorPromise = import("tiktok-live-connector").then((mod) => {
-      if (typeof mod.deserializeWebSocketMessage !== "function" || !mod.WebcastEvent || !mod.ControlEvent || !mod.ControlAction) {
+      if (typeof mod.TikTokLiveConnection !== "function" || typeof mod.deserializeWebSocketMessage !== "function" || !mod.WebcastEvent || !mod.ControlEvent || !mod.ControlAction) {
         throw new Error("إصدار مكتبة TikTok LIVE غير متوافق مع واجهة المشروع.");
       }
       return mod;
@@ -143,8 +143,8 @@ function overallStatus() {
     connected: accounts.some((account) => account.connected),
     accounts,
     lastEventAt,
-    connector: "eulerstream-websocket",
-    signMode: "euler-community",
+    connector: EULERSTREAM_API_KEY ? "eulerstream-websocket" : "tiktok-live-connector",
+    signMode: EULERSTREAM_API_KEY ? "euler-api-key" : "euler-community-free",
     apiKeyConfigured: Boolean(EULERSTREAM_API_KEY),
     sessionUsed: false,
     authenticatedWebsocketEnabled: false,
@@ -337,7 +337,7 @@ function startConnection(account) {
     diagnostics.connector.failures += 1;
     diagnostics.connector.lastErrorAt = new Date().toISOString();
     diagnostics.connector.lastErrorClass = state.errorCode;
-    if (state.fails === 1 || state.fails % 10 === 0) console.warn(`[Euler LIVE] اتصال ${state.errorCode}; إعادة المحاولة بهدوء.`);
+    if (state.fails === 1 || state.fails % 10 === 0) console.warn(`[TikTok LIVE] اتصال ${state.errorCode}; إعادة المحاولة بهدوء.`);
     broadcast("status", overallStatus());
     state.retry(state.errorCode === "LIVE_OFFLINE" ? 20000 : Math.min(60000, 8000 * state.fails));
   };
@@ -350,6 +350,27 @@ function startConnection(account) {
     broadcast("status", overallStatus());
     try {
       const api = await loadConnector();
+      if (!EULERSTREAM_API_KEY) {
+        const connection = new api.TikTokLiveConnection(account.username, {
+          enableExtendedGiftInfo: true,
+          fetchRoomInfoOnConnect: true
+        });
+        state.connection = connection;
+        attachConnectionEvents(connection, account, state, api);
+        await connection.connect();
+        if (state.stopped) {
+          await connection.disconnect();
+          return;
+        }
+        state.status = "live";
+        state.errorCode = null;
+        state.fails = 0;
+        state.lastEventAt = new Date().toISOString();
+        diagnostics.connector.successfulConnections += 1;
+        console.info(`[TikTok LIVE] تم فتح الاتصال المجاني للحساب ${account.username}.`);
+        broadcast("status", overallStatus());
+        return;
+      }
       const eventBus = new EventEmitter();
       const socket = new WebSocket(buildEulerWebSocketUrl(account.username, EULERSTREAM_API_KEY), {
         handshakeTimeout: 15000,
@@ -453,9 +474,6 @@ export function attachLiveRoutes(app) {
     if (!/^[A-Za-z0-9._-]{2,100}$/.test(username)) {
       return res.status(400).json({ error: "أدخل username صالحًا للبث؛ Room ID وحده لا يكفي." });
     }
-    if (!EULERSTREAM_API_KEY) {
-      return res.status(503).json({ error: "اتصال LIVE غير مفعّل: أضف EULERSTREAM_API_KEY كسر في Railway. يظل التشغيل اليدوي متاحًا." });
-    }
     const key = accountKey(username);
     const configured = ACCOUNTS.find((account) => accountKey(account.username) === key);
     let state = connections.get(key);
@@ -540,6 +558,6 @@ export function attachLiveRoutes(app) {
   app.get("/live/recent-chats", (_req, res) => res.json({ chats: recent.chats }));
   app.get("/live/audience", (_req, res) => res.json({ joins: recent.joins }));
 
-  if (!EULERSTREAM_API_KEY) console.warn("[Euler LIVE] مفتاح المجتمع غير مضبوط؛ لوحة المضيف اليدوية تظل متاحة.");
-  else ACCOUNTS.forEach((account) => startConnection(account));
+  if (!EULERSTREAM_API_KEY) console.warn("[TikTok LIVE] يعمل بوضع Community المجاني؛ قد يتأثر عند تغيّر بروتوكول TikTok.");
+  ACCOUNTS.forEach((account) => startConnection(account));
 }

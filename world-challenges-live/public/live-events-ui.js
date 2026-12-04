@@ -8,6 +8,12 @@ return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
 return { '&': '&', '<': '<', '>': '>', '"': '"', "'": '&#39;' }[c];
 });
 }
+function safeImageUrl(raw) {
+try {
+var url = new URL(String(raw || '').trim(), window.location.origin);
+return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : '';
+} catch (e) { return ''; }
+}
 function st() { return window.state || null; }
 var META = { topLikes: [], topShares: [], recentLikes: [], recentShares: [], follows: [] };
 window.__LIVE_META = META;
@@ -60,7 +66,9 @@ window.renderLiveStats = function (statsJson) { mergeMeta(statsJson); renderChip
 function avatarNode(p) {
 if (p && p.avatar) {
 var av = document.createElement('img');
-av.src = p.avatar; av.alt = '';
+    var avatarUrl = safeImageUrl(p.avatar);
+    if (!avatarUrl) return avatarNode({ name: p.name });
+    av.src = avatarUrl; av.alt = '';
 av.onerror = function () {
 var fb = document.createElement('span');
 fb.className = 'ltp-avatar-fb';

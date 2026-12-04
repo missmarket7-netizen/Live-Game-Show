@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b18">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; media-src 'self' blob:; worker-src 'self' blob:; base-uri 'none'; form-action 'self'; object-src 'none'">
+  <title>Maroo | استديو عالم التحديات</title>
+  <link rel="stylesheet" href="/studio/maroo/studio.css?v=maroo-v2">
+  <script defer src="/studio/maroo/assets/maroo-app.js?v=maroo-v2"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="back-link" href="/studio/">↩ <span>العودة إلى المخرج</span></a>
+      <span class="eyebrow">استديو عالم التحديات</span>
+    </header>
+    <section class="intro">
+      <div><p class="kicker">مساحة محلية للشخصية</p><h1>استديو <span>Maroo</span></h1>
+        <p class="lead">اختر ملف VRM من جهازك وشغّل التتبع عند الحاجة. الملف والكاميرا والصوت يبقون في هذا المتصفح.</p></div>
+      <div class="privacy-pill" role="status"><i></i> معالجة محلية · لا رفع ولا إرسال إطارات أو صوت</div>
+    </section>
+
+    <section class="workspace" aria-label="استديو Maroo">
+      <div class="viewport-card">
+        <div class="viewport-top"><span>معاينة ثلاثية الأبعاد</span><span id="modelState" class="tag">اختر ملف VRM</span></div>
+        <div class="viewport-wrap"><canvas id="avatarCanvas" aria-label="معاينة VRM ثلاثية الأبعاد"></canvas>
+          <button id="exitOutputMode" class="output-exit" type="button" hidden>العودة إلى الإعداد</button>
+          <div id="emptyState" class="empty-state"><div class="avatar-outline" aria-hidden="true">M</div><strong>لم يتم تحميل شخصية</strong><span>الملف المحلي فقط بصيغة .vrm</span></div>
+        </div>
+        <div class="viewport-bottom"><span id="performanceState">الأداء: بانتظار التتبع</span><span id="fpsState">— fps</span></div>
+      </div>
+
+      <aside class="controls">
+        <section class="card">
+          <h2>١. ملف الشخصية</h2>
+          <label class="file-button" for="vrmFile">اختيار ملف VRM من الجهاز</label>
+          <input id="vrmFile" type="file" accept=".vrm,model/gltf-binary,application/octet-stream">
+          <p class="note">لا يُرفع الملف ولا يُحفظ في الموقع. لا تختَر ملفات GLB؛ مسار Maroo يقبل VRM فقط.</p>
+          <p id="fileStatus" class="status-line" role="status" aria-live="polite">لم يتم اختيار ملف بعد.</p>
+        </section>
+
+        <section class="card">
+          <h2>٢. تتبع الكاميرا</h2>
+          <div class="button-row"><button id="startCamera" class="primary" type="button" disabled>السماح بالكاميرا وبدء التتبع</button><button id="stopCamera" class="secondary" type="button" disabled>إيقاف</button></div>
+          <p id="cameraStatus" class="status-line" role="status" aria-live="polite">لن تُطلب صلاحية الكاميرا إلا بعد الضغط على زر البدء.</p>
+          <label class="camera-source-control" for="cameraDevice"><span>مصدر الكاميرا الذي يراه المتصفح</span><span class="camera-source-row"><select id="cameraDevice" disabled><option value="">الكاميرا الافتراضية / الأمامية</option></select><button id="refreshCameras" class="secondary" type="button">تحديث القائمة</button></span></label>
+          <p id="cameraDevicesStatus" class="status-line" role="status" aria-live="polite">تظهر أسماء الكاميرات بعد منح الإذن. الهاتف لا يظهر على اللابتوب إلا إذا عرضه نظام Android ككاميرا.</p>
+          <div class="video-frame"><video id="cameraPreview" playsinline muted aria-label="معاينة الكاميرا المحلية"></video><span>معاينة محلية</span></div>
+          <div class="button-row calibration-row"><button id="calibrate" class="secondary" type="button" disabled>معايرة الوضع الطبيعي</button><label class="limit-control">حد الحركة <input id="motionLimit" type="range" min="35" max="100" value="70"><output id="motionLimitValue">70%</output></label></div>
+          <p class="note">تُجرى الاستدلالات بمعدل منخفض لتقليل الحمل. تتبع الرأس والذراعين والأصابع تقريب مبسّط ويتأثر بوضع الكاميرا والهيكل.</p>
+        </section>
+
+        <section class="card">
+          <h2>٣. مزامنة الفم الاختيارية</h2>
+          <button id="startMic" class="secondary" type="button" disabled>السماح بالميكروفون</button>
+          <p id="micStatus" class="status-line" role="status" aria-live="polite">الميكروفون متوقف. إذنه منفصل واختياري.</p>
+          <p class="note">محاكاة لحركة الفم بحسب مستوى amplitude الصوتي فقط؛ ليست تعرفًا على phonemes أو الكلام.</p>
+        </section>
+
+        <section class="card output-mode-card">
+          <h2>٤. مخرج الشخصية المحلي</h2>
+          <label class="background-control" for="outputBackground"><span>خلفية وضع الإخراج</span><select id="outputBackground"><option value="transparent">شفافة لمصدر Browser محلي</option><option value="green">أخضر لالتقاط الشاشة/اختبار المفتاح اللوني</option></select></label>
+          <button id="enterOutputMode" class="primary output-mode-button" type="button" disabled>ملء الشاشة بالشخصية</button>
+          <p class="note">يعرض هذا الوضع الشخصية محليًا فقط ولا ينشئ اتصالًا بـTikTok. يلزم اختبار طريقة التقاط الهاتف على اللابتوب وبرنامج البث قبل اعتمادها.</p>
+        </section>
+
+        <section class="card limits-card">
+          <h2>ملاحظات وحدود</h2>
+          <ul><li>إذا اختفت الكاميرا يُصفّر التتبع وتظهر حالة إعادة المحاولة.</li><li>لا تُتبع الأرجل في هذا الإصدار.</li><li>لا يمكن تحريك الشعر إن لم يحتو ملف VRM على عظام شعر مناسبة.</li><li>الاستجابة تعتمد على ملف VRM والجهاز والإضاءة؛ لم تُثبت الدقة أو الجاهزية الإنتاجية على أجهزة بعينها.</li></ul>
+        </section>
+      </aside>
+    </section>
+    <footer><a href="/studio/control/">لوحة المخرج</a><a href="/studio/maroo/THIRD_PARTY_NOTICES.md">المصادر والتراخيص</a><span>كل ما تختاره يبقى في هذا المتصفح.</span></footer>
+  </main>
+</body>
+</html>

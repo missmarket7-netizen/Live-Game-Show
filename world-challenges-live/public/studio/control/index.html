@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b18">
+  <meta name="robots" content="noindex,nofollow">
+  <title>لوحة مخرج استديو قدها — عالم التحديات</title>
+  <link rel="stylesheet" href="/studio/assets/studio-control.css?v=20261118-independent-studio-v1">
+  <script defer src="/output-snapshot.js?v=20261202-output-media-v2"></script>
+  <script defer src="/studio-director-state.js?v=20261118-independent-studio-v1"></script>
+  <script defer src="/studio/assets/studio-control.js?v=20261118-independent-studio-v1"></script>
+</head>
+<body class="studio-control-body">
+  <main class="control-shell">
+    <header class="control-header">
+      <a class="control-brand" href="/" aria-label="العودة إلى عالم التحديات">
+        <img src="/images/studio-world-challenges.webp" alt="" width="48" height="48">
+        <span><small>QADDAHA / BROADCAST</small><strong>استديو قدها</strong></span>
+      </a>
+      <div class="control-header-actions">
+        <a class="quiet-link" href="/" title="العودة إلى صفحة البرنامج">البرنامج</a>
+        <a class="quiet-link" href="/studio/maroo/">استديو Maroo</a>
+        <a class="output-link" href="/studio/" target="_blank" rel="noopener">فتح مخرج البث <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <section class="control-intro">
+      <div><span class="control-eyebrow">مخرج مستقل · النتيجة تبقى داخل اللعبة</span><h1>قدها على الهواء.</h1><p>وجّه المشهد، راقب النتيجة، واترك السؤال في قلب الحكاية.</p></div>
+      <div id="controlConnection" class="control-connection is-idle" role="status" aria-live="polite"><i></i><span id="controlConnectionText">افتح لوحة اللعبة في نافذة أخرى لبدء التحديث</span></div>
+    </section>
+
+    <div class="control-layout">
+      <section class="preview-column" aria-label="معاينة مخرج البث">
+        <div class="section-heading"><div><span>01 / PROGRAM MONITOR</span><h2>المشهد النهائي</h2></div><span class="preview-live-indicator"><i></i> PREVIEW</span></div>
+        <div class="preview-frame"><iframe title="معاينة استديو قدها" src="/studio/?preview=1" loading="eager"></iframe></div>
+        <section class="score-control" aria-label="أزرار نقاط الفريقين">
+          <div class="score-control-heading"><div><span>تحكم الجولة</span><small>كل ضغطة نقطة واحدة عبر تبويب اللعبة</small></div><strong id="scoreControlSnapshot">0 — 0</strong></div>
+          <div class="score-control-teams">
+            <div class="score-control-team score-control-team--girls"><b>فريق البنات</b><div class="score-control-buttons"><button type="button" data-score-team="girls" data-score-delta="-1" aria-label="خصم نقطة من فريق البنات">−</button><span id="controlGirlsScore">0</span><button type="button" data-score-team="girls" data-score-delta="1" aria-label="إضافة نقطة لفريق البنات">+</button></div></div>
+            <div class="score-control-team score-control-team--boys"><b>فريق الشباب</b><div class="score-control-buttons"><button type="button" data-score-team="boys" data-score-delta="-1" aria-label="خصم نقطة من فريق الشباب">−</button><span id="controlBoysScore">0</span><button type="button" data-score-team="boys" data-score-delta="1" aria-label="إضافة نقطة لفريق الشباب">+</button></div></div>
+          </div>
+          <p id="scoreControlStatus" class="score-control-status" role="status" aria-live="polite">افتح لوحة اللعبة وابدأ الجولة لتفعيل الأزرار.</p>
+        </section>
+        <p class="preview-hint">المقدم الحالي صورة 2D مستندة إلى تصورك وليست نموذجًا ثلاثي الأبعاد أو Rig. المخرج مستقل وخفيف؛ افتح «مخرج البث» في نافذة منفصلة لاستخدامه في OBS.</p>
+      </section>
+
+      <aside class="director-panel" aria-label="أدوات المخرج">
+        <section class="control-card director-sync-card">
+          <div class="section-heading compact"><div><span>SECURE OUTPUT LINK</span><h2>ربط مخرج OBS</h2></div></div>
+          <p class="control-note">أدخل مفتاح المشغّل لرفع إعدادات المشهد إلى الخادم. المفتاح يبقى في جلسة هذا التبويب ولا يصل إلى صفحة العرض.</p>
+          <form id="directorKeyForm" autocomplete="off">
+            <label class="control-field" for="directorKeyInput"><span>مفتاح المشغّل</span><input id="directorKeyInput" type="password" inputmode="text" autocomplete="new-password" maxlength="4096" spellcheck="false" placeholder="الصق المفتاح الذي ضبطه مالك الخادم"></label>
+            <button class="apply-button" type="submit">تحقق وربط المخرج <span aria-hidden="true">↗</span></button>
+          </form>
+          <p id="directorSyncStatus" class="control-note" role="status" aria-live="polite">المشهد المحلي متاح؛ ربط OBS المستقل يحتاج تحقق المفتاح.</p>
+        </section>
+
+        <section class="control-card">
+          <div class="section-heading compact"><div><span>02 / CAMERA DIRECTOR</span><h2>اختيار الكادر</h2></div></div>
+          <div class="camera-presets" role="group" aria-label="زوايا المشهد">
+            <button class="camera-preset is-active" type="button" data-view="wide" aria-pressed="true"><b>◉</b><span>اللقطة الواسعة</span><small>المشهد كاملًا</small></button>
+            <button class="camera-preset" type="button" data-view="scores" aria-pressed="false"><b>◎</b><span>تركيز النتيجة</span><small>الكباتن والنقاط</small></button>
+            <button class="camera-preset" type="button" data-view="awards" aria-pressed="false"><b>✦</b><span>لحظة التميز</span><small>الهدايا والنجوم</small></button>
+          </div>
+          <label class="merge-toggle"><input id="mergeLayers" type="checkbox"><span class="merge-switch" aria-hidden="true"></span><span><b>دمج الطبقات</b><small>لقطة موحّدة بعمق بصري أخف</small></span></label>
+        </section>
+
+        <section class="control-card">
+          <div class="section-heading compact"><div><span>03 / SCENE LAYERS</span><h2>طبقات الاستديو</h2></div></div>
+          <label class="layer-toggle"><input type="checkbox" data-layer-toggle="scores" checked><span class="layer-check" aria-hidden="true"></span><span><b>النتيجة والكباتن</b><small>الطبقة القريبة</small></span></label>
+          <label class="layer-toggle"><input type="checkbox" data-layer-toggle="awards" checked><span class="layer-check" aria-hidden="true"></span><span><b>الهدايا والنجوم</b><small>الطبقة الوسطى</small></span></label>
+          <label class="layer-toggle"><input type="checkbox" data-layer-toggle="branding" checked><span class="layer-check" aria-hidden="true"></span><span><b>الخلفية والرعاة</b><small>الطبقة البعيدة</small></span></label>
+        </section>
+
+        <section class="control-card awards-editor">
+          <div class="section-heading compact"><div><span>04 / SHOW MOMENTS</span><h2>لحظات الأسبوع</h2></div></div>
+          <label class="control-field"><span>عنوان الهدية أو اللحظة</span><input id="giftMoment" type="text" maxlength="44" placeholder="مثال: لحظة المجرة"></label>
+          <div class="field-pair"><label class="control-field"><span>قائد الأسبوع</span><input id="weeklyLeader" type="text" maxlength="28" placeholder="اسم المشارك"></label><label class="control-field"><span>نجم الجولة</span><input id="roundStar" type="text" maxlength="28" placeholder="اسم المشارك"></label></div>
+          <button id="applyAwards" class="apply-button" type="button">تحديث لحظات الاستديو <span aria-hidden="true">←</span></button>
+          <p class="control-note">هذه البيانات تخص العرض فقط؛ لا تعدّل نقاط الفرق أو سجل المنافسة.</p>
+        </section>
+      </aside>
+    </div>
+    <footer class="control-footer"><span>اللعبة الحالية ما زالت مصدر السؤال والنتيجة.</span><span>الانتقال إلى البث الحي يبقى بقرار المخرج.</span></footer>
+  </main>
+
+<!-- ═══ LOGGER BUTTON ═══ -->
+<button id="loggerToggle" style="position:fixed;bottom:20px;left:20px;z-index:9998;width:50px;height:50px;border-radius:50%;border:1px solid rgba(200,255,81,0.5);background:rgba(8,10,28,0.95);color:#c8ff51;font-size:20px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,0.5);backdrop-filter:blur(10px);" title="Visual Logger">🔍</button>
+<script>
+document.getElementById('loggerToggle')?.addEventListener('click', () => {
+  window.open('/logger', '_blank', 'width=1400,height=900');
+});
+</script>
+
+<script src="/logger/logger-client.js"></script>
+
+<!-- ═══ LOGGER TOGGLE (auto-injected) ═══ -->
+<button id="loggerToggleBtn" aria-label="فتح Visual Logger"
+  style="position:fixed;bottom:78px;left:14px;z-index:9999;width:46px;height:46px;
+  border-radius:50%;border:1px solid rgba(200,255,81,.55);
+  background:rgba(8,10,24,.92);color:#c8ff51;font-size:19px;cursor:pointer;
+  box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 18px rgba(200,255,81,.18);
+  backdrop-filter:blur(10px);display:grid;place-items:center;">🔍</button>
+<script>
+(function(){
+  var btn=document.getElementById('loggerToggleBtn');
+  if(!btn)return;
+  btn.addEventListener('click',function(){
+    window.open('/logger','_blank','width=1400,height=900');
+  });
+})();
+</script>
+
+</body>
+</html>

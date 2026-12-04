@@ -4,6 +4,12 @@
 if (window.LIVE_HOST_DOCK_V4) return;
 window.LIVE_HOST_DOCK_V4 = true;
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&', '<': '<', '>': '>', '"': '"', "'": '&#39;' }[c]; }); }
+function safeImageUrl(raw) {
+try {
+var url = new URL(String(raw || '').trim(), window.location.origin);
+return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : '';
+} catch (e) { return ''; }
+}
 function st() { return window.state || null; }
 var META = { topLikes: [], topShares: [], follows: [] };
 function injectStyle() {
@@ -113,7 +119,7 @@ if (!list.length) pop.innerHTML += '<div class="ldp-empty">لا توجد بيا�
 list.forEach(function (p) {
 var row = document.createElement('div'); row.className = 'ldp-row';
 var av;
-if (p && p.avatar) { av = document.createElement('img'); av.src = p.avatar; av.alt = ''; av.onerror = function () { var fb = document.createElement('span'); fb.className = 'ldp-avatar-fb'; fb.textContent = (p.name || '؟').charAt(0); if (av.parentNode) av.replaceWith(fb); }; }
+if (p && safeImageUrl(p.avatar)) { av = document.createElement('img'); av.src = safeImageUrl(p.avatar); av.alt = ''; av.onerror = function () { var fb = document.createElement('span'); fb.className = 'ldp-avatar-fb'; fb.textContent = (p.name || '؟').charAt(0); if (av.parentNode) av.replaceWith(fb); }; }
 else { av = document.createElement('span'); av.className = 'ldp-avatar-fb'; av.textContent = (p && p.name ? p.name : '؟').charAt(0); }
 var nm = document.createElement('span'); nm.className = 'ldp-name'; nm.textContent = (p && p.name) || 'مشاهد'; if (p && p.uniqueId) nm.textContent += ' @' + p.uniqueId;
 row.appendChild(av); row.appendChild(nm);

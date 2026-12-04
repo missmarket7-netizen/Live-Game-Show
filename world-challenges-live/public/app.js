@@ -149,7 +149,7 @@ function initOperatorSecurity() {
   });
 }
 const soundFiles = {
-  'gift-rose': ['gift-rose'], 'gift-donut': ['gift-dount', 'gift-donut'], 'gift-corgi': ['gift-corgi'],
+  'gift-rose': ['gift-rose'], 'gift-donut': ['gift-donut'], 'gift-corgi': ['gift-corgi'],
   'gift-heart': ['gift-heart'], 'gift-tiktok': ['gift-tiktok'], 'gift-cat': ['gift-cat'],
   'gift-crown': ['gift-crown'], begin: ['begin'], end: ['end'], learn: ['learn'], 'boys-mood': ['boys-mood'],
   'girls-captin': ['girls-captin'], 'boys-captin': ['boys-captin'], 'girls-galaxy': ['girls-galaxy', 'boys-galaxy', 'celebration'],
@@ -187,7 +187,7 @@ function ensureAudioBus(ctx) {
   if (!ctx || audioMaster) return;
   try {
     audioMaster = ctx.createGain();
-    audioMaster.gain.value = AUDIO_BROADCAST_MODE ? 0.82 : AUDIO_OUTPUT_GAIN;
+    audioMaster.gain.value = AUDIO_BROADCAST_MODE ? 1.0 : AUDIO_OUTPUT_GAIN;
     audioLimiter = ctx.createDynamicsCompressor();
     audioLimiter.threshold.value = COMPRESSOR.thresholdDb;
     audioLimiter.knee.value = COMPRESSOR.kneeDb;
@@ -329,16 +329,20 @@ function getAudio(key) {
   if (audioCache[key]) return audioCache[key];
 
   const candidates = soundFiles[key] || [key];
-  const audio = new Audio('/sounds/' + candidates[0] + '.mp3?v=20261203-audio-stable');
-  audio.preload = 'auto';
-
   let index = 0;
-  audio.addEventListener('error', () => {
+  const audio = new Audio();
+  audio.preload = 'auto';
+  const setCandidate = () => {
+    audio.src = '/sounds/' + candidates[index] + '.mp3?v=20261203-audio-balance-v1';
+    audio.load();
+  };
+  audio.__advanceSoundCandidate = () => {
+    if (index + 1 >= candidates.length) return false;
     index += 1;
-    if (index < candidates.length) {
-      audio.src = '/sounds/' + candidates[index] + '.mp3?v=20261113-audio-compressed';
-    }
-  });
+    setCandidate();
+    return true;
+  };
+  setCandidate();
 
   audioCache[key] = audio;
   return audio;
@@ -347,13 +351,29 @@ function getAudio(key) {
 function htmlPlay(key, volume, onEnd) {
   try {
     const audio = getAudio(key);
-    audio.currentTime = 0;
-    audio.volume = outputVolume(volume);
-    audio.onended = onEnd || null;
-    audio.onerror = onEnd || null;
-    audio.play().catch(() => {
-      if (onEnd) onEnd();
-    });
+    const attempt = () => {
+      audio.currentTime = 0;
+      audio.volume = outputVolume(volume);
+      audio.onended = onEnd || null;
+      audio.onerror = () => {
+        if (audio.__advanceSoundCandidate && audio.__advanceSoundCandidate()) {
+          setTimeout(attempt, 0);
+        } else if (onEnd) {
+          onEnd();
+        }
+      };
+      const playback = audio.play();
+      if (playback && typeof playback.catch === 'function') {
+        playback.catch(() => {
+          if (audio.__advanceSoundCandidate && audio.__advanceSoundCandidate()) {
+            setTimeout(attempt, 0);
+          } else if (onEnd) {
+            onEnd();
+          }
+        });
+      }
+    };
+    attempt();
   } catch (e) {
     if (onEnd) onEnd();
   }
@@ -495,6 +515,18 @@ function updateSavedCount() {
 
 function escapeHtml(v) {
   return String(v).replace(/[&<>'"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[c]));
+}
+
+function safeImageUrl(rawValue) {
+  const raw = String(rawValue || '').trim();
+  if (!raw) return '';
+  try {
+    const url = new URL(raw, window.location.origin);
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return '';
+    return url.href;
+  } catch (_) {
+    return '';
+  }
 }
 
 function shuffle(list) {
@@ -1822,7 +1854,7 @@ function showFollowWelcome(followName, followAvatar, followUid) {
   welcomeCard.className = 'live-follow-card';
   welcomeCard.innerHTML =
     '<div class="lfc-heart">💖</div>' +
-    (followAvatar ? '<img class="lfc-avatar" src="' + liveEsc(followAvatar) + '" alt="">' : '') +
+    (safeImageUrl(followAvatar) ? '<img class="lfc-avatar" src="' + liveEsc(safeImageUrl(followAvatar)) + '" alt="">' : '') +
     '<div class="lfc-text">' +
       '<small>متابع جديد انضم للعائلة</small>' +
       '<strong>' + liveEsc(followName) + '</strong>' +
@@ -2984,87 +3016,4 @@ document.addEventListener('DOMContentLoaded', init);
       } catch (e2) {}
     }
   };
-})();
-
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   LIVE_FOCUS_ARENA_V1 — تركيز بصري منخفض التكلفة لصفحة المواجهة
-   لا يستبدل أي listener موجود؛ يضيف حالة عرض فقط حول الوظائف الحالية.
-   ═══════════════════════════════════════════════════════════════════════════ */
-(function initLiveFocusArena() {
-  'use strict';
-  if (window.__LIVE_FOCUS_ARENA_V1__) return;
-  window.__LIVE_FOCUS_ARENA_V1__ = true;
-  var zoneBySelector = [
-    ['.show-stage, .gift-button, #activeGiftBanner', 'gifts'],
-    ['.captain-command, .captain-input, .captain-done', 'captains'],
-    ['.score-strip, .team-score', 'score'],
-    ['.redesigned-question-card, #questionText, #optionsGrid, #answerReveal', 'question'],
-    ['.control-deck, #timerRing, #startTimerBtn, #revealBtn, #nextBtn', 'controls']
-  ];
-  function gameScreen() { return document.getElementById('gameScreen'); }
-  function isGameVisible() { var s = gameScreen(); return !!(s && !s.classList.contains('hidden')); }
-  function setZone(zone, opts) {
-    var screen = gameScreen();
-    if (!screen || !isGameVisible()) return;
-    var next = zone || 'question';
-    screen.dataset.focusZone = next;
-    screen.setAttribute('data-focus-zone', next);
-    if (!opts || opts.scroll !== false) {
-      var target = next === 'gifts' ? screen.querySelector('.show-stage') : next === 'captains' ? screen.querySelector('.captain-command') : next === 'score' ? screen.querySelector('.score-strip') : next === 'controls' ? screen.querySelector('.control-deck') : screen.querySelector('.redesigned-question-card');
-      if (target && window.matchMedia && window.matchMedia('(max-width:720px)').matches) window.setTimeout(function () { if (!document.body.classList.contains('lfa-keyboard-open')) target.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 30);
-    }
-  }
-  window.LiveFocusArena = { setZone: setZone, focusQuestion: function () { setZone('question'); } };
-  function zoneFromTarget(target) {
-    if (!target || !target.closest) return null;
-    for (var i = 0; i < zoneBySelector.length; i += 1) if (target.closest(zoneBySelector[i][0])) return zoneBySelector[i][1];
-    return null;
-  }
-  function isTypingTarget(target) { return target && (target.matches('input, textarea, select') || target.isContentEditable); }
-  function handleInteraction(event) {
-    if (!isGameVisible()) return;
-    var target = event.target; var zone = zoneFromTarget(target);
-    if (!zone) return;
-    setZone(zone, { scroll: !isTypingTarget(target) });
-    if (isTypingTarget(target)) {
-      document.body.classList.add('lfa-keyboard-open');
-      window.setTimeout(function () { try { target.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} }, 180);
-    }
-  }
-  document.addEventListener('pointerdown', handleInteraction, { passive: true, capture: true });
-  document.addEventListener('focusin', function (event) {
-    if (!isGameVisible() || !isTypingTarget(event.target)) return;
-    if (event.target.closest('.captain-command')) setZone('captains', { scroll: false });
-    document.body.classList.add('lfa-keyboard-open');
-    window.setTimeout(function () { try { event.target.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} }, 220);
-  }, true);
-  document.addEventListener('focusout', function (event) {
-    if (!isTypingTarget(event.target)) return;
-    window.setTimeout(function () { if (!isTypingTarget(document.activeElement)) document.body.classList.remove('lfa-keyboard-open'); }, 260);
-  }, true);
-  document.addEventListener('click', function (event) {
-    if (!isGameVisible()) return;
-    var target = event.target;
-    if (target.closest('#pickGirlsBtn, #pickBoysBtn')) window.setTimeout(function () { setZone('question', { scroll: false }); }, 460);
-    else if (target.closest('#cancelGiftBtn')) window.setTimeout(function () { setZone('question', { scroll: false }); }, 180);
-    else if (target.closest('.captain-done')) window.setTimeout(function () { setZone('question', { scroll: false }); }, 620);
-    else if (target.closest('#nextBtn, #revealBtn, #startTimerBtn')) setZone('question', { scroll: false });
-  }, true);
-  function setInitialState() { var screen = gameScreen(); if (screen && !screen.classList.contains('hidden')) setZone('question', { scroll: false }); }
-  function observeScreen() {
-    var screen = gameScreen();
-    if (!screen || !window.MutationObserver) return;
-    new MutationObserver(function (records) { records.forEach(function (record) { if (record.attributeName === 'class' && !screen.classList.contains('hidden')) setInitialState(); }); }).observe(screen, { attributes: true, attributeFilter: ['class'] });
-  }
-  function watchViewport() {
-    var vv = window.visualViewport; if (!vv) return;
-    var baseHeight = vv.height;
-    vv.addEventListener('resize', function () {
-      var keyboardLikely = isGameVisible() && baseHeight - vv.height > 120 && isTypingTarget(document.activeElement);
-      document.body.classList.toggle('lfa-keyboard-open', keyboardLikely);
-    }, { passive: true });
-  }
-  function boot() { setInitialState(); observeScreen(); watchViewport(); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true }); else window.setTimeout(boot, 0);
 })();
