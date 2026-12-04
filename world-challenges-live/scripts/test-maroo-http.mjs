@@ -57,6 +57,9 @@ try {
   for (const marker of ['lang="ar"', 'dir="rtl"', 'accept=".vrm', 'محاكاة لحركة الفم', 'لا رفع ولا إرسال إطارات أو صوت', 'THIRD_PARTY_NOTICES.md', 'id="cameraDevice"', 'id="refreshCameras"', 'id="cameraDevicesStatus"', 'id="outputBackground"', 'id="enterOutputMode"', 'id="exitOutputMode"', 'value="transparent"', 'value="green"', 'لا ينشئ اتصالًا بـTikTok']) assert.ok(page.includes(marker), `page must retain ${marker}`);
   assert.match(page, /\/studio\/maroo\/assets\/maroo-app\.js/);
   assert.match(page, /\/studio\/maroo\/studio\.css/);
+  assert.match(page, /studio\.css\?v=maroo-v2/, 'Maroo stylesheet URL must change when its cache version changes');
+  assert.match(page, /maroo-app\.js\?v=maroo-v2/, 'Maroo bundle URL must change when its cache version changes');
+  assert.doesNotMatch(page, /\?v=maroo-v1/, 'the previous immutable asset cache key must not remain in HTML');
   assert.doesNotMatch(page, /https?:\/\//, 'the Maroo document should not require CDN or remote font/runtime loads');
 
   const resources = [
