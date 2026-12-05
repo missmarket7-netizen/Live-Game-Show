@@ -1118,19 +1118,42 @@ function finishRound() {
   updateScores();
 }
 
-function continueAfterRound() {
-  $('roundEndOverlay').classList.add('hidden');
-  state.roundNumber += 1;
-  if (state.mode === 'fullshow' && state.currentRoundIndex < state.fullShowRounds.length - 1) {
-    state.currentRoundIndex += 1;
-    state.questions = state.fullShowRounds[state.currentRoundIndex].questions;
-    state.currentIndex = 0;
-    updateScores();
-    renderQuestion();
-    showToast('نبدأ الجولة ' + state.roundNumber, 'NEXT ROUND');
-    return;
+async function continueAfterRound() {
+  if (state.isContinuingRound || state.isLoadingMore) return;
+  state.isContinuingRound = true;
+  const continueBtn = $('roundEndContinueBtn');
+  if (continueBtn) continueBtn.disabled = true;
+  try {
+    $('roundEndOverlay').classList.add('hidden');
+    state.roundNumber += 1;
+
+    // في العرض الكامل قد توجد جولة فارغة بسبب فشل مؤقت في جلب دفعة الأسئلة؛
+    // تخطَّ الجولات الفارغة بدل عرض شاشة سؤال بلا محتوى.
+    if (state.mode === 'fullshow') {
+      let nextRoundIndex = state.currentRoundIndex + 1;
+      while (nextRoundIndex < state.fullShowRounds.length &&
+             (!Array.isArray(state.fullShowRounds[nextRoundIndex].questions) ||
+              !state.fullShowRounds[nextRoundIndex].questions.length)) {
+        nextRoundIndex += 1;
+      }
+      if (nextRoundIndex < state.fullShowRounds.length && state.fullShowRounds[nextRoundIndex].questions.length) {
+        state.currentRoundIndex = nextRoundIndex;
+        state.questions = state.fullShowRounds[nextRoundIndex].questions;
+        state.currentIndex = 0;
+        updateScores();
+        renderQuestion();
+        startTimer();
+        showToast('نبدأ الجولة ' + state.roundNumber, 'NEXT ROUND');
+        return;
+      }
+    }
+
+    // عند انتهاء الجولات المحفوظة، حمّل دفعة جديدة ثم اعرض أول سؤال منها.
+    await loadMoreQuestions();
+  } finally {
+    state.isContinuingRound = false;
+    if (continueBtn) continueBtn.disabled = false;
   }
-  loadMoreQuestions();
 }
 
 function nextQuestion() {
