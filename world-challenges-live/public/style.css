@@ -3247,3 +3247,20 @@ body:has(#gameScreen:not(.hidden)) .game-screen > .live-topbar #soundToggle {
     min-height: 32px !important;
   }
 }
+
+/* ROUND_CONTINUE_TOUCH_FIX_V2 — overlay الاحتفال يستقبل اللمس بدل تمريره للخلفية */
+#roundEndOverlay:not(.hidden) {
+  z-index: 1300 !important;
+  pointer-events: auto !important;
+  touch-action: manipulation !important;
+}
+#roundEndOverlay:not(.hidden) .overlay-card,
+#roundEndOverlay:not(.hidden) #roundEndContinueBtn {
+  position: relative !important;
+  z-index: 1301 !important;
+  pointer-events: auto !important;
+  touch-action: manipulation !important;
+}
+#roundEndOverlay:not(.hidden) #roundEndContinueBtn {
+  -webkit-tap-highlight-color: transparent;
+}
