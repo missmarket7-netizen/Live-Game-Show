@@ -36,15 +36,20 @@ let db = null;
 let readyPromise = null;
 let lockPromise = Promise.resolve();
 
-const DATA_DIR_CANDIDATES = [
-  process.env.RAILWAY_VOLUME_MOUNT_PATH
-    ? path.join(process.env.RAILWAY_VOLUME_MOUNT_PATH, "questions")
-    : "",
-  "/data/questions",
-  path.join(__dirname, "questions"),
-  path.join(process.cwd(), "questions"),
-  path.join(__dirname, "..", "questions")
-].filter(Boolean);
+const EXPLICIT_DATA_DIR = process.env.NO_REPEAT_DATA_DIR
+  ? path.resolve(process.env.NO_REPEAT_DATA_DIR)
+  : "";
+const DATA_DIR_CANDIDATES = EXPLICIT_DATA_DIR
+  ? [EXPLICIT_DATA_DIR]
+  : [
+      process.env.RAILWAY_VOLUME_MOUNT_PATH
+        ? path.join(process.env.RAILWAY_VOLUME_MOUNT_PATH, "questions")
+        : "",
+      "/data/questions",
+      path.join(__dirname, "questions"),
+      path.join(process.cwd(), "questions"),
+      path.join(__dirname, "..", "questions")
+    ].filter(Boolean);
 
 const PRIMARY_DATA_DIR =
   DATA_DIR_CANDIDATES.find((p) => fs.existsSync(p)) ||
@@ -579,31 +584,80 @@ async function ensureReady() {
   await readyPromise;
 }
 
+async function selectPersistentQuestions({ bank, count, category, difficulty, avoid = [] }) {
+  const requestedCount = Math.min(count, bank.length);
+  const usage = await getUsageMap();
+  const cycle = await getCycle();
+  const avoidSet = new Set(avoid.map(keyFromText).filter(Boolean));
+  const unused = bank.filter((q) => !usage.has(questionKey(q)));
+  const preferred = unused.filter((q) => !avoidSet.has(questionKey(q)));
+  const filteredPreferred = applyFilters(preferred, requestedCount, category, difficulty);
+  const filteredUnused = applyFilters(unused, requestedCount, category, difficulty);
+  let selected = pickBalanced(filteredPreferred, requestedCount);
+
+  // Filters must not force an early repeat: consume the remaining global bank first.
+  if (selected.length < requestedCount) {
+    const selectedKeys = new Set(selected.map(questionKey));
+    selected = selected.concat(pickBalanced(
+      filteredUnused.filter((q) => !selectedKeys.has(questionKey(q))),
+      requestedCount - selected.length
+    ));
+  }
+  if (selected.length < requestedCount) {
+    const selectedKeys = new Set(selected.map(questionKey));
+    selected = selected.concat(pickBalanced(
+      unused.filter((q) => !selectedKeys.has(questionKey(q))),
+      requestedCount - selected.length
+    ));
+  }
+
+  let exhausted = false;
+  let nextCycle = cycle;
+  if (!selected.length && bank.length) {
+    exhausted = true;
+    await resetUsage();
+    nextCycle = cycle + 1;
+    selected = pickBalanced(applyFilters(bank, requestedCount, category, difficulty), requestedCount);
+    if (selected.length < requestedCount) {
+      const selectedKeys = new Set(selected.map(questionKey));
+      selected = selected.concat(pickBalanced(
+        bank.filter((q) => !selectedKeys.has(questionKey(q))),
+        requestedCount - selected.length
+      ));
+    }
+  }
+
+  await markServed(selected.map(questionKey).filter(Boolean), nextCycle);
+  return { selected: selected.slice(0, requestedCount), cycle: nextCycle, exhausted, tracked: usage.size };
+}
+
 export function installNoRepeatEngine(app) {
   try {
     app.use(express.json({ limit: "2mb" }));
   } catch (e) {}
 
-  // مسار قراءة عام لا يكتب دورة منع التكرار. يحافظ على عمل صفحة الأسئلة
-  // عندما لا يكون OPERATOR_WRITE_KEY مضبوطًا، بينما تبقى كل عمليات السحب
-  // التي تغيّر الحالة محمية عبر POST /api/questions.
+  // مسار القراءة هو مسار تشغيل الصفحة العامة؛ لذلك يمر أيضًا بالمحرك
+  // الدائم حتى لا تصبح إعادة تحميل الصفحة طريقًا لتجاوز دورة البنك.
   app.get("/api/questions-readonly", async (req, res) => {
     res.set({ "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate", "Pragma": "no-cache", "Expires": "0" });
-    try {
+    return withLock(async () => {
+      try {
       await ensureReady();
       const count = Math.min(30, Math.max(1, Number(req.query.count) || 10));
       const category = req.query.category || "اختيارات متنوعة";
       const difficulty = req.query.difficulty || "متدرج";
       const rawAvoid = Array.isArray(req.query.avoid) ? req.query.avoid : (req.query.avoid ? [req.query.avoid] : []);
-      const avoidSet = new Set(rawAvoid.flatMap((value) => String(value).split("|")).map(keyFromText).filter(Boolean));
       const bank = loadBankQuestions();
-      const pool = applyFilters(bank.filter((q) => !avoidSet.has(questionKey(q))), count, category, difficulty);
-      const selected = pickBalanced(pool, count).slice(0, count);
-      const enriched = selected.map((q, i) => ({ ...q, id: "readonly_q_" + Date.now() + "_" + i, source: q.source || "bank" }));
-      return res.json({ questions: enriched, meta: { engine: VERSION, source: "readonly-fallback", count: enriched.length, bankSize: bank.length, persistent: Boolean(db || process.env.RAILWAY_VOLUME_MOUNT_PATH) } });
+      const result = await selectPersistentQuestions({
+        bank, count, category, difficulty,
+        avoid: rawAvoid.flatMap((value) => String(value).split("|"))
+      });
+      const enriched = result.selected.map((q, i) => ({ ...q, id: "readonly_q_" + Date.now() + "_" + i, source: q.source || "bank" }));
+      return res.json({ questions: enriched, meta: { engine: VERSION, source: "no-repeat-engine", count: enriched.length, bankSize: bank.length, cycle: result.cycle, exhausted: result.exhausted, persistent: Boolean(db || process.env.RAILWAY_VOLUME_MOUNT_PATH) } });
     } catch (err) {
       return res.status(500).json({ error: "فشل قراءة بنك الأسئلة", details: err.message, engine: VERSION });
     }
+    });
   });
 
   app.post("/api/questions", async (req, res) => {
@@ -615,40 +669,14 @@ export function installNoRepeatEngine(app) {
         const count = Math.min(50, Math.max(1, Number(body.count) || 10));
         const category = body.category || "اختيارات متنوعة";
         const difficulty = body.difficulty || "متدرج";
-        const avoidSet = new Set((Array.isArray(body.avoid) ? body.avoid : []).map(keyFromText).filter(Boolean));
+        const avoid = Array.isArray(body.avoid) ? body.avoid : [];
         const bank = loadBankQuestions();
-        const pool = applyFilters(bank.filter((q) => !avoidSet.has(questionKey(q))), count, category, difficulty);
-        const usage = await getUsageMap();
-        const now = Date.now();
-        const lockMs = LOCK_HOURS * 60 * 60 * 1000;
-        const softLockMs = SOFT_LOCK_HOURS * 60 * 60 * 1000;
-        const scored = pool.map((q) => {
-          const key = questionKey(q);
-          const u = usage.get(key);
-          const last = u ? Number(u.last) || 0 : 0;
-          const times = u ? Number(u.times) || 0 : 0;
-          const age = last ? now - last : Infinity;
-          return { key, q, last, times, eligible: !last || age >= lockMs, secondary: Boolean(last) && age >= softLockMs && age < lockMs };
-        });
-        let candidates = scored.filter((x) => x.eligible);
-        if (candidates.length < count) {
-          const used = new Set(candidates.map((x) => x.key));
-          candidates = candidates.concat(scored.filter((x) => x.secondary && !used.has(x.key)));
-        }
-        let exhausted = false;
-        if (candidates.length < count) {
-          exhausted = true;
-          candidates = scored.slice().sort((a, b) => (a.last || 0) - (b.last || 0) || a.times - b.times);
-        }
-        const selected = pickBalanced(candidates.map((x) => x.q), count).slice(0, count);
-        const cycle = await getCycle();
-        const nextCycle = exhausted && selected.length ? cycle + 1 : cycle;
-        if (nextCycle !== cycle) await setCycle(nextCycle);
-        await markServed(selected.map(questionKey).filter(Boolean), nextCycle);
+        const result = await selectPersistentQuestions({ bank, count, category, difficulty, avoid });
+        const selected = result.selected;
         const enriched = selected.map((q, i) => ({ ...q, id: "q_" + Date.now() + "_" + i, source: q.source || "bank" }));
         return res.json({ questions: enriched, meta: {
           engine: VERSION, source: "no-repeat-engine", count: enriched.length, bankSize: bank.length,
-          poolSize: pool.length, cycle: nextCycle, tracked: usage.size, exhausted,
+          poolSize: applyFilters(bank, count, category, difficulty).length, cycle: result.cycle, tracked: result.tracked, exhausted: result.exhausted,
           mixed: isMixedCategory(category), requestedCategory: normalizeCategory(category),
           requestedDifficulty: normalizeDifficulty(difficulty), persistent: Boolean(db || process.env.RAILWAY_VOLUME_MOUNT_PATH),
           turso: Boolean(db), lockHours: LOCK_HOURS, softLockHours: SOFT_LOCK_HOURS
