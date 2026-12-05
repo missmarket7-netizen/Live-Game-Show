@@ -3264,3 +3264,23 @@ body:has(#gameScreen:not(.hidden)) .game-screen > .live-topbar #soundToggle {
 #roundEndOverlay:not(.hidden) #roundEndContinueBtn {
   -webkit-tap-highlight-color: transparent;
 }
+
+/* CAPTAIN_SLOTS_SLIM_V1 — خانات أقل ارتفاعًا وأكثر أناقة دون ضغط النص */
+.game-screen > .captain-command .captain-slot {
+  min-height: 40px !important;
+  padding-block: 3px !important;
+}
+.game-screen > .captain-command .captain-slot input,
+.game-screen > .captain-command .captain-slot .captain-done {
+  min-height: 30px !important;
+}
+@media (max-width: 430px) {
+  .game-screen > .captain-command .captain-slot {
+    min-height: 38px !important;
+    padding-block: 2px !important;
+  }
+  .game-screen > .captain-command .captain-slot input,
+  .game-screen > .captain-command .captain-slot .captain-done {
+    min-height: 28px !important;
+  }
+}
