@@ -1,0 +1,35 @@
+{
+  "character": "Maroo",
+  "version": "prototype-v1",
+  "status": "raw-mesh-only",
+  "activation": "blocked-until-rigged",
+  "model": {
+    "path": "maroo-prototype-v1.glb",
+    "format": "glb",
+    "gltfVersion": "2.0",
+    "skins": 0,
+    "animations": 0,
+    "morphTargets": false,
+    "meshCount": 1,
+    "materialCount": 1
+  },
+  "freeRigAssessment": {
+    "riggable": true,
+    "recommendedRigType": "biped"
+  },
+  "runtime": {
+    "studioIntegration": "not-enabled",
+    "fallback": "existing-studio-output",
+    "faceTracking": "available-in-local-prototype-only",
+    "bodyTracking": "upper-body-prototype-only",
+    "lipSync": "amplitude-only-prototype"
+  },
+  "nextRequiredGates": [
+    "confirmed-body-rig",
+    "skin-and-motion-review",
+    "facial-blendshapes",
+    "phoneme-lip-sync",
+    "device-and-obs-rehearsal",
+    "feature-flagged-studio-activation"
+  ]
+}
