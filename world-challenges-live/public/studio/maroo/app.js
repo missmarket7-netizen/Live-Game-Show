@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { VRMLoaderPlugin, VRMUtils } from '@pixiv/three-vrm';
 import { FilesetResolver, FaceLandmarker, PoseLandmarker, HandLandmarker } from '@mediapipe/tasks-vision';
-import { applyNeutral, armSample, bodyArmRotations, calibrateNeutral, clamp, fingerFlexion, landmarkToAvatarPoint, smoothLandmarks, smoothValue } from './tracking-math.js';
+import { applyNeutral, armSample, bodyArmRotations, bodyLegRotations, calibrateNeutral, clamp, fingerFlexion, landmarkToAvatarPoint, smoothLandmarks, smoothValue } from './tracking-math.js';
 import { installSameOriginFetch } from './network-policy.js';
 import { buildCameraConstraints, listVideoInputs, switchCameraSource } from './camera-utils.js';
 
@@ -388,9 +388,13 @@ function updateFacePose() {
 }
 function trackBody() {
   const targets = bodyArmRotations(state.poseSmooth, state.neutral, state.limit);
+  const legs = bodyLegRotations(state.poseSmooth, state.neutral, state.limit);
   for (const side of ['left', 'right']) {
     assignBoneRotation(`${side}UpperArm`, 0, 0, targets[side].upper);
     assignBoneRotation(`${side}LowerArm`, 0, 0, targets[side].forearm);
+    assignBoneRotation(`${side}UpperLeg`, 0, 0, legs[side].upper);
+    assignBoneRotation(`${side}LowerLeg`, 0, 0, legs[side].lower);
+    assignBoneRotation(`${side}Foot`, 0, 0, legs[side].foot);
   }
 }
 const DIGITS = [

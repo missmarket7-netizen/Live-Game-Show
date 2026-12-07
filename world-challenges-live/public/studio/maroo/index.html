@@ -49,7 +49,7 @@
           <p id="cameraDevicesStatus" class="status-line" role="status" aria-live="polite">تظهر أسماء الكاميرات بعد منح الإذن. الهاتف لا يظهر على اللابتوب إلا إذا عرضه نظام Android ككاميرا.</p>
           <div class="video-frame"><video id="cameraPreview" playsinline muted aria-label="معاينة الكاميرا المحلية"></video><span>معاينة محلية</span></div>
           <div class="button-row calibration-row"><button id="calibrate" class="secondary" type="button" disabled>معايرة الوضع الطبيعي</button><label class="limit-control">حد الحركة <input id="motionLimit" type="range" min="35" max="100" value="70"><output id="motionLimitValue">70%</output></label></div>
-          <p class="note">تُجرى الاستدلالات بمعدل منخفض لتقليل الحمل. تتبع الرأس والذراعين والأصابع تقريب مبسّط ويتأثر بوضع الكاميرا والهيكل.</p>
+          <p class="note">تُجرى الاستدلالات بمعدل منخفض لتقليل الحمل. يتضمن المسار الرأس والذراعين والأرجل والأصابع عند توفر عظامها، مع عودة آمنة للصفر عند فقدان العلامات أو عدم وجود العظام.</p>
         </section>
 
         <section class="card">
@@ -68,7 +68,7 @@
 
         <section class="card limits-card">
           <h2>ملاحظات وحدود</h2>
-          <ul><li>إذا اختفت الكاميرا يُصفّر التتبع وتظهر حالة إعادة المحاولة.</li><li>لا تُتبع الأرجل في هذا الإصدار.</li><li>لا يمكن تحريك الشعر إن لم يحتو ملف VRM على عظام شعر مناسبة.</li><li>الاستجابة تعتمد على ملف VRM والجهاز والإضاءة؛ لم تُثبت الدقة أو الجاهزية الإنتاجية على أجهزة بعينها.</li></ul>
+          <ul><li>إذا اختفت الكاميرا يُصفّر التتبع وتظهر حالة إعادة المحاولة.</li><li>تتطلب الأرجل ملف VRM يحتوي على عظام UpperLeg وLowerLeg وFoot؛ وإلا تُترك دون حركة.</li><li>لا يمكن تحريك الشعر إن لم يحتو ملف VRM على عظام شعر مناسبة.</li><li>الاستجابة تعتمد على ملف VRM والجهاز والإضاءة؛ لم تُثبت الدقة أو الجاهزية الإنتاجية على أجهزة بعينها.</li></ul>
         </section>
       </aside>
     </section>
