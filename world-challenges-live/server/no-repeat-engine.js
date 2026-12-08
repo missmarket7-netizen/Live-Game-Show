@@ -132,6 +132,17 @@ const CATEGORY_ALIASES = {
   "ما الغريب": "ما الغريب؟",
   "الغريب": "ما الغريب؟",
 
+  "خمن الشخصيه": "خمن الشخصية",
+  "الشخصيات": "خمن الشخصية",
+  "عكس الكلمه": "عكس الكلمة",
+  "اضداد": "عكس الكلمة",
+  "الكلمه المقلوبه": "الكلمة المقلوبة",
+  "قلب الحروف": "الكلمة المقلوبة",
+  "اكمل المثل": "أكمل المثل",
+  "امثال": "أكمل المثل",
+  "ترجم الايموجي": "ترجم الإيموجي",
+  "ايموجي": "ترجم الإيموجي",
+
   "الغاز": "ألغاز",
   "لغز": "ألغاز",
   "احجيات": "ألغاز",
@@ -594,6 +605,7 @@ async function ensureReady() {
 
 async function selectPersistentQuestions({ bank, count, category, difficulty, avoid = [] }) {
   const requestedCount = Math.min(count, bank.length);
+  const mixed = isMixedCategory(category);
   const usage = await getUsageMap();
   const cycle = await getCycle();
   const avoidSet = new Set(avoid.map(keyFromText).filter(Boolean));
@@ -603,15 +615,15 @@ async function selectPersistentQuestions({ bank, count, category, difficulty, av
   const filteredUnused = applyFilters(unused, requestedCount, category, difficulty);
   let selected = pickBalanced(filteredPreferred, requestedCount);
 
-  // Filters must not force an early repeat: consume the remaining global bank first.
-  if (selected.length < requestedCount) {
+  // In mixed mode only, consume the remaining global bank if a category is exhausted.
+  if (mixed && selected.length < requestedCount) {
     const selectedKeys = new Set(selected.map(questionKey));
     selected = selected.concat(pickBalanced(
       filteredUnused.filter((q) => !selectedKeys.has(questionKey(q))),
       requestedCount - selected.length
     ));
   }
-  if (selected.length < requestedCount) {
+  if (mixed && selected.length < requestedCount) {
     const selectedKeys = new Set(selected.map(questionKey));
     selected = selected.concat(pickBalanced(
       unused.filter((q) => !selectedKeys.has(questionKey(q))),
@@ -626,7 +638,7 @@ async function selectPersistentQuestions({ bank, count, category, difficulty, av
     await resetUsage();
     nextCycle = cycle + 1;
     selected = pickBalanced(applyFilters(bank, requestedCount, category, difficulty), requestedCount);
-    if (selected.length < requestedCount) {
+    if (mixed && selected.length < requestedCount) {
       const selectedKeys = new Set(selected.map(questionKey));
       selected = selected.concat(pickBalanced(
         bank.filter((q) => !selectedKeys.has(questionKey(q))),

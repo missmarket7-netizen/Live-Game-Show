@@ -1,0 +1,1618 @@
+[
+  {
+    "category": "خمن الشخصية",
+    "difficulty": "سهل",
+    "question": "من الشخصية التي تشير إليها الكلمات: كرة قدم، الأرجنتين، رقم 10؟",
+    "options": [
+      "ليونيل ميسي",
+      "كريستيانو رونالدو",
+      "دييغو مارادونا",
+      "نيمار"
+    ],
+    "correctIndex": 0,
+    "answer": "ليونيل ميسي",
+    "explanation": "لاعب كرة القدم الأرجنتيني الشهير صاحب القميص رقم 10.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 1
+  },
+  {
+    "category": "خمن الشخصية",
+    "difficulty": "متوسط",
+    "question": "من الشخصية التي تشير إليها الكلمات: رئيس أمريكي، 2008، أسود؟",
+    "options": [
+      "باراك أوباما",
+      "جو بايدن",
+      "دونالد ترامب",
+      "بيل كلينتون"
+    ],
+    "correctIndex": 0,
+    "answer": "باراك أوباما",
+    "explanation": "أول رئيس أمريكي من أصول إفريقية، انتُخب عام 2008.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 2
+  },
+  {
+    "category": "خمن الشخصية",
+    "difficulty": "صعب",
+    "question": "من الشخصية التي تشير إليها الكلمات: فيزياء، تفاحة، جاذبية؟",
+    "options": [
+      "إسحاق نيوتن",
+      "ألبرت أينشتاين",
+      "غاليليو غاليلي",
+      "نيكولا تسلا"
+    ],
+    "correctIndex": 0,
+    "answer": "إسحاق نيوتن",
+    "explanation": "العالم المرتبط بقصة التفاحة وقوانين الجاذبية.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 3
+  },
+  {
+    "category": "خمن الشخصية",
+    "difficulty": "سهل",
+    "question": "من الشخصية التي تشير إليها الكلمات: بحر، موسى، غرق؟",
+    "options": [
+      "فرعون",
+      "هامان",
+      "قارون",
+      "النمرود"
+    ],
+    "correctIndex": 0,
+    "answer": "فرعون",
+    "explanation": "المقصود في القصة القرآنية هو فرعون؛ ولا يثبت نصًّا تاريخيًا قطعيًا أنه رمسيس الثاني.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 4
+  },
+  {
+    "category": "خمن الشخصية",
+    "difficulty": "متوسط",
+    "question": "من الشخصية التي تشير إليها الكلمات: خليفة، عدل، فاروق؟",
+    "options": [
+      "عمر بن الخطاب",
+      "أبو بكر الصديق",
+      "عثمان بن عفان",
+      "علي بن أبي طالب"
+    ],
+    "correctIndex": 0,
+    "answer": "عمر بن الخطاب",
+    "explanation": "عُرف عمر بن الخطاب رضي الله عنه بالعدل ولُقّب بالفاروق.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 5
+  },
+  {
+    "category": "خمن الشخصية",
+    "difficulty": "صعب",
+    "question": "من الشخصية التي تشير إليها الكلمات: كرة سلة، أمريكا، رقم 23؟",
+    "options": [
+      "مايكل جوردان",
+      "كوبي براينت",
+      "ليبرون جيمس",
+      "ستيفن كاري"
+    ],
+    "correctIndex": 0,
+    "answer": "مايكل جوردان",
+    "explanation": "أسطورة كرة السلة الأمريكية صاحب القميص رقم 23.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 6
+  },
+  {
+    "category": "خمن الشخصية",
+    "difficulty": "سهل",
+    "question": "من الشخصية التي تشير إليها الكلمات: فضاء، قمر، أمريكا؟",
+    "options": [
+      "نيل أرمسترونغ",
+      "باز ألدرن",
+      "يوري غاغارين",
+      "جون غلين"
+    ],
+    "correctIndex": 0,
+    "answer": "نيل أرمسترونغ",
+    "explanation": "أول إنسان وطئت قدماه سطح القمر.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 7
+  },
+  {
+    "category": "خمن الشخصية",
+    "difficulty": "متوسط",
+    "question": "من الشخصية التي تشير إليها الكلمات: مسرح، مصر، الزعيم؟",
+    "options": [
+      "عادل إمام",
+      "سمير غانم",
+      "محمد هنيدي",
+      "أحمد حلمي"
+    ],
+    "correctIndex": 0,
+    "answer": "عادل إمام",
+    "explanation": "الفنان المصري المعروف بلقب الزعيم.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 8
+  },
+  {
+    "category": "خمن الشخصية",
+    "difficulty": "صعب",
+    "question": "من الشخصية التي تشير إليها الكلمات: مكتشف، أمريكا، 1492؟",
+    "options": [
+      "كريستوفر كولومبوس",
+      "فاسكو دا غاما",
+      "ماجلان",
+      "ماركو بولو"
+    ],
+    "correctIndex": 0,
+    "answer": "كريستوفر كولومبوس",
+    "explanation": "المستكشف الأوروبي المرتبط برحلة عام 1492 إلى الأمريكتين.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 9
+  },
+  {
+    "category": "خمن الشخصية",
+    "difficulty": "سهل",
+    "question": "من الشخصية التي تشير إليها الكلمات: مغنية، مصر، كوكب الشرق؟",
+    "options": [
+      "أم كلثوم",
+      "فيروز",
+      "وردة الجزائرية",
+      "ليلى مراد"
+    ],
+    "correctIndex": 0,
+    "answer": "أم كلثوم",
+    "explanation": "المطربة المصرية الشهيرة الملقبة بكوكب الشرق.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 10
+  },
+  {
+    "category": "خمن الشخصية",
+    "difficulty": "متوسط",
+    "question": "من الشخصية التي تشير إليها الكلمات: ساحر، ولد، ندبة؟",
+    "options": [
+      "هاري بوتر",
+      "سوبرمان",
+      "بيتر بان",
+      "شيرلوك هولمز"
+    ],
+    "correctIndex": 0,
+    "answer": "هاري بوتر",
+    "explanation": "شخصية الساحر الشاب من سلسلة الروايات والأفلام المعروفة.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 11
+  },
+  {
+    "category": "خمن الشخصية",
+    "difficulty": "صعب",
+    "question": "من الشخصية التي تشير إليها الكلمات: ملياردير، صواريخ، تويتر؟",
+    "options": [
+      "إيلون ماسك",
+      "بيل غيتس",
+      "جيف بيزوس",
+      "مارك زوكربيرغ"
+    ],
+    "correctIndex": 0,
+    "answer": "إيلون ماسك",
+    "explanation": "رجل الأعمال المرتبط بشركات الفضاء وامتلاك تويتر سابقًا.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 12
+  },
+  {
+    "category": "خمن الشخصية",
+    "difficulty": "سهل",
+    "question": "من الشخصية التي تشير إليها الكلمات: قائد، حطين، القدس؟",
+    "options": [
+      "صلاح الدين الأيوبي",
+      "نور الدين زنكي",
+      "خالد بن الوليد",
+      "قطز"
+    ],
+    "correctIndex": 0,
+    "answer": "صلاح الدين الأيوبي",
+    "explanation": "القائد الذي ارتبط بانتصار حطين واستعادة القدس.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 13
+  },
+  {
+    "category": "خمن الشخصية",
+    "difficulty": "متوسط",
+    "question": "من الشخصية التي تشير إليها الكلمات: رئيس مصر، تأميم، 1956؟",
+    "options": [
+      "جمال عبد الناصر",
+      "أنور السادات",
+      "محمد نجيب",
+      "حسني مبارك"
+    ],
+    "correctIndex": 0,
+    "answer": "جمال عبد الناصر",
+    "explanation": "الرئيس المصري المرتبط بتأميم قناة السويس عام 1956.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 14
+  },
+  {
+    "category": "خمن الشخصية",
+    "difficulty": "صعب",
+    "question": "من الشخصية التي تشير إليها الكلمات: ملاكم، أمريكا، أسطورة؟",
+    "options": [
+      "محمد علي كلاي",
+      "مايك تايسون",
+      "فلويد مايويذر",
+      "جورج فورمان"
+    ],
+    "correctIndex": 0,
+    "answer": "محمد علي كلاي",
+    "explanation": "أسطورة الملاكمة الأمريكية محمد علي كلاي.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 15
+  },
+  {
+    "category": "خمن الشخصية",
+    "difficulty": "سهل",
+    "question": "من الشخصية التي تشير إليها الكلمات: عالم، ألماني، النسبية؟",
+    "options": [
+      "ألبرت أينشتاين",
+      "إسحاق نيوتن",
+      "ستيفن هوكينغ",
+      "ماكس بلانك"
+    ],
+    "correctIndex": 0,
+    "answer": "ألبرت أينشتاين",
+    "explanation": "العالم المرتبط بنظرية النسبية.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 16
+  },
+  {
+    "category": "خمن الشخصية",
+    "difficulty": "متوسط",
+    "question": "من الشخصية التي تشير إليها الكلمات: مؤسس، مايكروسوفت، ويندوز؟",
+    "options": [
+      "بيل غيتس",
+      "ستيف جوبز",
+      "إيلون ماسك",
+      "لاري بيدج"
+    ],
+    "correctIndex": 0,
+    "answer": "بيل غيتس",
+    "explanation": "المؤسس المشارك لشركة مايكروسوفت.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 17
+  },
+  {
+    "category": "خمن الشخصية",
+    "difficulty": "صعب",
+    "question": "من الشخصية التي تشير إليها الكلمات: فيلم، تايتانيك، هوليوود؟",
+    "options": [
+      "ليوناردو دي كابريو",
+      "براد بيت",
+      "توم كروز",
+      "جوني ديب"
+    ],
+    "correctIndex": 0,
+    "answer": "ليوناردو دي كابريو",
+    "explanation": "الممثل الذي أدى دور جاك في فيلم تايتانيك.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 18
+  },
+  {
+    "category": "خمن الشخصية",
+    "difficulty": "سهل",
+    "question": "من الشخصية التي تشير إليها الكلمات: السعودية، موحد، مؤسس؟",
+    "options": [
+      "الملك عبد العزيز",
+      "الملك فيصل",
+      "الملك سعود",
+      "الملك سلمان"
+    ],
+    "correctIndex": 0,
+    "answer": "الملك عبد العزيز",
+    "explanation": "مؤسس المملكة العربية السعودية وموحّد أقاليمها.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 19
+  },
+  {
+    "category": "خمن الشخصية",
+    "difficulty": "متوسط",
+    "question": "من الشخصية التي تشير إليها الكلمات: بطل خارق، شبكة، عناكب؟",
+    "options": [
+      "سبايدرمان",
+      "باتمان",
+      "سوبرمان",
+      "آيرون مان"
+    ],
+    "correctIndex": 0,
+    "answer": "سبايدرمان",
+    "explanation": "البطل الخارق المرتبط بشبكة العنكبوت.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 20
+  },
+  {
+    "category": "خمن الشخصية",
+    "difficulty": "صعب",
+    "question": "من الشخصية التي تشير إليها الكلمات: بطل خارق، درع، أمريكا؟",
+    "options": [
+      "كابتن أمريكا",
+      "ثور",
+      "هالك",
+      "آيرون مان"
+    ],
+    "correctIndex": 0,
+    "answer": "كابتن أمريكا",
+    "explanation": "البطل الخارق صاحب الدرع المرتبط بأمريكا.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 21
+  },
+  {
+    "category": "خمن الشخصية",
+    "difficulty": "سهل",
+    "question": "من الشخصية التي تشير إليها الكلمات: فيسبوك، واتساب، إنستجرام؟",
+    "options": [
+      "مارك زوكربيرغ",
+      "بيل غيتس",
+      "إيلون ماسك",
+      "جاك دورسي"
+    ],
+    "correctIndex": 0,
+    "answer": "مارك زوكربيرغ",
+    "explanation": "مؤسس فيسبوك والرئيس التنفيذي لشركة ميتا.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 22
+  },
+  {
+    "category": "خمن الشخصية",
+    "difficulty": "متوسط",
+    "question": "من الشخصية التي تشير إليها الكلمات: خليفة عباسي، بغداد، الرشيد؟",
+    "options": [
+      "هارون الرشيد",
+      "المأمون",
+      "المنصور",
+      "المعتصم"
+    ],
+    "correctIndex": 0,
+    "answer": "هارون الرشيد",
+    "explanation": "الخليفة العباسي المعروف باسم هارون الرشيد.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 23
+  },
+  {
+    "category": "خمن الشخصية",
+    "difficulty": "صعب",
+    "question": "من الشخصية التي تشير إليها الكلمات: حاكم، ديكتاتور، إيطاليا، فاشية؟",
+    "options": [
+      "موسوليني",
+      "هتلر",
+      "فرانكو",
+      "ستالين"
+    ],
+    "correctIndex": 0,
+    "answer": "موسوليني",
+    "explanation": "الحاكم الإيطالي المرتبط بالفاشية في القرن العشرين.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 24
+  },
+  {
+    "category": "خمن الشخصية",
+    "difficulty": "سهل",
+    "question": "من الشخصية التي تشير إليها الكلمات: البرتغال، رقم 7، كرة قدم؟",
+    "options": [
+      "كريستيانو رونالدو",
+      "ليونيل ميسي",
+      "لويس فيغو",
+      "نيمار"
+    ],
+    "correctIndex": 0,
+    "answer": "كريستيانو رونالدو",
+    "explanation": "لاعب كرة القدم البرتغالي المعروف بالقميص رقم 7.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 25
+  },
+  {
+    "category": "عكس الكلمة",
+    "difficulty": "متوسط",
+    "question": "ما نقيض كلمة «ليل»؟",
+    "options": [
+      "نهار",
+      "سعيد",
+      "طويل",
+      "غني"
+    ],
+    "correctIndex": 0,
+    "answer": "نهار",
+    "explanation": "نقيض «ليل» هو «نهار».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 26
+  },
+  {
+    "category": "عكس الكلمة",
+    "difficulty": "صعب",
+    "question": "ما نقيض كلمة «سعيد»؟",
+    "options": [
+      "حزين",
+      "ليل",
+      "طويل",
+      "غني"
+    ],
+    "correctIndex": 0,
+    "answer": "حزين",
+    "explanation": "نقيض «سعيد» هو «حزين».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 27
+  },
+  {
+    "category": "عكس الكلمة",
+    "difficulty": "سهل",
+    "question": "ما نقيض كلمة «طويل»؟",
+    "options": [
+      "قصير",
+      "ليل",
+      "سعيد",
+      "غني"
+    ],
+    "correctIndex": 0,
+    "answer": "قصير",
+    "explanation": "نقيض «طويل» هو «قصير».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 28
+  },
+  {
+    "category": "عكس الكلمة",
+    "difficulty": "متوسط",
+    "question": "ما نقيض كلمة «غني»؟",
+    "options": [
+      "فقير",
+      "ليل",
+      "سعيد",
+      "طويل"
+    ],
+    "correctIndex": 0,
+    "answer": "فقير",
+    "explanation": "نقيض «غني» هو «فقير».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 29
+  },
+  {
+    "category": "عكس الكلمة",
+    "difficulty": "صعب",
+    "question": "ما نقيض كلمة «كبير»؟",
+    "options": [
+      "صغير",
+      "ليل",
+      "سعيد",
+      "طويل"
+    ],
+    "correctIndex": 0,
+    "answer": "صغير",
+    "explanation": "نقيض «كبير» هو «صغير».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 30
+  },
+  {
+    "category": "عكس الكلمة",
+    "difficulty": "سهل",
+    "question": "ما نقيض كلمة «حار»؟",
+    "options": [
+      "بارد",
+      "ليل",
+      "سعيد",
+      "طويل"
+    ],
+    "correctIndex": 0,
+    "answer": "بارد",
+    "explanation": "نقيض «حار» هو «بارد».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 31
+  },
+  {
+    "category": "عكس الكلمة",
+    "difficulty": "متوسط",
+    "question": "ما نقيض كلمة «سريع»؟",
+    "options": [
+      "بطيء",
+      "ليل",
+      "سعيد",
+      "طويل"
+    ],
+    "correctIndex": 0,
+    "answer": "بطيء",
+    "explanation": "نقيض «سريع» هو «بطيء».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 32
+  },
+  {
+    "category": "عكس الكلمة",
+    "difficulty": "صعب",
+    "question": "ما نقيض كلمة «فوق»؟",
+    "options": [
+      "تحت",
+      "ليل",
+      "سعيد",
+      "طويل"
+    ],
+    "correctIndex": 0,
+    "answer": "تحت",
+    "explanation": "نقيض «فوق» هو «تحت».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 33
+  },
+  {
+    "category": "عكس الكلمة",
+    "difficulty": "سهل",
+    "question": "ما نقيض كلمة «أبيض»؟",
+    "options": [
+      "أسود",
+      "ليل",
+      "سعيد",
+      "طويل"
+    ],
+    "correctIndex": 0,
+    "answer": "أسود",
+    "explanation": "نقيض «أبيض» هو «أسود».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 34
+  },
+  {
+    "category": "عكس الكلمة",
+    "difficulty": "متوسط",
+    "question": "ما نقيض كلمة «قوي»؟",
+    "options": [
+      "ضعيف",
+      "ليل",
+      "سعيد",
+      "طويل"
+    ],
+    "correctIndex": 0,
+    "answer": "ضعيف",
+    "explanation": "نقيض «قوي» هو «ضعيف».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 35
+  },
+  {
+    "category": "عكس الكلمة",
+    "difficulty": "صعب",
+    "question": "ما نقيض كلمة «جديد»؟",
+    "options": [
+      "قديم",
+      "ليل",
+      "سعيد",
+      "طويل"
+    ],
+    "correctIndex": 0,
+    "answer": "قديم",
+    "explanation": "نقيض «جديد» هو «قديم».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 36
+  },
+  {
+    "category": "عكس الكلمة",
+    "difficulty": "سهل",
+    "question": "ما نقيض كلمة «سهل»؟",
+    "options": [
+      "صعب",
+      "ليل",
+      "سعيد",
+      "طويل"
+    ],
+    "correctIndex": 0,
+    "answer": "صعب",
+    "explanation": "نقيض «سهل» هو «صعب».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 37
+  },
+  {
+    "category": "عكس الكلمة",
+    "difficulty": "متوسط",
+    "question": "ما نقيض كلمة «نظيف»؟",
+    "options": [
+      "متسخ",
+      "ليل",
+      "سعيد",
+      "طويل"
+    ],
+    "correctIndex": 0,
+    "answer": "متسخ",
+    "explanation": "نقيض «نظيف» هو «متسخ».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 38
+  },
+  {
+    "category": "عكس الكلمة",
+    "difficulty": "صعب",
+    "question": "ما نقيض كلمة «ذكي»؟",
+    "options": [
+      "غبي",
+      "ليل",
+      "سعيد",
+      "طويل"
+    ],
+    "correctIndex": 0,
+    "answer": "غبي",
+    "explanation": "نقيض «ذكي» هو «غبي».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 39
+  },
+  {
+    "category": "عكس الكلمة",
+    "difficulty": "سهل",
+    "question": "ما نقيض كلمة «مفتوح»؟",
+    "options": [
+      "مغلق",
+      "ليل",
+      "سعيد",
+      "طويل"
+    ],
+    "correctIndex": 0,
+    "answer": "مغلق",
+    "explanation": "نقيض «مفتوح» هو «مغلق».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 40
+  },
+  {
+    "category": "عكس الكلمة",
+    "difficulty": "متوسط",
+    "question": "ما نقيض كلمة «بداية»؟",
+    "options": [
+      "نهاية",
+      "ليل",
+      "سعيد",
+      "طويل"
+    ],
+    "correctIndex": 0,
+    "answer": "نهاية",
+    "explanation": "نقيض «بداية» هو «نهاية».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 41
+  },
+  {
+    "category": "عكس الكلمة",
+    "difficulty": "صعب",
+    "question": "ما نقيض كلمة «ضحك»؟",
+    "options": [
+      "بكاء",
+      "ليل",
+      "سعيد",
+      "طويل"
+    ],
+    "correctIndex": 0,
+    "answer": "بكاء",
+    "explanation": "نقيض «ضحك» هو «بكاء».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 42
+  },
+  {
+    "category": "عكس الكلمة",
+    "difficulty": "سهل",
+    "question": "ما نقيض كلمة «سمين»؟",
+    "options": [
+      "نحيف",
+      "ليل",
+      "سعيد",
+      "طويل"
+    ],
+    "correctIndex": 0,
+    "answer": "نحيف",
+    "explanation": "نقيض «سمين» هو «نحيف».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 43
+  },
+  {
+    "category": "عكس الكلمة",
+    "difficulty": "متوسط",
+    "question": "ما نقيض كلمة «ثقيل»؟",
+    "options": [
+      "خفيف",
+      "ليل",
+      "سعيد",
+      "طويل"
+    ],
+    "correctIndex": 0,
+    "answer": "خفيف",
+    "explanation": "نقيض «ثقيل» هو «خفيف».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 44
+  },
+  {
+    "category": "عكس الكلمة",
+    "difficulty": "صعب",
+    "question": "ما نقيض كلمة «صحيح»؟",
+    "options": [
+      "خطأ",
+      "ليل",
+      "سعيد",
+      "طويل"
+    ],
+    "correctIndex": 0,
+    "answer": "خطأ",
+    "explanation": "نقيض «صحيح» هو «خطأ».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 45
+  },
+  {
+    "category": "عكس الكلمة",
+    "difficulty": "سهل",
+    "question": "ما نقيض كلمة «أمان»؟",
+    "options": [
+      "خطر",
+      "ليل",
+      "سعيد",
+      "طويل"
+    ],
+    "correctIndex": 0,
+    "answer": "خطر",
+    "explanation": "نقيض «أمان» هو «خطر».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 46
+  },
+  {
+    "category": "عكس الكلمة",
+    "difficulty": "متوسط",
+    "question": "ما نقيض كلمة «شجاع»؟",
+    "options": [
+      "جبان",
+      "ليل",
+      "سعيد",
+      "طويل"
+    ],
+    "correctIndex": 0,
+    "answer": "جبان",
+    "explanation": "نقيض «شجاع» هو «جبان».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 47
+  },
+  {
+    "category": "عكس الكلمة",
+    "difficulty": "صعب",
+    "question": "ما نقيض كلمة «كريم»؟",
+    "options": [
+      "بخيل",
+      "ليل",
+      "سعيد",
+      "طويل"
+    ],
+    "correctIndex": 0,
+    "answer": "بخيل",
+    "explanation": "نقيض «كريم» هو «بخيل».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 48
+  },
+  {
+    "category": "عكس الكلمة",
+    "difficulty": "سهل",
+    "question": "ما نقيض كلمة «صعود»؟",
+    "options": [
+      "هبوط",
+      "ليل",
+      "سعيد",
+      "طويل"
+    ],
+    "correctIndex": 0,
+    "answer": "هبوط",
+    "explanation": "نقيض «صعود» هو «هبوط».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 49
+  },
+  {
+    "category": "عكس الكلمة",
+    "difficulty": "متوسط",
+    "question": "ما نقيض كلمة «ضوء»؟",
+    "options": [
+      "ظلام",
+      "ليل",
+      "سعيد",
+      "طويل"
+    ],
+    "correctIndex": 0,
+    "answer": "ظلام",
+    "explanation": "نقيض «ضوء» هو «ظلام».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 50
+  },
+  {
+    "category": "الكلمة المقلوبة",
+    "difficulty": "صعب",
+    "question": "ما كلمة «كتاب» إذا قُلب ترتيب حروفها؟",
+    "options": [
+      "باتك",
+      "كتاب",
+      "قمر",
+      "شمس"
+    ],
+    "correctIndex": 0,
+    "answer": "باتك",
+    "explanation": "عند عكس ترتيب حروف «كتاب» تصبح «باتك».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 51
+  },
+  {
+    "category": "الكلمة المقلوبة",
+    "difficulty": "سهل",
+    "question": "ما كلمة «قمر» إذا قُلب ترتيب حروفها؟",
+    "options": [
+      "رمق",
+      "قمر",
+      "كتاب",
+      "شمس"
+    ],
+    "correctIndex": 0,
+    "answer": "رمق",
+    "explanation": "عند عكس ترتيب حروف «قمر» تصبح «رمق».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 52
+  },
+  {
+    "category": "الكلمة المقلوبة",
+    "difficulty": "متوسط",
+    "question": "ما كلمة «شمس» إذا قُلب ترتيب حروفها؟",
+    "options": [
+      "سمش",
+      "شمس",
+      "كتاب",
+      "قمر"
+    ],
+    "correctIndex": 0,
+    "answer": "سمش",
+    "explanation": "عند عكس ترتيب حروف «شمس» تصبح «سمش».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 53
+  },
+  {
+    "category": "الكلمة المقلوبة",
+    "difficulty": "صعب",
+    "question": "ما كلمة «سحاب» إذا قُلب ترتيب حروفها؟",
+    "options": [
+      "باحس",
+      "سحاب",
+      "كتاب",
+      "قمر"
+    ],
+    "correctIndex": 0,
+    "answer": "باحس",
+    "explanation": "عند عكس ترتيب حروف «سحاب» تصبح «باحس».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 54
+  },
+  {
+    "category": "الكلمة المقلوبة",
+    "difficulty": "سهل",
+    "question": "ما كلمة «سلام» إذا قُلب ترتيب حروفها؟",
+    "options": [
+      "مالس",
+      "سلام",
+      "كتاب",
+      "قمر"
+    ],
+    "correctIndex": 0,
+    "answer": "مالس",
+    "explanation": "عند عكس ترتيب حروف «سلام» تصبح «مالس».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 55
+  },
+  {
+    "category": "الكلمة المقلوبة",
+    "difficulty": "متوسط",
+    "question": "ما كلمة «نور» إذا قُلب ترتيب حروفها؟",
+    "options": [
+      "رون",
+      "نور",
+      "كتاب",
+      "قمر"
+    ],
+    "correctIndex": 0,
+    "answer": "رون",
+    "explanation": "عند عكس ترتيب حروف «نور» تصبح «رون».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 56
+  },
+  {
+    "category": "الكلمة المقلوبة",
+    "difficulty": "صعب",
+    "question": "ما كلمة «علم» إذا قُلب ترتيب حروفها؟",
+    "options": [
+      "ملع",
+      "علم",
+      "كتاب",
+      "قمر"
+    ],
+    "correctIndex": 0,
+    "answer": "ملع",
+    "explanation": "عند عكس ترتيب حروف «علم» تصبح «ملع».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 57
+  },
+  {
+    "category": "الكلمة المقلوبة",
+    "difficulty": "سهل",
+    "question": "ما كلمة «قلم» إذا قُلب ترتيب حروفها؟",
+    "options": [
+      "ملق",
+      "قلم",
+      "كتاب",
+      "قمر"
+    ],
+    "correctIndex": 0,
+    "answer": "ملق",
+    "explanation": "عند عكس ترتيب حروف «قلم» تصبح «ملق».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 58
+  },
+  {
+    "category": "الكلمة المقلوبة",
+    "difficulty": "متوسط",
+    "question": "ما كلمة «بيت» إذا قُلب ترتيب حروفها؟",
+    "options": [
+      "تيب",
+      "بيت",
+      "كتاب",
+      "قمر"
+    ],
+    "correctIndex": 0,
+    "answer": "تيب",
+    "explanation": "عند عكس ترتيب حروف «بيت» تصبح «تيب».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 59
+  },
+  {
+    "category": "الكلمة المقلوبة",
+    "difficulty": "صعب",
+    "question": "ما كلمة «مفتاح» إذا قُلب ترتيب حروفها؟",
+    "options": [
+      "حاتفم",
+      "مفتاح",
+      "كتاب",
+      "قمر"
+    ],
+    "correctIndex": 0,
+    "answer": "حاتفم",
+    "explanation": "عند عكس ترتيب حروف «مفتاح» تصبح «حاتفم».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 60
+  },
+  {
+    "category": "الكلمة المقلوبة",
+    "difficulty": "سهل",
+    "question": "ما كلمة «مدرسة» إذا قُلب ترتيب حروفها؟",
+    "options": [
+      "ةسردم",
+      "مدرسة",
+      "كتاب",
+      "قمر"
+    ],
+    "correctIndex": 0,
+    "answer": "ةسردم",
+    "explanation": "عند عكس ترتيب حروف «مدرسة» تصبح «ةسردم».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 61
+  },
+  {
+    "category": "الكلمة المقلوبة",
+    "difficulty": "متوسط",
+    "question": "ما كلمة «سماء» إذا قُلب ترتيب حروفها؟",
+    "options": [
+      "ءامس",
+      "سماء",
+      "كتاب",
+      "قمر"
+    ],
+    "correctIndex": 0,
+    "answer": "ءامس",
+    "explanation": "عند عكس ترتيب حروف «سماء» تصبح «ءامس».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 62
+  },
+  {
+    "category": "الكلمة المقلوبة",
+    "difficulty": "صعب",
+    "question": "ما كلمة «نجم» إذا قُلب ترتيب حروفها؟",
+    "options": [
+      "مجن",
+      "نجم",
+      "كتاب",
+      "قمر"
+    ],
+    "correctIndex": 0,
+    "answer": "مجن",
+    "explanation": "عند عكس ترتيب حروف «نجم» تصبح «مجن».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 63
+  },
+  {
+    "category": "الكلمة المقلوبة",
+    "difficulty": "سهل",
+    "question": "ما كلمة «خير» إذا قُلب ترتيب حروفها؟",
+    "options": [
+      "ريخ",
+      "خير",
+      "كتاب",
+      "قمر"
+    ],
+    "correctIndex": 0,
+    "answer": "ريخ",
+    "explanation": "عند عكس ترتيب حروف «خير» تصبح «ريخ».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 64
+  },
+  {
+    "category": "الكلمة المقلوبة",
+    "difficulty": "متوسط",
+    "question": "ما كلمة «صديق» إذا قُلب ترتيب حروفها؟",
+    "options": [
+      "قيدص",
+      "صديق",
+      "كتاب",
+      "قمر"
+    ],
+    "correctIndex": 0,
+    "answer": "قيدص",
+    "explanation": "عند عكس ترتيب حروف «صديق» تصبح «قيدص».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 65
+  },
+  {
+    "category": "الكلمة المقلوبة",
+    "difficulty": "صعب",
+    "question": "ما كلمة «جبل» إذا قُلب ترتيب حروفها؟",
+    "options": [
+      "لبج",
+      "جبل",
+      "كتاب",
+      "قمر"
+    ],
+    "correctIndex": 0,
+    "answer": "لبج",
+    "explanation": "عند عكس ترتيب حروف «جبل» تصبح «لبج».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 66
+  },
+  {
+    "category": "الكلمة المقلوبة",
+    "difficulty": "سهل",
+    "question": "ما كلمة «بحر» إذا قُلب ترتيب حروفها؟",
+    "options": [
+      "رحب",
+      "بحر",
+      "كتاب",
+      "قمر"
+    ],
+    "correctIndex": 0,
+    "answer": "رحب",
+    "explanation": "عند عكس ترتيب حروف «بحر» تصبح «رحب».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 67
+  },
+  {
+    "category": "الكلمة المقلوبة",
+    "difficulty": "متوسط",
+    "question": "ما كلمة «شجر» إذا قُلب ترتيب حروفها؟",
+    "options": [
+      "رجش",
+      "شجر",
+      "كتاب",
+      "قمر"
+    ],
+    "correctIndex": 0,
+    "answer": "رجش",
+    "explanation": "عند عكس ترتيب حروف «شجر» تصبح «رجش».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 68
+  },
+  {
+    "category": "الكلمة المقلوبة",
+    "difficulty": "صعب",
+    "question": "ما كلمة «ورد» إذا قُلب ترتيب حروفها؟",
+    "options": [
+      "درو",
+      "ورد",
+      "كتاب",
+      "قمر"
+    ],
+    "correctIndex": 0,
+    "answer": "درو",
+    "explanation": "عند عكس ترتيب حروف «ورد» تصبح «درو».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 69
+  },
+  {
+    "category": "الكلمة المقلوبة",
+    "difficulty": "سهل",
+    "question": "ما كلمة «حب» إذا قُلب ترتيب حروفها؟",
+    "options": [
+      "بح",
+      "حب",
+      "كتاب",
+      "قمر"
+    ],
+    "correctIndex": 0,
+    "answer": "بح",
+    "explanation": "عند عكس ترتيب حروف «حب» تصبح «بح».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 70
+  },
+  {
+    "category": "الكلمة المقلوبة",
+    "difficulty": "متوسط",
+    "question": "ما كلمة «أمل» إذا قُلب ترتيب حروفها؟",
+    "options": [
+      "لمأ",
+      "أمل",
+      "كتاب",
+      "قمر"
+    ],
+    "correctIndex": 0,
+    "answer": "لمأ",
+    "explanation": "عند عكس ترتيب حروف «أمل» تصبح «لمأ».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 71
+  },
+  {
+    "category": "الكلمة المقلوبة",
+    "difficulty": "صعب",
+    "question": "ما كلمة «ماء» إذا قُلب ترتيب حروفها؟",
+    "options": [
+      "ءام",
+      "ماء",
+      "كتاب",
+      "قمر"
+    ],
+    "correctIndex": 0,
+    "answer": "ءام",
+    "explanation": "عند عكس ترتيب حروف «ماء» تصبح «ءام».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 72
+  },
+  {
+    "category": "الكلمة المقلوبة",
+    "difficulty": "سهل",
+    "question": "ما كلمة «ليل» إذا قُلب ترتيب حروفها؟",
+    "options": [
+      "ليل",
+      "كتاب",
+      "قمر",
+      "شمس"
+    ],
+    "correctIndex": 0,
+    "answer": "ليل",
+    "explanation": "هذه كلمة خدعة؛ عند قلبها تبقى كما هي.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 73
+  },
+  {
+    "category": "الكلمة المقلوبة",
+    "difficulty": "متوسط",
+    "question": "ما كلمة «باب» إذا قُلب ترتيب حروفها؟",
+    "options": [
+      "باب",
+      "كتاب",
+      "قمر",
+      "شمس"
+    ],
+    "correctIndex": 0,
+    "answer": "باب",
+    "explanation": "هذه كلمة خدعة؛ عند قلبها تبقى كما هي.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 74
+  },
+  {
+    "category": "الكلمة المقلوبة",
+    "difficulty": "صعب",
+    "question": "ما كلمة «عصفور» إذا قُلب ترتيب حروفها؟",
+    "options": [
+      "روفصع",
+      "عصفور",
+      "كتاب",
+      "قمر"
+    ],
+    "correctIndex": 0,
+    "answer": "روفصع",
+    "explanation": "عند عكس ترتيب حروف «عصفور» تصبح «روفصع».",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 75
+  },
+  {
+    "category": "أكمل المثل",
+    "difficulty": "سهل",
+    "question": "أكمل المثل: «اللي يبني على الرمل...»؟",
+    "options": [
+      "يتهد",
+      "يقوى",
+      "يعلو",
+      "يثبت"
+    ],
+    "correctIndex": 0,
+    "answer": "يتهد",
+    "explanation": "المثل الشعبي: اللي يبني على الرمل يتهد.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 76
+  },
+  {
+    "category": "أكمل المثل",
+    "difficulty": "متوسط",
+    "question": "أكمل المثل: «جبت العيد يا...»؟",
+    "options": [
+      "سعيد",
+      "وحيد",
+      "رشيد",
+      "حميد"
+    ],
+    "correctIndex": 0,
+    "answer": "سعيد",
+    "explanation": "التعبير الشعبي المتداول: جبت العيد يا سعيد.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 77
+  },
+  {
+    "category": "أكمل المثل",
+    "difficulty": "صعب",
+    "question": "أكمل المثل: «القرد في عين أمه...»؟",
+    "options": [
+      "غزال",
+      "أسد",
+      "جميل",
+      "بطل"
+    ],
+    "correctIndex": 0,
+    "answer": "غزال",
+    "explanation": "المثل: القرد في عين أمه غزال.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 78
+  },
+  {
+    "category": "أكمل المثل",
+    "difficulty": "سهل",
+    "question": "أكمل المثل: «على قد لحافك...»؟",
+    "options": [
+      "مد رجليك",
+      "نم مرتاحًا",
+      "غطّ رأسك",
+      "زِد مالك"
+    ],
+    "correctIndex": 0,
+    "answer": "مد رجليك",
+    "explanation": "المثل: على قد لحافك مد رجليك.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 79
+  },
+  {
+    "category": "أكمل المثل",
+    "difficulty": "متوسط",
+    "question": "أكمل المثل: «من جد...»؟",
+    "options": [
+      "وجد",
+      "لعب",
+      "وصل",
+      "زرع"
+    ],
+    "correctIndex": 0,
+    "answer": "وجد",
+    "explanation": "المثل: من جد وجد.",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 80
+  },
+  {
+    "category": "ترجم الإيموجي",
+    "difficulty": "صعب",
+    "question": "ماذا يعني الإيموجي 🦁👑؟",
+    "options": [
+      "الأسد الملك",
+      "سبايدرمان",
+      "تايتانيك",
+      "البحث عن نيمو"
+    ],
+    "correctIndex": 0,
+    "answer": "الأسد الملك",
+    "explanation": "الإجابة: الأسد الملك (The Lion King).",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 81
+  },
+  {
+    "category": "ترجم الإيموجي",
+    "difficulty": "سهل",
+    "question": "ماذا يعني الإيموجي 🕷️👨؟",
+    "options": [
+      "سبايدرمان",
+      "الأسد الملك",
+      "تايتانيك",
+      "البحث عن نيمو"
+    ],
+    "correctIndex": 0,
+    "answer": "سبايدرمان",
+    "explanation": "الإجابة: سبايدرمان (Spider-Man).",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 82
+  },
+  {
+    "category": "ترجم الإيموجي",
+    "difficulty": "متوسط",
+    "question": "ماذا يعني الإيموجي 🧊🚢؟",
+    "options": [
+      "تايتانيك",
+      "الأسد الملك",
+      "سبايدرمان",
+      "البحث عن نيمو"
+    ],
+    "correctIndex": 0,
+    "answer": "تايتانيك",
+    "explanation": "الإجابة: تايتانيك (Titanic).",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 83
+  },
+  {
+    "category": "ترجم الإيموجي",
+    "difficulty": "صعب",
+    "question": "ماذا يعني الإيموجي 🐟🔍؟",
+    "options": [
+      "البحث عن نيمو",
+      "الأسد الملك",
+      "سبايدرمان",
+      "تايتانيك"
+    ],
+    "correctIndex": 0,
+    "answer": "البحث عن نيمو",
+    "explanation": "الإجابة: البحث عن نيمو (Finding Nemo).",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 84
+  },
+  {
+    "category": "ترجم الإيموجي",
+    "difficulty": "سهل",
+    "question": "ماذا يعني الإيموجي 🌍🐒🦍؟",
+    "options": [
+      "كوكب القرود",
+      "الأسد الملك",
+      "سبايدرمان",
+      "تايتانيك"
+    ],
+    "correctIndex": 0,
+    "answer": "كوكب القرود",
+    "explanation": "الإجابة: كوكب القرود (Planet of the Apes).",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 85
+  },
+  {
+    "category": "ترجم الإيموجي",
+    "difficulty": "متوسط",
+    "question": "ماذا يعني الإيموجي 🥶❄️👸؟",
+    "options": [
+      "فروزن",
+      "الأسد الملك",
+      "سبايدرمان",
+      "تايتانيك"
+    ],
+    "correctIndex": 0,
+    "answer": "فروزن",
+    "explanation": "الإجابة: فروزن (Frozen).",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 86
+  },
+  {
+    "category": "ترجم الإيموجي",
+    "difficulty": "صعب",
+    "question": "ماذا يعني الإيموجي 🏴‍☠️🌊⚓؟",
+    "options": [
+      "قراصنة الكاريبي",
+      "الأسد الملك",
+      "سبايدرمان",
+      "تايتانيك"
+    ],
+    "correctIndex": 0,
+    "answer": "قراصنة الكاريبي",
+    "explanation": "الإجابة: قراصنة الكاريبي (Pirates of the Caribbean).",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 87
+  },
+  {
+    "category": "ترجم الإيموجي",
+    "difficulty": "سهل",
+    "question": "ماذا يعني الإيموجي 🚗🤖؟",
+    "options": [
+      "ترانسفورمرز",
+      "الأسد الملك",
+      "سبايدرمان",
+      "تايتانيك"
+    ],
+    "correctIndex": 0,
+    "answer": "ترانسفورمرز",
+    "explanation": "الإجابة: ترانسفورمرز (Transformers).",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 88
+  },
+  {
+    "category": "ترجم الإيموجي",
+    "difficulty": "متوسط",
+    "question": "ماذا يعني الإيموجي 🦇👨؟",
+    "options": [
+      "باتمان",
+      "الأسد الملك",
+      "سبايدرمان",
+      "تايتانيك"
+    ],
+    "correctIndex": 0,
+    "answer": "باتمان",
+    "explanation": "الإجابة: باتمان (Batman).",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 89
+  },
+  {
+    "category": "ترجم الإيموجي",
+    "difficulty": "صعب",
+    "question": "ماذا يعني الإيموجي 🍎📱؟",
+    "options": [
+      "أبل / آيفون",
+      "الأسد الملك",
+      "سبايدرمان",
+      "تايتانيك"
+    ],
+    "correctIndex": 0,
+    "answer": "أبل / آيفون",
+    "explanation": "الإجابة: أبل / آيفون (Apple / iPhone).",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 90
+  },
+  {
+    "category": "ترجم الإيموجي",
+    "difficulty": "سهل",
+    "question": "ماذا يعني الإيموجي 🐢🥷؟",
+    "options": [
+      "سلاحف النينجا",
+      "الأسد الملك",
+      "سبايدرمان",
+      "تايتانيك"
+    ],
+    "correctIndex": 0,
+    "answer": "سلاحف النينجا",
+    "explanation": "الإجابة: سلاحف النينجا (Teenage Mutant Ninja Turtles).",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 91
+  },
+  {
+    "category": "ترجم الإيموجي",
+    "difficulty": "متوسط",
+    "question": "ماذا يعني الإيموجي 🐘🎪؟",
+    "options": [
+      "دامبو",
+      "الأسد الملك",
+      "سبايدرمان",
+      "تايتانيك"
+    ],
+    "correctIndex": 0,
+    "answer": "دامبو",
+    "explanation": "الإجابة: دامبو (Dumbo).",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 92
+  },
+  {
+    "category": "ترجم الإيموجي",
+    "difficulty": "صعب",
+    "question": "ماذا يعني الإيموجي 💍🌋👫؟",
+    "options": [
+      "سيد الخواتم",
+      "الأسد الملك",
+      "سبايدرمان",
+      "تايتانيك"
+    ],
+    "correctIndex": 0,
+    "answer": "سيد الخواتم",
+    "explanation": "الإجابة: سيد الخواتم (The Lord of the Rings).",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 93
+  },
+  {
+    "category": "ترجم الإيموجي",
+    "difficulty": "سهل",
+    "question": "ماذا يعني الإيموجي 🚗🏁⚡؟",
+    "options": [
+      "سيارات",
+      "الأسد الملك",
+      "سبايدرمان",
+      "تايتانيك"
+    ],
+    "correctIndex": 0,
+    "answer": "سيارات",
+    "explanation": "الإجابة: سيارات (Cars).",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 94
+  },
+  {
+    "category": "ترجم الإيموجي",
+    "difficulty": "متوسط",
+    "question": "ماذا يعني الإيموجي 🦈🌊؟",
+    "options": [
+      "الفك المفترس",
+      "الأسد الملك",
+      "سبايدرمان",
+      "تايتانيك"
+    ],
+    "correctIndex": 0,
+    "answer": "الفك المفترس",
+    "explanation": "الإجابة: الفك المفترس (Jaws).",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 95
+  },
+  {
+    "category": "ترجم الإيموجي",
+    "difficulty": "صعب",
+    "question": "ماذا يعني الإيموجي 🦸‍♂️🛡️🇺🇸؟",
+    "options": [
+      "كابتن أمريكا",
+      "الأسد الملك",
+      "سبايدرمان",
+      "تايتانيك"
+    ],
+    "correctIndex": 0,
+    "answer": "كابتن أمريكا",
+    "explanation": "الإجابة: كابتن أمريكا (Captain America).",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 96
+  },
+  {
+    "category": "ترجم الإيموجي",
+    "difficulty": "سهل",
+    "question": "ماذا يعني الإيموجي 🦸‍♂️🔨⚡؟",
+    "options": [
+      "ثور",
+      "الأسد الملك",
+      "سبايدرمان",
+      "تايتانيك"
+    ],
+    "correctIndex": 0,
+    "answer": "ثور",
+    "explanation": "الإجابة: ثور (Thor).",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 97
+  },
+  {
+    "category": "ترجم الإيموجي",
+    "difficulty": "متوسط",
+    "question": "ماذا يعني الإيموجي 🐜👨؟",
+    "options": [
+      "أنت مان",
+      "الأسد الملك",
+      "سبايدرمان",
+      "تايتانيك"
+    ],
+    "correctIndex": 0,
+    "answer": "أنت مان",
+    "explanation": "الإجابة: أنت مان (Ant-Man).",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 98
+  },
+  {
+    "category": "ترجم الإيموجي",
+    "difficulty": "صعب",
+    "question": "ماذا يعني الإيموجي 🐼🥋؟",
+    "options": [
+      "كونغ فو باندا",
+      "الأسد الملك",
+      "سبايدرمان",
+      "تايتانيك"
+    ],
+    "correctIndex": 0,
+    "answer": "كونغ فو باندا",
+    "explanation": "الإجابة: كونغ فو باندا (Kung Fu Panda).",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 99
+  },
+  {
+    "category": "ترجم الإيموجي",
+    "difficulty": "سهل",
+    "question": "ماذا يعني الإيموجي 👻🚫؟",
+    "options": [
+      "صائدو الأشباح",
+      "الأسد الملك",
+      "سبايدرمان",
+      "تايتانيك"
+    ],
+    "correctIndex": 0,
+    "answer": "صائدو الأشباح",
+    "explanation": "الإجابة: صائدو الأشباح (Ghostbusters).",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 100
+  },
+  {
+    "category": "ترجم الإيموجي",
+    "difficulty": "متوسط",
+    "question": "ماذا يعني الإيموجي 🕵️‍♂️🔎؟",
+    "options": [
+      "شرلوك هولمز",
+      "الأسد الملك",
+      "سبايدرمان",
+      "تايتانيك"
+    ],
+    "correctIndex": 0,
+    "answer": "شرلوك هولمز",
+    "explanation": "الإجابة: شرلوك هولمز (Sherlock Holmes).",
+    "source": "attachment-batch-20261208",
+    "sourceQuestionNumber": 101
+  }
+]
