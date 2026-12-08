@@ -1,0 +1,914 @@
+[
+  {
+    "category": "دين",
+    "difficulty": "سهل",
+    "question": "ما السورة التي سُمّيت باسم حشرة؟",
+    "options": [
+      "سورة النحل",
+      "سورة الفيل",
+      "سورة العنكبوت",
+      "سورة النمل"
+    ],
+    "correctIndex": 0,
+    "answer": "سورة النحل",
+    "explanation": "اسمها مأخوذ من النحل المذكور فيها.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 1
+  },
+  {
+    "category": "دين",
+    "difficulty": "متوسط",
+    "question": "ما السورة التي تُسمّى المنجية أو الواقية في بعض كتب الفضائل؟",
+    "options": [
+      "سورة الملك",
+      "سورة الكهف",
+      "سورة يس",
+      "سورة الواقعة"
+    ],
+    "correctIndex": 0,
+    "answer": "سورة الملك",
+    "explanation": "الإجابة الصحيحة: سورة الملك.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 2
+  },
+  {
+    "category": "دين",
+    "difficulty": "صعب",
+    "question": "ما السورة التي سُمّيت باسم أحد أركان الإسلام؟",
+    "options": [
+      "سورة الحج",
+      "سورة الصلاة",
+      "سورة الزكاة",
+      "سورة الصيام"
+    ],
+    "correctIndex": 0,
+    "answer": "سورة الحج",
+    "explanation": "الإجابة الصحيحة: سورة الحج.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 3
+  },
+  {
+    "category": "دين",
+    "difficulty": "سهل",
+    "question": "ما السورة التي سُمّيت باسم معدن؟",
+    "options": [
+      "سورة الحديد",
+      "سورة الذهب",
+      "سورة النحاس",
+      "سورة الفضة"
+    ],
+    "correctIndex": 0,
+    "answer": "سورة الحديد",
+    "explanation": "الإجابة الصحيحة: سورة الحديد.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 4
+  },
+  {
+    "category": "دين",
+    "difficulty": "متوسط",
+    "question": "ما السورة التي سُمّيت باسم وقت من أوقات اليوم؟",
+    "options": [
+      "سورة الفجر",
+      "سورة العصر",
+      "سورة الضحى",
+      "سورة الليل"
+    ],
+    "correctIndex": 0,
+    "answer": "سورة الفجر",
+    "explanation": "الفجر وقت من أوقات اليوم.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 5
+  },
+  {
+    "category": "دين",
+    "difficulty": "صعب",
+    "question": "ما السورة التي سُمّيت باسم جرم سماوي مضيء؟",
+    "options": [
+      "سورة النجم",
+      "سورة القمر",
+      "سورة الشمس",
+      "سورة البروج"
+    ],
+    "correctIndex": 0,
+    "answer": "سورة النجم",
+    "explanation": "الإجابة الصحيحة: سورة النجم.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 6
+  },
+  {
+    "category": "دين",
+    "difficulty": "سهل",
+    "question": "في أي سورة وردت قصة ابني آدم قابيل وهابيل؟",
+    "options": [
+      "سورة المائدة",
+      "سورة القصص",
+      "سورة يوسف",
+      "سورة النمل"
+    ],
+    "correctIndex": 0,
+    "answer": "سورة المائدة",
+    "explanation": "الإجابة الصحيحة: سورة المائدة.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 7
+  },
+  {
+    "category": "دين",
+    "difficulty": "متوسط",
+    "question": "في أي سورة وردت قصة قارون؟",
+    "options": [
+      "سورة القصص",
+      "سورة الكهف",
+      "سورة طه",
+      "سورة سبأ"
+    ],
+    "correctIndex": 0,
+    "answer": "سورة القصص",
+    "explanation": "الإجابة الصحيحة: سورة القصص.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 8
+  },
+  {
+    "category": "دين",
+    "difficulty": "صعب",
+    "question": "ما السورة التي تحدثت عن حادثة الإسراء؟",
+    "options": [
+      "سورة الإسراء",
+      "سورة النجم",
+      "سورة الفتح",
+      "سورة المعارج"
+    ],
+    "correctIndex": 0,
+    "answer": "سورة الإسراء",
+    "explanation": "الإجابة الصحيحة: سورة الإسراء.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 9
+  },
+  {
+    "category": "دين",
+    "difficulty": "سهل",
+    "question": "ما السورة التي ذُكر فيها انشقاق القمر؟",
+    "options": [
+      "سورة القمر",
+      "سورة النجم",
+      "سورة القيامة",
+      "سورة الانشقاق"
+    ],
+    "correctIndex": 0,
+    "answer": "سورة القمر",
+    "explanation": "الإجابة الصحيحة: سورة القمر.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 10
+  },
+  {
+    "category": "دين",
+    "difficulty": "متوسط",
+    "question": "ما السورة التي تبدأ بذكر قصة نبي الله زكريا؟",
+    "options": [
+      "سورة مريم",
+      "سورة آل عمران",
+      "سورة الأنبياء",
+      "سورة طه"
+    ],
+    "correctIndex": 0,
+    "answer": "سورة مريم",
+    "explanation": "الإجابة الصحيحة: سورة مريم.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 11
+  },
+  {
+    "category": "دين",
+    "difficulty": "صعب",
+    "question": "ما السورة التي تبدأ بالحمد لله وتُعرف بأم الكتاب؟",
+    "options": [
+      "سورة الفاتحة",
+      "سورة الأنعام",
+      "سورة الكهف",
+      "سورة سبأ"
+    ],
+    "correctIndex": 0,
+    "answer": "سورة الفاتحة",
+    "explanation": "الإجابة الصحيحة: سورة الفاتحة.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 12
+  },
+  {
+    "category": "دين",
+    "difficulty": "سهل",
+    "question": "ما السورة التي ورد اسم الله الأعلى في أولها؟",
+    "options": [
+      "سورة الأعلى",
+      "سورة الغاشية",
+      "سورة الشمس",
+      "سورة العلق"
+    ],
+    "correctIndex": 0,
+    "answer": "سورة الأعلى",
+    "explanation": "الإجابة الصحيحة: سورة الأعلى.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 13
+  },
+  {
+    "category": "دين",
+    "difficulty": "متوسط",
+    "question": "كم مرة تكررت البسملة في القرآن الكريم مع البسملة التي في سورة النمل؟",
+    "options": [
+      "114 مرة",
+      "113 مرة",
+      "115 مرة",
+      "100 مرة"
+    ],
+    "correctIndex": 0,
+    "answer": "114 مرة",
+    "explanation": "الإجابة الصحيحة: 114 مرة.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 14
+  },
+  {
+    "category": "دين",
+    "difficulty": "صعب",
+    "question": "في أي سورة وردت آية أوقات الصلوات من دلوك الشمس إلى غسق الليل؟",
+    "options": [
+      "سورة الإسراء",
+      "سورة البقرة",
+      "سورة هود",
+      "سورة النور"
+    ],
+    "correctIndex": 0,
+    "answer": "سورة الإسراء",
+    "explanation": "الإجابة الصحيحة: سورة الإسراء.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 15
+  },
+  {
+    "category": "دين",
+    "difficulty": "سهل",
+    "question": "ما السورة التي ذكرت قصة ملكة سبأ والنبي سليمان؟",
+    "options": [
+      "سورة النمل",
+      "سورة سبأ",
+      "سورة القصص",
+      "سورة مريم"
+    ],
+    "correctIndex": 0,
+    "answer": "سورة النمل",
+    "explanation": "الإجابة الصحيحة: سورة النمل.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 16
+  },
+  {
+    "category": "دين",
+    "difficulty": "متوسط",
+    "question": "كم سورة تبدأ بالحروف المقطعة الم؟",
+    "options": [
+      "6 سور",
+      "5 سور",
+      "7 سور",
+      "9 سور"
+    ],
+    "correctIndex": 0,
+    "answer": "6 سور",
+    "explanation": "الإجابة الصحيحة: 6 سور.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 17
+  },
+  {
+    "category": "دين",
+    "difficulty": "صعب",
+    "question": "من اشتهر بوضع نقط الإعراب والتشكيل في الكتابة العربية؟",
+    "options": [
+      "أبو الأسود الدؤلي",
+      "نصر بن عاصم",
+      "الخليل بن أحمد",
+      "زيد بن ثابت"
+    ],
+    "correctIndex": 0,
+    "answer": "أبو الأسود الدؤلي",
+    "explanation": "ينسب إلى أبي الأسود الدؤلي وضع نقط الإعراب، ثم تطورت أعمال ضبط المصحف على أيدي علماء آخرين.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 18
+  },
+  {
+    "category": "دين",
+    "difficulty": "سهل",
+    "question": "ما السورة التي يُسن قراءتها يوم الجمعة؟",
+    "options": [
+      "سورة الكهف",
+      "سورة الجمعة",
+      "سورة يس",
+      "سورة الملك"
+    ],
+    "correctIndex": 0,
+    "answer": "سورة الكهف",
+    "explanation": "الإجابة الصحيحة: سورة الكهف.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 19
+  },
+  {
+    "category": "دين",
+    "difficulty": "متوسط",
+    "question": "ما السورة التي ذُكر فيها الطور والكتاب المسطور؟",
+    "options": [
+      "سورة الطور",
+      "سورة القلم",
+      "سورة المدثر",
+      "سورة البروج"
+    ],
+    "correctIndex": 0,
+    "answer": "سورة الطور",
+    "explanation": "الإجابة الصحيحة: سورة الطور.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 20
+  },
+  {
+    "category": "دين",
+    "difficulty": "صعب",
+    "question": "ما السورة التي تبدأ بقول: ويل للمطففين؟",
+    "options": [
+      "سورة المطففين",
+      "سورة الهمزة",
+      "سورة الماعون",
+      "سورة التكاثر"
+    ],
+    "correctIndex": 0,
+    "answer": "سورة المطففين",
+    "explanation": "الإجابة الصحيحة: سورة المطففين.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 21
+  },
+  {
+    "category": "دين",
+    "difficulty": "سهل",
+    "question": "ما السورة التي تُعد من أوائل ما نزل في المدينة؟",
+    "options": [
+      "سورة البقرة",
+      "سورة العلق",
+      "سورة المدثر",
+      "سورة الفاتحة"
+    ],
+    "correctIndex": 0,
+    "answer": "سورة البقرة",
+    "explanation": "الإجابة الصحيحة: سورة البقرة.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 22
+  },
+  {
+    "category": "دين",
+    "difficulty": "متوسط",
+    "question": "كم كان عمر النبي ﷺ عند نزول الوحي أول مرة؟",
+    "options": [
+      "40 عاماً",
+      "35 عاماً",
+      "45 عاماً",
+      "63 عاماً"
+    ],
+    "correctIndex": 0,
+    "answer": "40 عاماً",
+    "explanation": "الإجابة الصحيحة: 40 عاماً.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 23
+  },
+  {
+    "category": "دين",
+    "difficulty": "صعب",
+    "question": "من النبي الذي ذُكر اسمه في القرآن مقروناً باسم أمه؟",
+    "options": [
+      "عيسى بن مريم",
+      "يحيى بن زكريا",
+      "يوسف بن يعقوب",
+      "إسماعيل بن إبراهيم"
+    ],
+    "correctIndex": 0,
+    "answer": "عيسى بن مريم",
+    "explanation": "الإجابة الصحيحة: عيسى بن مريم.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 24
+  },
+  {
+    "category": "دين",
+    "difficulty": "سهل",
+    "question": "من الصحابي الملقب بسيف الله المسلول؟",
+    "options": [
+      "خالد بن الوليد",
+      "علي بن أبي طالب",
+      "حمزة بن عبد المطلب",
+      "سعد بن أبي وقاص"
+    ],
+    "correctIndex": 0,
+    "answer": "خالد بن الوليد",
+    "explanation": "الإجابة الصحيحة: خالد بن الوليد.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 25
+  },
+  {
+    "category": "دين",
+    "difficulty": "متوسط",
+    "question": "من أول مؤذن في الإسلام؟",
+    "options": [
+      "بلال بن رباح",
+      "عبد الله بن أم مكتوم",
+      "أبو محذورة",
+      "سعد بن معاذ"
+    ],
+    "correctIndex": 0,
+    "answer": "بلال بن رباح",
+    "explanation": "الإجابة الصحيحة: بلال بن رباح.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 26
+  },
+  {
+    "category": "دين",
+    "difficulty": "صعب",
+    "question": "من الصحابي الذي اشتهر بكتابة الوحي؟",
+    "options": [
+      "زيد بن ثابت",
+      "معاوية بن أبي سفيان",
+      "أبي بن كعب",
+      "عبد الله بن مسعود"
+    ],
+    "correctIndex": 0,
+    "answer": "زيد بن ثابت",
+    "explanation": "الإجابة الصحيحة: زيد بن ثابت.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 27
+  },
+  {
+    "category": "دين",
+    "difficulty": "سهل",
+    "question": "من الصحابي الملقب بذي النورين؟",
+    "options": [
+      "عثمان بن عفان",
+      "عمر بن الخطاب",
+      "علي بن أبي طالب",
+      "طلحة بن عبيد الله"
+    ],
+    "correctIndex": 0,
+    "answer": "عثمان بن عفان",
+    "explanation": "الإجابة الصحيحة: عثمان بن عفان.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 28
+  },
+  {
+    "category": "دين",
+    "difficulty": "متوسط",
+    "question": "من الصحابي الذي كانت الملائكة تستحي منه؟",
+    "options": [
+      "عثمان بن عفان",
+      "أبو بكر الصديق",
+      "عمر بن الخطاب",
+      "الزبير بن العوام"
+    ],
+    "correctIndex": 0,
+    "answer": "عثمان بن عفان",
+    "explanation": "الإجابة الصحيحة: عثمان بن عفان.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 29
+  },
+  {
+    "category": "دين",
+    "difficulty": "صعب",
+    "question": "من أول شهيدة في الإسلام؟",
+    "options": [
+      "سمية بنت خياط",
+      "نسيبة بنت كعب",
+      "رفيدة الأسلمية",
+      "أسماء بنت أبي بكر"
+    ],
+    "correctIndex": 0,
+    "answer": "سمية بنت خياط",
+    "explanation": "الإجابة الصحيحة: سمية بنت خياط.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 30
+  },
+  {
+    "category": "دين",
+    "difficulty": "سهل",
+    "question": "من الصحابي الذي نزل النبي ﷺ ضيفاً في بيته عند الهجرة إلى المدينة؟",
+    "options": [
+      "أبو أيوب الأنصاري",
+      "سعد بن معاذ",
+      "أبو الدرداء",
+      "عبد الرحمن بن عوف"
+    ],
+    "correctIndex": 0,
+    "answer": "أبو أيوب الأنصاري",
+    "explanation": "الإجابة الصحيحة: أبو أيوب الأنصاري.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 31
+  },
+  {
+    "category": "دين",
+    "difficulty": "متوسط",
+    "question": "من الملك الموكل بالنفخ في الصور؟",
+    "options": [
+      "إسرافيل",
+      "جبريل",
+      "ميكائيل",
+      "ملك الموت"
+    ],
+    "correctIndex": 0,
+    "answer": "إسرافيل",
+    "explanation": "الإجابة الصحيحة: إسرافيل.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 32
+  },
+  {
+    "category": "دين",
+    "difficulty": "صعب",
+    "question": "أين تكون أرواح الشهداء بحسب الحديث الصحيح؟",
+    "options": [
+      "في حواصل طير خضر تسرح في الجنة",
+      "في قبورهم فقط",
+      "في السماء السابعة",
+      "عند جبل عرفات"
+    ],
+    "correctIndex": 0,
+    "answer": "في حواصل طير خضر تسرح في الجنة",
+    "explanation": "الإجابة الصحيحة: في حواصل طير خضر تسرح في الجنة.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 33
+  },
+  {
+    "category": "دين",
+    "difficulty": "سهل",
+    "question": "ما المعركة التي سميت بيوم الفرقان؟",
+    "options": [
+      "غزوة بدر",
+      "غزوة أحد",
+      "غزوة الخندق",
+      "غزوة حنين"
+    ],
+    "correctIndex": 0,
+    "answer": "غزوة بدر",
+    "explanation": "الإجابة الصحيحة: غزوة بدر.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 34
+  },
+  {
+    "category": "دين",
+    "difficulty": "متوسط",
+    "question": "من رفع قواعد الكعبة المشرفة؟",
+    "options": [
+      "إبراهيم وإسماعيل عليهما السلام",
+      "آدم ونوح عليهما السلام",
+      "موسى وهارون عليهما السلام",
+      "داود وسليمان عليهما السلام"
+    ],
+    "correctIndex": 0,
+    "answer": "إبراهيم وإسماعيل عليهما السلام",
+    "explanation": "ذكر القرآن رفع إبراهيم وإسماعيل عليهما السلام قواعد البيت.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 35
+  },
+  {
+    "category": "دين",
+    "difficulty": "صعب",
+    "question": "في أي عمر توفي جد النبي ﷺ عبد المطلب؟",
+    "options": [
+      "الثامنة من عمر النبي ﷺ",
+      "السادسة من عمر النبي ﷺ",
+      "العاشرة من عمر النبي ﷺ",
+      "الثانية عشرة من عمر النبي ﷺ"
+    ],
+    "correctIndex": 0,
+    "answer": "الثامنة من عمر النبي ﷺ",
+    "explanation": "الإجابة الصحيحة: الثامنة من عمر النبي ﷺ.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 36
+  },
+  {
+    "category": "دين",
+    "difficulty": "سهل",
+    "question": "إلى أي مدينة خرج النبي ﷺ يدعو أهلها وطُرد منها؟",
+    "options": [
+      "الطائف",
+      "يثرب",
+      "خيبر",
+      "نجران"
+    ],
+    "correctIndex": 0,
+    "answer": "الطائف",
+    "explanation": "الإجابة الصحيحة: الطائف.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 37
+  },
+  {
+    "category": "دين",
+    "difficulty": "متوسط",
+    "question": "ما اسم الدابة التي أُسري بالنبي ﷺ عليها؟",
+    "options": [
+      "البراق",
+      "القصواء",
+      "العضباء",
+      "دلدل"
+    ],
+    "correctIndex": 0,
+    "answer": "البراق",
+    "explanation": "الإجابة الصحيحة: البراق.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 38
+  },
+  {
+    "category": "دين",
+    "difficulty": "صعب",
+    "question": "من الدليل الذي استأجره النبي ﷺ وأبو بكر في الهجرة؟",
+    "options": [
+      "عبد الله بن أريقط",
+      "عبد الله بن رواحة",
+      "عامر بن فهيرة",
+      "سراقة بن مالك"
+    ],
+    "correctIndex": 0,
+    "answer": "عبد الله بن أريقط",
+    "explanation": "الإجابة الصحيحة: عبد الله بن أريقط.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 39
+  },
+  {
+    "category": "دين",
+    "difficulty": "سهل",
+    "question": "كم سنة استمرت الدعوة في مكة قبل الهجرة؟",
+    "options": [
+      "13 سنة",
+      "10 سنوات",
+      "15 سنة",
+      "20 سنة"
+    ],
+    "correctIndex": 0,
+    "answer": "13 سنة",
+    "explanation": "الإجابة الصحيحة: 13 سنة.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 40
+  },
+  {
+    "category": "دين",
+    "difficulty": "متوسط",
+    "question": "كم سنة قضاها النبي ﷺ في المدينة المنورة؟",
+    "options": [
+      "10 سنوات",
+      "8 سنوات",
+      "12 سنة",
+      "13 سنة"
+    ],
+    "correctIndex": 0,
+    "answer": "10 سنوات",
+    "explanation": "الإجابة الصحيحة: 10 سنوات.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 41
+  },
+  {
+    "category": "دين",
+    "difficulty": "صعب",
+    "question": "من أول سفير في الإسلام؟",
+    "options": [
+      "مصعب بن عمير",
+      "جعفر بن أبي طالب",
+      "معاذ بن جبل",
+      "دحية الكلبي"
+    ],
+    "correctIndex": 0,
+    "answer": "مصعب بن عمير",
+    "explanation": "الإجابة الصحيحة: مصعب بن عمير.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 42
+  },
+  {
+    "category": "دين",
+    "difficulty": "سهل",
+    "question": "ما اسم الوثيقة التي نظمت العلاقة بين سكان المدينة؟",
+    "options": [
+      "صحيفة المدينة",
+      "صلح الحديبية",
+      "كتاب المقاطعة",
+      "عهد نجران"
+    ],
+    "correctIndex": 0,
+    "answer": "صحيفة المدينة",
+    "explanation": "الإجابة الصحيحة: صحيفة المدينة.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 43
+  },
+  {
+    "category": "دين",
+    "difficulty": "متوسط",
+    "question": "ما الغزوة التي قادها النبي ﷺ نحو الروم ولم يقع فيها قتال؟",
+    "options": [
+      "غزوة تبوك",
+      "غزوة مؤتة",
+      "غزوة حنين",
+      "غزوة خيبر"
+    ],
+    "correctIndex": 0,
+    "answer": "غزوة تبوك",
+    "explanation": "الإجابة الصحيحة: غزوة تبوك.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 44
+  },
+  {
+    "category": "دين",
+    "difficulty": "صعب",
+    "question": "في أي عام هجري كان فتح مكة؟",
+    "options": [
+      "8 هـ",
+      "6 هـ",
+      "9 هـ",
+      "10 هـ"
+    ],
+    "correctIndex": 0,
+    "answer": "8 هـ",
+    "explanation": "الإجابة الصحيحة: 8 هـ.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 45
+  },
+  {
+    "category": "دين",
+    "difficulty": "سهل",
+    "question": "من الصحابي الذي أُرسل برسالة إلى هرقل ملك الروم؟",
+    "options": [
+      "دحية الكلبي",
+      "عبد الله بن حذافة",
+      "حاطب بن أبي بلتعة",
+      "عمرو بن أمية الضمري"
+    ],
+    "correctIndex": 0,
+    "answer": "دحية الكلبي",
+    "explanation": "الإجابة الصحيحة: دحية الكلبي.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 46
+  },
+  {
+    "category": "دين",
+    "difficulty": "متوسط",
+    "question": "ما الغزوة التي وقعت بعد فتح مكة بين المسلمين وهوازن؟",
+    "options": [
+      "غزوة حنين",
+      "غزوة الطائف",
+      "غزوة تبوك",
+      "غزوة مؤتة"
+    ],
+    "correctIndex": 0,
+    "answer": "غزوة حنين",
+    "explanation": "الإجابة الصحيحة: غزوة حنين.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 47
+  },
+  {
+    "category": "دين",
+    "difficulty": "صعب",
+    "question": "من الصحابي الذي قتل مرحباً في خيبر؟",
+    "options": [
+      "علي بن أبي طالب",
+      "خالد بن الوليد",
+      "الزبير بن العوام",
+      "سعد بن أبي وقاص"
+    ],
+    "correctIndex": 0,
+    "answer": "علي بن أبي طالب",
+    "explanation": "الإجابة الصحيحة: علي بن أبي طالب.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 48
+  },
+  {
+    "category": "دين",
+    "difficulty": "سهل",
+    "question": "ما المعركة التي انتصر فيها المسلمون بقيادة خالد بن الوليد بعد وفاة النبي ﷺ؟",
+    "options": [
+      "معركة اليمامة",
+      "معركة القادسية",
+      "معركة أجنادين",
+      "معركة نهاوند"
+    ],
+    "correctIndex": 0,
+    "answer": "معركة اليمامة",
+    "explanation": "الإجابة الصحيحة: معركة اليمامة.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 49
+  },
+  {
+    "category": "دين",
+    "difficulty": "متوسط",
+    "question": "في أي واقعة نزلت آية: اليوم أكملت لكم دينكم؟",
+    "options": [
+      "حجة الوداع في عرفة",
+      "غزوة بدر",
+      "فتح مكة",
+      "غزوة تبوك"
+    ],
+    "correctIndex": 0,
+    "answer": "حجة الوداع في عرفة",
+    "explanation": "الإجابة الصحيحة: حجة الوداع في عرفة.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 50
+  },
+  {
+    "category": "دين",
+    "difficulty": "صعب",
+    "question": "ما اسم أول أبناء النبي ﷺ من الذكور؟",
+    "options": [
+      "القاسم",
+      "عبد الله",
+      "إبراهيم",
+      "الطيب"
+    ],
+    "correctIndex": 0,
+    "answer": "القاسم",
+    "explanation": "الإجابة الصحيحة: القاسم.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 51
+  },
+  {
+    "category": "دين",
+    "difficulty": "سهل",
+    "question": "من أصغر أبناء النبي ﷺ؟",
+    "options": [
+      "إبراهيم",
+      "القاسم",
+      "عبد الله",
+      "الطيب"
+    ],
+    "correctIndex": 0,
+    "answer": "إبراهيم",
+    "explanation": "الإجابة الصحيحة: إبراهيم.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 52
+  },
+  {
+    "category": "دين",
+    "difficulty": "متوسط",
+    "question": "من آخر زوجات النبي ﷺ وفاة؟",
+    "options": [
+      "أم سلمة",
+      "عائشة",
+      "حفصة",
+      "ميمونة"
+    ],
+    "correctIndex": 0,
+    "answer": "أم سلمة",
+    "explanation": "الإجابة الصحيحة: أم سلمة.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 53
+  },
+  {
+    "category": "دين",
+    "difficulty": "صعب",
+    "question": "من شاعر الرسول ﷺ الذي كان يدافع عنه بشعره؟",
+    "options": [
+      "حسان بن ثابت",
+      "كعب بن زهير",
+      "عبد الله بن رواحة",
+      "الخنساء"
+    ],
+    "correctIndex": 0,
+    "answer": "حسان بن ثابت",
+    "explanation": "الإجابة الصحيحة: حسان بن ثابت.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 54
+  },
+  {
+    "category": "دين",
+    "difficulty": "سهل",
+    "question": "كم كان عمر النبي ﷺ عند وفاته؟",
+    "options": [
+      "63 عاماً",
+      "60 عاماً",
+      "65 عاماً",
+      "70 عاماً"
+    ],
+    "correctIndex": 0,
+    "answer": "63 عاماً",
+    "explanation": "الإجابة الصحيحة: 63 عاماً.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 55
+  },
+  {
+    "category": "دين",
+    "difficulty": "متوسط",
+    "question": "في أي يوم توفي النبي ﷺ؟",
+    "options": [
+      "يوم الاثنين",
+      "يوم الجمعة",
+      "يوم السبت",
+      "يوم عرفة"
+    ],
+    "correctIndex": 0,
+    "answer": "يوم الاثنين",
+    "explanation": "الإجابة الصحيحة: يوم الاثنين.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 56
+  },
+  {
+    "category": "دين",
+    "difficulty": "صعب",
+    "question": "من الصحابي الذي صلى بالمسلمين في مرض النبي ﷺ الأخير؟",
+    "options": [
+      "أبو بكر الصديق",
+      "عمر بن الخطاب",
+      "عثمان بن عفان",
+      "علي بن أبي طالب"
+    ],
+    "correctIndex": 0,
+    "answer": "أبو بكر الصديق",
+    "explanation": "الإجابة الصحيحة: أبو بكر الصديق.",
+    "source": "attachment-religion-20261208",
+    "sourceQuestionNumber": 57
+  }
+]

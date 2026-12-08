@@ -1,0 +1,802 @@
+[
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "سهل",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: القاهرة، الرياض، أبوظبي، دبي",
+    "options": [
+      "القاهرة",
+      "الرياض",
+      "أبوظبي",
+      "دبي"
+    ],
+    "correctIndex": 3,
+    "answer": "دبي",
+    "explanation": "لأنها ليست عاصمة، والباقي عواصم دول.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 1
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "متوسط",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: مصر، السعودية، المغرب، فرنسا",
+    "options": [
+      "مصر",
+      "السعودية",
+      "المغرب",
+      "فرنسا"
+    ],
+    "correctIndex": 3,
+    "answer": "فرنسا",
+    "explanation": "لأنها دولة أوروبية وليست عربية.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 2
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "صعب",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: نهر النيل، نهر الأمازون، جبل إيفرست، نهر المسيسيبي",
+    "options": [
+      "نهر النيل",
+      "نهر الأمازون",
+      "جبل إيفرست",
+      "نهر المسيسيبي"
+    ],
+    "correctIndex": 2,
+    "answer": "جبل إيفرست",
+    "explanation": "لأنه جبل، والباقي أنهار.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 3
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "سهل",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: المحيط الهادئ، المحيط الأطلسي، البحر الأحمر، المحيط الهندي",
+    "options": [
+      "المحيط الهادئ",
+      "المحيط الأطلسي",
+      "البحر الأحمر",
+      "المحيط الهندي"
+    ],
+    "correctIndex": 2,
+    "answer": "البحر الأحمر",
+    "explanation": "لأنه بحر، والباقي محيطات.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 4
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "متوسط",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: آسيا، أوروبا، أفريقيا، البرازيل",
+    "options": [
+      "آسيا",
+      "أوروبا",
+      "أفريقيا",
+      "البرازيل"
+    ],
+    "correctIndex": 3,
+    "answer": "البرازيل",
+    "explanation": "لأنها دولة، والباقي قارات.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 5
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "صعب",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: الرياض، جدة، الدمام، مكة المكرمة",
+    "options": [
+      "الرياض",
+      "جدة",
+      "الدمام",
+      "مكة المكرمة"
+    ],
+    "correctIndex": 0,
+    "answer": "الرياض",
+    "explanation": "لأنها العاصمة، والباقي مدن سعودية.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 6
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "سهل",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: طوكيو، بكين، سيول، شنغهاي",
+    "options": [
+      "طوكيو",
+      "بكين",
+      "سيول",
+      "شنغهاي"
+    ],
+    "correctIndex": 3,
+    "answer": "شنغهاي",
+    "explanation": "لأنها ليست عاصمة، والباقي عواصم دول آسيوية.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 7
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "متوسط",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: برج إيفل، سور الصين العظيم، الأهرامات، نهر النيل",
+    "options": [
+      "برج إيفل",
+      "سور الصين العظيم",
+      "الأهرامات",
+      "نهر النيل"
+    ],
+    "correctIndex": 3,
+    "answer": "نهر النيل",
+    "explanation": "لأنه معلم طبيعي، والباقي من صنع الإنسان.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 8
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "صعب",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: دولة قطر، دولة الكويت، دولة البحرين، سلطنة عمان",
+    "options": [
+      "دولة قطر",
+      "دولة الكويت",
+      "دولة البحرين",
+      "سلطنة عمان"
+    ],
+    "correctIndex": 3,
+    "answer": "سلطنة عمان",
+    "explanation": "لأنها سلطنة، والباقي تبدأ بكلمة دولة.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 9
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "سهل",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: باريس، لندن، روما، نيويورك",
+    "options": [
+      "باريس",
+      "لندن",
+      "روما",
+      "نيويورك"
+    ],
+    "correctIndex": 3,
+    "answer": "نيويورك",
+    "explanation": "لأنها ليست عاصمة، والباقي عواصم أوروبية.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 10
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "متوسط",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: جبريل، ميكائيل، إسرافيل، أبو بكر",
+    "options": [
+      "جبريل",
+      "ميكائيل",
+      "إسرافيل",
+      "أبو بكر"
+    ],
+    "correctIndex": 3,
+    "answer": "أبو بكر",
+    "explanation": "لأنه صحابي بشر، والباقي ملائكة.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 11
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "صعب",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: التوراة، الإنجيل، الزبور، الحديث",
+    "options": [
+      "التوراة",
+      "الإنجيل",
+      "الزبور",
+      "الحديث"
+    ],
+    "correctIndex": 3,
+    "answer": "الحديث",
+    "explanation": "لأنه ليس كتاباً سماوياً، والباقي كتب أنزلها الله.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 12
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "سهل",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: سورة البقرة، سورة آل عمران، سورة العنكبوت، سورة الكهف",
+    "options": [
+      "سورة البقرة",
+      "سورة آل عمران",
+      "سورة العنكبوت",
+      "سورة الكهف"
+    ],
+    "correctIndex": 3,
+    "answer": "سورة الكهف",
+    "explanation": "لأنها لا تبدأ بـ الم، والباقي يبدأ بها.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 13
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "متوسط",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: غزوة بدر، غزوة أُحد، غزوة الخندق، صلح الحديبية",
+    "options": [
+      "غزوة بدر",
+      "غزوة أُحد",
+      "غزوة الخندق",
+      "صلح الحديبية"
+    ],
+    "correctIndex": 3,
+    "answer": "صلح الحديبية",
+    "explanation": "لأنه صلح ومعاهدة، والباقي غزوات.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 14
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "صعب",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: الصلاة، الزكاة، الصيام، الأذان",
+    "options": [
+      "الصلاة",
+      "الزكاة",
+      "الصيام",
+      "الأذان"
+    ],
+    "correctIndex": 3,
+    "answer": "الأذان",
+    "explanation": "لأنه ليس ركناً من أركان الإسلام، والباقي من أركانه.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 15
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "سهل",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: موسى، عيسى، داود، سليمان",
+    "options": [
+      "موسى",
+      "عيسى",
+      "داود",
+      "سليمان"
+    ],
+    "correctIndex": 1,
+    "answer": "عيسى",
+    "explanation": "لأنه وُلد بلا أب، والباقي لهم آباء.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 16
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "متوسط",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: إبراهيم، إسماعيل، إسحاق، يعقوب",
+    "options": [
+      "إبراهيم",
+      "إسماعيل",
+      "إسحاق",
+      "يعقوب"
+    ],
+    "correctIndex": 0,
+    "answer": "إبراهيم",
+    "explanation": "لأنه الأب، والباقي أبناء أو أحفاد.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 17
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "صعب",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: عمر بن الخطاب، عثمان بن عفان، علي بن أبي طالب، خالد بن الوليد",
+    "options": [
+      "عمر بن الخطاب",
+      "عثمان بن عفان",
+      "علي بن أبي طالب",
+      "خالد بن الوليد"
+    ],
+    "correctIndex": 3,
+    "answer": "خالد بن الوليد",
+    "explanation": "لأنه ليس من الخلفاء الراشدين، والباقي خلفاء.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 18
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "سهل",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: سورة الفاتحة، سورة الناس، سورة الفلق، سورة الإخلاص",
+    "options": [
+      "سورة الفاتحة",
+      "سورة الناس",
+      "سورة الفلق",
+      "سورة الإخلاص"
+    ],
+    "correctIndex": 0,
+    "answer": "سورة الفاتحة",
+    "explanation": "لأنها تُقرأ في كل ركعة، والباقي سور قصار.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 19
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "متوسط",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: يوم عرفة، يوم النحر، يوم الجمعة، يوم عاشوراء",
+    "options": [
+      "يوم عرفة",
+      "يوم النحر",
+      "يوم الجمعة",
+      "يوم عاشوراء"
+    ],
+    "correctIndex": 2,
+    "answer": "يوم الجمعة",
+    "explanation": "لأنه يوم أسبوعي، والباقي مناسبات دينية محددة.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 20
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "صعب",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: الأسد، النمر، الذئب، النسر",
+    "options": [
+      "الأسد",
+      "النمر",
+      "الذئب",
+      "النسر"
+    ],
+    "correctIndex": 3,
+    "answer": "النسر",
+    "explanation": "لأنه طائر، والباقي ثدييات مفترسة.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 21
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "سهل",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: الحوت، الدلفين، القرش، الفقمة",
+    "options": [
+      "الحوت",
+      "الدلفين",
+      "القرش",
+      "الفقمة"
+    ],
+    "correctIndex": 2,
+    "answer": "القرش",
+    "explanation": "لأنه سمكة، والباقي ثدييات بحرية.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 22
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "متوسط",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: عطارد، الزهرة، القمر، المريخ",
+    "options": [
+      "عطارد",
+      "الزهرة",
+      "القمر",
+      "المريخ"
+    ],
+    "correctIndex": 2,
+    "answer": "القمر",
+    "explanation": "لأنه تابع وليس كوكباً، والباقي كواكب.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 23
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "صعب",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: القلب، الرئة، الكبد، العين",
+    "options": [
+      "القلب",
+      "الرئة",
+      "الكبد",
+      "العين"
+    ],
+    "correctIndex": 3,
+    "answer": "العين",
+    "explanation": "لأنها عضو خارجي، والباقي أعضاء داخلية.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 24
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "سهل",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: الذهب، الفضة، الحديد، الماء",
+    "options": [
+      "الذهب",
+      "الفضة",
+      "الحديد",
+      "الماء"
+    ],
+    "correctIndex": 3,
+    "answer": "الماء",
+    "explanation": "لأنه مركب، والباقي عناصر كيميائية.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 25
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "متوسط",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: الزئبق، الحديد، النحاس، الذهب",
+    "options": [
+      "الزئبق",
+      "الحديد",
+      "النحاس",
+      "الذهب"
+    ],
+    "correctIndex": 0,
+    "answer": "الزئبق",
+    "explanation": "لأنه سائل في درجة حرارة الغرفة، والباقي صلب.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 26
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "صعب",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: بقرة، خروف، ماعز، دجاجة",
+    "options": [
+      "بقرة",
+      "خروف",
+      "ماعز",
+      "دجاجة"
+    ],
+    "correctIndex": 3,
+    "answer": "دجاجة",
+    "explanation": "لأنها طائر، والباقي ثدييات.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 27
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "سهل",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: ثعبان، تمساح، سحلية، عقرب",
+    "options": [
+      "ثعبان",
+      "تمساح",
+      "سحلية",
+      "عقرب"
+    ],
+    "correctIndex": 3,
+    "answer": "عقرب",
+    "explanation": "لأنه من العنكبوتيات وليس من الزواحف.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 28
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "متوسط",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: الربيع، الصيف، يناير، الخريف",
+    "options": [
+      "الربيع",
+      "الصيف",
+      "يناير",
+      "الخريف"
+    ],
+    "correctIndex": 2,
+    "answer": "يناير",
+    "explanation": "لأنه شهر، والباقي فصول.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 29
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "صعب",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: الشمس، القمر، النجوم، الأرض",
+    "options": [
+      "الشمس",
+      "القمر",
+      "النجوم",
+      "الأرض"
+    ],
+    "correctIndex": 3,
+    "answer": "الأرض",
+    "explanation": "لأنها كوكب، والباقي أجرام سماوية من أنواع أخرى.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 30
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "سهل",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: ميسي، رونالدو، نيمار، مايكل جوردان",
+    "options": [
+      "ميسي",
+      "رونالدو",
+      "نيمار",
+      "مايكل جوردان"
+    ],
+    "correctIndex": 3,
+    "answer": "مايكل جوردان",
+    "explanation": "لأنه لاعب كرة سلة، والباقي لاعبو كرة قدم.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 31
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "متوسط",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: التنس، كرة القدم، كرة السلة، كرة اليد",
+    "options": [
+      "التنس",
+      "كرة القدم",
+      "كرة السلة",
+      "كرة اليد"
+    ],
+    "correctIndex": 0,
+    "answer": "التنس",
+    "explanation": "لأنه يُلعب بمضرب، والباقي ألعاب جماعية بالكرة.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 32
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "صعب",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: الأولمبياد، كأس العالم، دوري أبطال أوروبا، السوبر بول",
+    "options": [
+      "الأولمبياد",
+      "كأس العالم",
+      "دوري أبطال أوروبا",
+      "السوبر بول"
+    ],
+    "correctIndex": 0,
+    "answer": "الأولمبياد",
+    "explanation": "لأنه حدث متعدد الرياضات، والباقي بطولات لرياضة واحدة.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 33
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "سهل",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: حارس مرمى، مدافع، مهاجم، حكم",
+    "options": [
+      "حارس مرمى",
+      "مدافع",
+      "مهاجم",
+      "حكم"
+    ],
+    "correctIndex": 3,
+    "answer": "حكم",
+    "explanation": "لأنه ليس لاعباً، والباقي مراكز لاعبين.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 34
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "متوسط",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: ملعب، كرة، شبكة، مضرب",
+    "options": [
+      "ملعب",
+      "كرة",
+      "شبكة",
+      "مضرب"
+    ],
+    "correctIndex": 3,
+    "answer": "مضرب",
+    "explanation": "لأنه يُستخدم في التنس، والباقي عناصر شائعة في كرة القدم.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 35
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "صعب",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: ذهبية، فضية، برونزية، خشبية",
+    "options": [
+      "ذهبية",
+      "فضية",
+      "برونزية",
+      "خشبية"
+    ],
+    "correctIndex": 3,
+    "answer": "خشبية",
+    "explanation": "لأنها ليست ميدالية أولمبية، والباقي ميداليات.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 36
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "سهل",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: سباحة، جري، ركوب دراجات، كرة قدم",
+    "options": [
+      "سباحة",
+      "جري",
+      "ركوب دراجات",
+      "كرة قدم"
+    ],
+    "correctIndex": 3,
+    "answer": "كرة قدم",
+    "explanation": "لأنها لعبة جماعية، والباقي رياضات فردية.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 37
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "متوسط",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: ريال مدريد، برشلونة، ليفربول، لوس أنجلوس ليكرز",
+    "options": [
+      "ريال مدريد",
+      "برشلونة",
+      "ليفربول",
+      "لوس أنجلوس ليكرز"
+    ],
+    "correctIndex": 3,
+    "answer": "لوس أنجلوس ليكرز",
+    "explanation": "لأنه فريق كرة سلة، والباقي أندية كرة قدم.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 38
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "صعب",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: آيفون، سامسونج، هواوي، مايكروسوفت",
+    "options": [
+      "آيفون",
+      "سامسونج",
+      "هواوي",
+      "مايكروسوفت"
+    ],
+    "correctIndex": 3,
+    "answer": "مايكروسوفت",
+    "explanation": "لأنها شركة برمجيات، والباقي علامات هواتف.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 39
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "سهل",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: ماوس، كيبورد، شاشة، طابعة",
+    "options": [
+      "ماوس",
+      "كيبورد",
+      "شاشة",
+      "طابعة"
+    ],
+    "correctIndex": 3,
+    "answer": "طابعة",
+    "explanation": "لأنها جهاز إخراج، والباقي أدوات إدخال أو عرض.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 40
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "متوسط",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: دولار، يورو، جنيه، متر",
+    "options": [
+      "دولار",
+      "يورو",
+      "جنيه",
+      "متر"
+    ],
+    "correctIndex": 3,
+    "answer": "متر",
+    "explanation": "لأنه وحدة قياس، والباقي عملات.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 41
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "صعب",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: سيارة، طائرة، قارب، دراجة",
+    "options": [
+      "سيارة",
+      "طائرة",
+      "قارب",
+      "دراجة"
+    ],
+    "correctIndex": 1,
+    "answer": "طائرة",
+    "explanation": "لأنها تطير، والباقي يتحرك على الأرض أو الماء.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 42
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "سهل",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: مفتاح، قفل، باب، نافذة",
+    "options": [
+      "مفتاح",
+      "قفل",
+      "باب",
+      "نافذة"
+    ],
+    "correctIndex": 0,
+    "answer": "مفتاح",
+    "explanation": "لأنه أداة فتح، والباقي أشياء تُفتح أو تُغلق.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 43
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "متوسط",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: قلم، ممحاة، مسطرة، ورقة",
+    "options": [
+      "قلم",
+      "ممحاة",
+      "مسطرة",
+      "ورقة"
+    ],
+    "correctIndex": 3,
+    "answer": "ورقة",
+    "explanation": "لأنها سطح للكتابة، والباقي أدوات.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 44
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "صعب",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: أحمر، أزرق، أخضر، دائرة",
+    "options": [
+      "أحمر",
+      "أزرق",
+      "أخضر",
+      "دائرة"
+    ],
+    "correctIndex": 3,
+    "answer": "دائرة",
+    "explanation": "لأنها شكل هندسي، والباقي ألوان.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 45
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "سهل",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: اسم، فعل، حرف، جملة",
+    "options": [
+      "اسم",
+      "فعل",
+      "حرف",
+      "جملة"
+    ],
+    "correctIndex": 3,
+    "answer": "جملة",
+    "explanation": "لأنها تركيب لغوي، والباقي أنواع كلمات.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 46
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "متوسط",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: تفاح، موز، برتقال، طماطم",
+    "options": [
+      "تفاح",
+      "موز",
+      "برتقال",
+      "طماطم"
+    ],
+    "correctIndex": 3,
+    "answer": "طماطم",
+    "explanation": "لأنها تُعد من الخضروات في الاستعمال الشائع، والباقي فواكه.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 47
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "صعب",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: شاي، قهوة، عصير، ماء",
+    "options": [
+      "شاي",
+      "قهوة",
+      "عصير",
+      "ماء"
+    ],
+    "correctIndex": 3,
+    "answer": "ماء",
+    "explanation": "لأنه طبيعي، والباقي مشروبات محضرة.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 48
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "سهل",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: شوكولاتة، عسل، سكر، خبز",
+    "options": [
+      "شوكولاتة",
+      "عسل",
+      "سكر",
+      "خبز"
+    ],
+    "correctIndex": 3,
+    "answer": "خبز",
+    "explanation": "لأنه طعام أساسي غير حلو، والباقي أطعمة حلوة.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 49
+  },
+  {
+    "category": "ما الغريب؟",
+    "difficulty": "متوسط",
+    "question": "ما الغريب؟ اختر الكلمة المختلفة من: قميص، بنطال، حذاء، نظارة",
+    "options": [
+      "قميص",
+      "بنطال",
+      "حذاء",
+      "نظارة"
+    ],
+    "correctIndex": 3,
+    "answer": "نظارة",
+    "explanation": "لأنها إكسسوار، والباقي ملابس أو أحذية.",
+    "source": "attachment-odd-one-out-20261208",
+    "sourceQuestionNumber": 50
+  }
+]

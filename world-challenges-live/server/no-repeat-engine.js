@@ -129,6 +129,9 @@ const CATEGORY_ALIASES = {
   "صحابه": "دين",
   "انبياء": "دين",
 
+  "ما الغريب": "ما الغريب؟",
+  "الغريب": "ما الغريب؟",
+
   "الغاز": "ألغاز",
   "لغز": "ألغاز",
   "احجيات": "ألغاز",
@@ -523,7 +526,12 @@ function pickBalanced(items, count) {
     }
   }
 
-  const categories = shuffle(Array.from(groups.keys()));
+  const priorityCategories = ["دين", "ما الغريب؟"];
+  const availablePriority = priorityCategories.filter((category) => groups.has(category));
+  const remainingCategories = shuffle(
+    Array.from(groups.keys()).filter((category) => !priorityCategories.includes(category))
+  );
+  const categories = availablePriority.concat(remainingCategories);
   const difficulties = ["سهل", "متوسط", "صعب"];
   const selected = [];
   const used = new Set();
