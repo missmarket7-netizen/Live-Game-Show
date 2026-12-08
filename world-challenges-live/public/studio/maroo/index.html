@@ -56,11 +56,27 @@
           <h2>٣. مزامنة الفم الاختيارية</h2>
           <button id="startMic" class="secondary" type="button" disabled>السماح بالميكروفون</button>
           <p id="micStatus" class="status-line" role="status" aria-live="polite">الميكروفون متوقف. إذنه منفصل واختياري.</p>
-          <p class="note">محاكاة لحركة الفم بحسب مستوى amplitude الصوتي فقط؛ ليست تعرفًا على phonemes أو الكلام.</p>
+          <p id="audioLevel" class="status-line">الصوت: 0% · RMS 0.000</p>
+          <p class="note">محاكاة لحركة الفم بقياس RMS وPeak محليًا وتحويلهما إلى فتح فم amplitude فقط؛ ليست تعرفًا على phonemes أو الكلام.</p>
+        </section>
+
+        <section class="card">
+          <h2>٤. طبقة العرض التجريبية</h2>
+          <label class="merge-toggle"><input id="marooFeatureToggle" type="checkbox"><span class="merge-switch" aria-hidden="true"></span><span><b>Feature Flag محلي</b><small>مغلق افتراضيًا ولا يغيّر مخرج البرنامج</small></span></label>
+          <p id="marooFeatureStatus" class="status-line" role="status" aria-live="polite">متوقف افتراضيًا لحماية مخرج البث.</p>
+          <div class="button-row presentation-row" role="group" aria-label="حالات ماروو التجريبية">
+            <button class="secondary" type="button" data-presentation-state="welcome" aria-pressed="false">ترحيب</button>
+            <button class="secondary" type="button" data-presentation-state="win" aria-pressed="false">فوز</button>
+            <button class="secondary" type="button" data-presentation-state="loss" aria-pressed="false">هزيمة</button>
+            <button class="secondary" type="button" data-presentation-state="dance" aria-pressed="false">رقص</button>
+            <button class="secondary" type="button" data-presentation-state="idle" aria-pressed="true">إيقاف</button>
+          </div>
+          <p id="motionStatus" class="status-line">Motion Bridge محلي جاهز؛ القياس يظهر عند تشغيل التتبع.</p>
+          <p class="note">هذه الحالات إيماءات أولية فوق الـRig، وليست بديلًا عن حركات خارجية مضمّنة. تبقى داخل مختبر ماروو حتى مراجعة OBS.</p>
         </section>
 
         <section class="card output-mode-card">
-          <h2>٤. مخرج الشخصية المحلي</h2>
+          <h2>٥. مخرج الشخصية المحلي</h2>
           <label class="background-control" for="outputBackground"><span>خلفية وضع الإخراج</span><select id="outputBackground"><option value="transparent">شفافة لمصدر Browser محلي</option><option value="green">أخضر لالتقاط الشاشة/اختبار المفتاح اللوني</option></select></label>
           <button id="enterOutputMode" class="primary output-mode-button" type="button" disabled>ملء الشاشة بالشخصية</button>
           <p class="note">يعرض هذا الوضع الشخصية محليًا فقط ولا ينشئ اتصالًا بـTikTok. يلزم اختبار طريقة التقاط الهاتف على اللابتوب وبرنامج البث قبل اعتمادها.</p>

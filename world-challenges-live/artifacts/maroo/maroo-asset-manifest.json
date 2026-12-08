@@ -1,35 +1,54 @@
 {
   "character": "Maroo",
-  "version": "prototype-v1",
-  "status": "raw-mesh-only",
-  "activation": "blocked-until-rigged",
+  "version": "rigged-v1",
+  "status": "rigged-body-no-face",
+  "activation": "blocked-until-vrm-face-and-device-review",
   "model": {
-    "path": "maroo-prototype-v1.glb",
+    "path": "maroo-rigged-v1.glb",
+    "sourceMesh": "maroo-prototype-v1.glb",
     "format": "glb",
     "gltfVersion": "2.0",
-    "skins": 0,
+    "skins": 1,
+    "jointCount": 41,
     "animations": 0,
     "morphTargets": false,
     "meshCount": 1,
-    "materialCount": 1
+    "materialCount": 1,
+    "skinningAttributes": ["JOINTS_0", "WEIGHTS_0"]
   },
-  "freeRigAssessment": {
-    "riggable": true,
-    "recommendedRigType": "biped"
+  "rigReview": {
+    "rigReference": "job_m_3093ac3ca54bd0d18d04",
+    "model": "rig/v1.0-20240301",
+    "rigType": "biped",
+    "bodyCoverage": ["root", "pelvis", "spine", "head", "arms", "hands", "legs", "feet"],
+    "faceCoverage": "none",
+    "qualityGate": "structural-pass-no-production-approval"
   },
   "runtime": {
     "studioIntegration": "not-enabled",
     "fallback": "existing-studio-output",
     "faceTracking": "available-in-local-prototype-only",
-    "bodyTracking": "upper-body-prototype-only",
-    "lipSync": "amplitude-only-prototype"
+    "bodyTracking": "full-body-math-ready-for-compatible-vrm",
+    "motionBridge": "local-bounded-queue-with-age-metric",
+    "lipSync": "rms-peak-amplitude-only",
+    "presentationStates": ["welcome", "win", "loss", "dance"],
+    "featureFlag": "local-lab-opt-in-only"
+  },
+  "externalMotionAttempt": {
+    "status": "not-generated",
+    "reason": "insufficient-3d-credits",
+    "requiredCredits": 110,
+    "availableCredits": 69,
+    "additionalCreditsNeeded": 41,
+    "requestedPresets": ["preset:biped:idle", "preset:biped:walk", "preset:biped:jump", "preset:biped:hurt", "preset:biped:fall", "preset:biped:turn"]
   },
   "nextRequiredGates": [
-    "confirmed-body-rig",
-    "skin-and-motion-review",
-    "facial-blendshapes",
+    "convert-or-export-rigged-asset-to-supported-vrm-pipeline",
+    "facial-blendshapes-or-expression-bones",
     "phoneme-lip-sync",
-    "device-and-obs-rehearsal",
-    "feature-flagged-studio-activation"
+    "animation-library-or-authorized-motion-presets",
+    "device-latency-and-obs-rehearsal",
+    "feature-flagged-studio-activation",
+    "pull-request-review-before-main"
   ]
 }

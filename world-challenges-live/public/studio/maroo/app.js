@@ -5,6 +5,9 @@ import { FilesetResolver, FaceLandmarker, PoseLandmarker, HandLandmarker } from 
 import { applyNeutral, armSample, bodyArmRotations, bodyLegRotations, calibrateNeutral, clamp, fingerFlexion, landmarkToAvatarPoint, smoothLandmarks, smoothValue } from './tracking-math.js';
 import { installSameOriginFetch } from './network-policy.js';
 import { buildCameraConstraints, listVideoInputs, switchCameraSource } from './camera-utils.js';
+import { createMotionBridge } from './motion-bridge.js';
+import { measureAudioFrame } from './audio-metrics.js';
+import { readMarooFeatureFlag, writeMarooFeatureFlag } from './feature-flag.js';
 
 const $ = (id) => document.getElementById(id);
 const ui = {
@@ -13,7 +16,9 @@ const ui = {
   cameraDevice: $('cameraDevice'), refreshCameras: $('refreshCameras'), cameraDevicesStatus: $('cameraDevicesStatus'),
   outputBackground: $('outputBackground'), enterOutputMode: $('enterOutputMode'), exitOutputMode: $('exitOutputMode'),
   calibrate: $('calibrate'), motionLimit: $('motionLimit'), motionLimitValue: $('motionLimitValue'),
-  startMic: $('startMic'), micStatus: $('micStatus'), performance: $('performanceState'), fps: $('fpsState')
+  startMic: $('startMic'), micStatus: $('micStatus'), audioLevel: $('audioLevel'), motionStatus: $('motionStatus'),
+  featureToggle: $('marooFeatureToggle'), featureStatus: $('marooFeatureStatus'), presentationButtons: [...document.querySelectorAll('[data-presentation-state]')],
+  performance: $('performanceState'), fps: $('fpsState')
 };
 const MODEL_BASE = '/studio/maroo/models/';
 const WASM_BASE = '/studio/maroo/wasm';
@@ -25,9 +30,10 @@ const state = {
   audioContext: null, analyser: null, audioBuffer: null, mediaSource: null, animationFrame: 0, stopping: false,
   lastInference: { face: 0, pose: 0, hands: 0 }, lastVideoTime: { face: -1, pose: -1, hands: -1 },
   face: null, pose: null, hands: null, faceSmooth: null, poseSmooth: null, handsSmooth: null,
-  neutral: null, faceValues: new Map(), audioLevel: 0, limit: 0.7,
+  neutral: null, faceValues: new Map(), audioLevel: 0, audioMetrics: null, limit: 0.7,
   fpsCount: 0, fpsStart: performance.now(), lastFrame: 0, cameraLost: false,
-  cameraGeneration: 0, micGeneration: 0, fallbackPromise: null, expressionSmooth: new Map(), cameraSwitching: false, outputMode: false
+  cameraGeneration: 0, micGeneration: 0, fallbackPromise: null, expressionSmooth: new Map(), cameraSwitching: false, outputMode: false,
+  motionBridge: createMotionBridge({ latencyMs: 50, maxSamples: 8 }), presentationState: 'idle', featureEnabled: readMarooFeatureFlag()
 };
 const FACE_TO_VRM = {
   eyeBlinkLeft: 'blinkLeft', eyeBlinkRight: 'blinkRight',
@@ -425,6 +431,32 @@ function trackHands() {
     for (const digit of DIGITS) for (const segment of digit.bones) assignBoneRotation(`${side}${digit.name}${segment}`);
   }
 }
+const PRESENTATION_STATES = new Set(['idle', 'welcome', 'win', 'loss', 'dance']);
+function setPresentationState(next) {
+  if (!PRESENTATION_STATES.has(next)) return;
+  state.presentationState = next;
+  ui.presentationButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.presentationState === next)));
+  if (ui.motionStatus) ui.motionStatus.textContent = state.featureEnabled ? `حالة العرض: ${next}` : 'حالات العرض متوقفة؛ فعّل مفتاح التجربة أولًا.';
+}
+function applyPresentationState(now) {
+  if (!state.featureEnabled || state.presentationState === 'idle') return;
+  const wave = Math.sin(now / 260);
+  const pulse = Math.sin(now / 180) * 0.12;
+  const pose = {
+    welcome: { left: -0.55 + pulse, right: 0.82 + pulse, expression: 'happy' },
+    win: { left: -0.9 + pulse, right: 0.9 - pulse, expression: 'happy' },
+    loss: { left: 0.22, right: -0.22, expression: 'sad' },
+    dance: { left: -0.48 + wave * 0.35, right: 0.48 - wave * 0.35, expression: 'happy' }
+  }[state.presentationState];
+  if (!pose) return;
+  assignBoneRotation('leftUpperArm', 0, 0, pose.left);
+  assignBoneRotation('rightUpperArm', 0, 0, pose.right);
+  if (state.presentationState === 'dance') {
+    assignBoneRotation('leftUpperLeg', wave * 0.18, 0, 0);
+    assignBoneRotation('rightUpperLeg', -wave * 0.18, 0, 0);
+  }
+  if (state.vrm?.expressionManager?.getExpression(pose.expression)) state.vrm.expressionManager.setValue(pose.expression, 0.72);
+}
 function calibrate() {
   const sample = updateFacePose() || { headYaw: 0, headPitch: 0 };
   const left = armSample(state.poseSmooth, 'left'), right = armSample(state.poseSmooth, 'right');
@@ -467,6 +499,9 @@ function infer(now) {
   if (didWork) {
     trackBody();
     trackHands();
+    state.motionBridge.push({ head: updateFacePose(), body: bodyArmRotations(state.poseSmooth, state.neutral, state.limit), legs: bodyLegRotations(state.poseSmooth, state.neutral, state.limit) }, now);
+    const sample = state.motionBridge.sample(now);
+    if (sample && ui.motionStatus && state.featureEnabled) ui.motionStatus.textContent = `Motion Bridge محلي · عمر العينة ${Math.round(sample.ageMs)}ms`;
     state.fpsCount += 1;
     if (now - state.fpsStart >= 1500) {
       const fps = state.fpsCount * 1000 / (now - state.fpsStart);
@@ -495,11 +530,9 @@ function updateExpressions(delta) {
 function sampleMicrophone() {
   if (!state.analyser || !state.audioBuffer) return;
   state.analyser.getByteTimeDomainData(state.audioBuffer);
-  let sum = 0;
-  for (const value of state.audioBuffer) { const normalized = (value - 128) / 128; sum += normalized * normalized; }
-  const rms = Math.sqrt(sum / state.audioBuffer.length);
-  const amplitude = clamp((rms - 0.012) * 10, 0, 0.72);
-  state.audioLevel = smoothValue(state.audioLevel, amplitude, 0.24);
+  state.audioMetrics = measureAudioFrame(state.audioBuffer, state.audioLevel, { gain: 10, alpha: 0.24 });
+  state.audioLevel = state.audioMetrics.level;
+  if (ui.audioLevel) ui.audioLevel.textContent = `الصوت: ${Math.round(state.audioLevel * 100)}% · RMS ${state.audioMetrics.rms.toFixed(3)}`;
 }
 function updateHead() {
   const raw = updateFacePose();
@@ -515,6 +548,7 @@ function renderLoop(now) {
   if (state.vrm) {
     infer(now);
     updateHead();
+    applyPresentationState(now);
     sampleMicrophone();
     updateExpressions(delta);
     state.vrm.update(delta);
@@ -593,5 +627,16 @@ navigator.mediaDevices?.addEventListener?.('devicechange', () => void refreshCam
 ui.calibrate.addEventListener('click', calibrate);
 ui.startMic.addEventListener('click', () => void startMicrophone());
 ui.motionLimit.addEventListener('input', () => { state.limit = Number(ui.motionLimit.value) / 100; ui.motionLimitValue.value = `${ui.motionLimit.value}%`; });
+ui.featureToggle?.addEventListener('change', () => {
+  state.featureEnabled = writeMarooFeatureFlag(ui.featureToggle.checked);
+  document.body.dataset.marooFeature = state.featureEnabled ? 'enabled' : 'disabled';
+  if (ui.featureStatus) ui.featureStatus.textContent = state.featureEnabled ? 'مفعّل محليًا للمختبر فقط؛ لا يغيّر مخرج البرنامج.' : 'متوقف افتراضيًا لحماية مخرج البث.';
+  setPresentationState(state.presentationState);
+});
+ui.presentationButtons.forEach((button) => button.addEventListener('click', () => setPresentationState(button.dataset.presentationState)));
+if (ui.featureToggle) ui.featureToggle.checked = state.featureEnabled;
+if (ui.featureStatus) ui.featureStatus.textContent = state.featureEnabled ? 'مفعّل محليًا للمختبر فقط؛ لا يغيّر مخرج البرنامج.' : 'متوقف افتراضيًا لحماية مخرج البث.';
+document.body.dataset.marooFeature = state.featureEnabled ? 'enabled' : 'disabled';
+setPresentationState('idle');
 window.addEventListener('pagehide', () => { void stopCamera(false); stopMicrophone(); closeTasks(state.tasks); cancelAnimationFrame(state.animationFrame); state.renderer?.dispose(); disposeModel(); }, { once: true });
 initializeRenderer();
