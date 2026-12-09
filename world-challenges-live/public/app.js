@@ -22,10 +22,10 @@ window.__LOGGER_PAGE__ = 'main';
 const state = {
   mode: 'single', questions: [], fullShowRounds: [], currentRoundIndex: 0, currentIndex: 0,
   girlsScore: 0, boysScore: 0, girlsRounds: 0, boysRounds: 0,
-  timerDuration: 30, timerValue: 30, timerInterval: null, isTimerRunning: false, isRevealed: false,
+  timerDuration: 30, timerValue: 30, timerInterval: null, timerStartedAt: 0, isTimerRunning: false, isRevealed: false,
   soundEnabled: false, activeGift: null, questionHistory: [], showStartedAt: 0, showClockInterval: null,
   fullShowDuration: 120, shieldGirls: false, shieldBoys: false, roundNumber: 1, isLoadingMore: false,
-  x2Active: false, captains: { girls: ['', '', '', '', ''], boys: ['', '', '', '', ''] }, studioConfig: null
+  x2Active: false, resumeTimerOnRestore: false, captains: { girls: ['', '', '', '', ''], boys: ['', '', '', '', ''] }, studioConfig: null
 };
 window.state = state;
 const OUTPUT_CHANNEL_NAME = 'wcq-output-v1';
@@ -41,6 +41,8 @@ const SAVED_KEY = 'lgs_saved_sets_v7';
 const HISTORY_KEY = 'lgs_question_history_v7';
 const SOUND_KEY = 'lgs_sound_v7';
 const THEME_KEY = 'lgs_theme_v1';
+const GAME_SESSION_KEY = 'lgs_active_show_session_v1';
+const GAME_SESSION_VERSION = 1;
 const $ = (id) => document.getElementById(id);
 const safeOn = (id, evt, fn) => { const el = $(id); if (el) el.addEventListener(evt, fn); return el; };
 const $$ = (s) => Array.from(document.querySelectorAll(s));
@@ -492,6 +494,99 @@ function saveHistory() {
   localStorage.setItem(HISTORY_KEY, JSON.stringify(state.questionHistory.slice(-400)));
 }
 
+function sessionSnapshot() {
+  return {
+    version: GAME_SESSION_VERSION,
+    savedAt: Date.now(),
+    screen: document.querySelector('.screen:not(.hidden)')?.id || 'gameScreen',
+    mode: state.mode,
+    questions: state.questions,
+    fullShowRounds: state.fullShowRounds,
+    currentRoundIndex: state.currentRoundIndex,
+    currentIndex: state.currentIndex,
+    girlsScore: state.girlsScore,
+    boysScore: state.boysScore,
+    girlsRounds: state.girlsRounds,
+    boysRounds: state.boysRounds,
+    timerDuration: state.timerDuration,
+    timerValue: state.timerValue,
+    timerStartedAt: state.isTimerRunning ? state.timerStartedAt : 0,
+    isTimerRunning: state.isTimerRunning,
+    isRevealed: state.isRevealed,
+    activeGift: state.activeGift,
+    questionHistory: state.questionHistory,
+    showStartedAt: state.showStartedAt,
+    fullShowDuration: state.fullShowDuration,
+    shieldGirls: state.shieldGirls,
+    shieldBoys: state.shieldBoys,
+    roundNumber: state.roundNumber,
+    x2Active: state.x2Active,
+    captains: state.captains,
+    studioConfig: state.studioConfig
+  };
+}
+
+function saveGameSession() {
+  if (!Array.isArray(state.questions) || !state.questions.length) return;
+  try { localStorage.setItem(GAME_SESSION_KEY, JSON.stringify(sessionSnapshot())); } catch (error) {}
+}
+
+function clearGameSession() {
+  try { localStorage.removeItem(GAME_SESSION_KEY); } catch (error) {}
+}
+
+function readGameSession() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(GAME_SESSION_KEY) || 'null');
+    if (!parsed || parsed.version !== GAME_SESSION_VERSION || !Array.isArray(parsed.questions) || !parsed.questions.length) return null;
+    return parsed;
+  } catch (error) { return null; }
+}
+
+function restoreGameSession() {
+  const saved = readGameSession();
+  if (!saved) return false;
+  state.mode = saved.mode === 'fullshow' ? 'fullshow' : 'single';
+  state.questions = saved.questions;
+  state.fullShowRounds = Array.isArray(saved.fullShowRounds) ? saved.fullShowRounds : [];
+  state.currentRoundIndex = Math.max(0, Number(saved.currentRoundIndex) || 0);
+  state.currentIndex = Math.max(0, Math.min(state.questions.length - 1, Number(saved.currentIndex) || 0));
+  state.girlsScore = Math.max(0, Number(saved.girlsScore) || 0);
+  state.boysScore = Math.max(0, Number(saved.boysScore) || 0);
+  state.girlsRounds = Math.max(0, Number(saved.girlsRounds) || 0);
+  state.boysRounds = Math.max(0, Number(saved.boysRounds) || 0);
+  state.timerDuration = Math.max(1, Number(saved.timerDuration) || 30);
+  state.timerValue = Math.max(0, Number(saved.timerValue) || state.timerDuration);
+  state.isRevealed = Boolean(saved.isRevealed);
+  state.activeGift = saved.activeGift || null;
+  state.questionHistory = Array.isArray(saved.questionHistory) ? saved.questionHistory.slice(-400) : getHistory();
+  state.showStartedAt = Number(saved.showStartedAt) || Date.now();
+  state.fullShowDuration = Number(saved.fullShowDuration) || 120;
+  state.shieldGirls = Boolean(saved.shieldGirls);
+  state.shieldBoys = Boolean(saved.shieldBoys);
+  state.roundNumber = Math.max(1, Number(saved.roundNumber) || 1);
+  state.x2Active = Boolean(saved.x2Active);
+  state.captains = saved.captains && typeof saved.captains === 'object' ? {
+    girls: Array.isArray(saved.captains.girls) ? saved.captains.girls.slice(0, 5) : ['', '', '', '', ''],
+    boys: Array.isArray(saved.captains.boys) ? saved.captains.boys.slice(0, 5) : ['', '', '', '', '']
+  } : { girls: ['', '', '', '', ''], boys: ['', '', '', '', ''] };
+  state.studioConfig = saved.studioConfig || null;
+  const elapsed = saved.isTimerRunning && saved.timerStartedAt ? Math.floor((Date.now() - saved.timerStartedAt) / 1000) : 0;
+  state.resumeTimerOnRestore = false;
+  if (saved.isTimerRunning && elapsed < state.timerValue) {
+    state.timerValue = Math.max(1, state.timerValue - elapsed);
+    state.resumeTimerOnRestore = true;
+    state.isTimerRunning = false;
+    state.timerStartedAt = 0;
+  } else if (saved.isTimerRunning) {
+    state.timerValue = 0;
+    state.isTimerRunning = false;
+    state.timerStartedAt = 0;
+  }
+  saveHistory();
+  return saved;
+}
+
 function saveQuestionSet(questions, meta) {
   meta = meta || {};
   const sets = getSavedSets();
@@ -565,6 +660,7 @@ function showScreen(id) {
   $$('.screen').forEach((s) => s.classList.toggle('hidden', s.id !== id));
   window.scrollTo({ top: 0, behavior: 'smooth' });
   ensureSoundButtonVisible();
+  saveGameSession();
 }
 
 function showLoading(msg) {
@@ -591,7 +687,7 @@ function formatClock() {
 }
 
 function startShowClock() {
-  state.showStartedAt = Date.now();
+  if (!state.showStartedAt) state.showStartedAt = Date.now();
   clearInterval(state.showClockInterval);
   state.showClockInterval = setInterval(() => {
     if ($('showClock')) $('showClock').textContent = formatClock();
@@ -610,12 +706,14 @@ function updateScores() {
   if ($('teamShieldGirls')) $('teamShieldGirls').classList.toggle('hidden', !state.shieldGirls);
   if ($('teamShieldBoys')) $('teamShieldBoys').classList.toggle('hidden', !state.shieldBoys);
   publishOutputSnapshot();
+  saveGameSession();
 }
 
 function updateTimer() {
   if ($('timerDisplay')) $('timerDisplay').textContent = state.timerValue;
   if ($('timerRing')) $('timerRing').classList.toggle('urgent', state.timerValue <= 3 && state.timerValue > 0);
   publishOutputSnapshot();
+  saveGameSession();
 }
 
 function createOutputSnapshot() {
@@ -717,15 +815,18 @@ function stopTimer() {
   clearInterval(state.timerInterval);
   state.timerInterval = null;
   state.isTimerRunning = false;
+  state.timerStartedAt = 0;
   if ($('startTimerBtn')) $('startTimerBtn').disabled = false;
 }
 
-function startTimer() {
+function startTimer(options) {
   if (window.__Logger) window.__Logger.info('timer', 'بدء المؤقت', { duration: state.timerDuration });
   if (state.isTimerRunning || state.isRevealed) return;
+  const preserveValue = Boolean(options && options.preserveValue);
   state.isTimerRunning = true;
+  state.timerStartedAt = Date.now();
   $('startTimerBtn').disabled = true;
-  state.timerValue = state.timerDuration;
+  if (!preserveValue) state.timerValue = state.timerDuration;
   updateTimer();
   playSound('tick', 0.25);
   state.timerInterval = setInterval(() => {
@@ -737,6 +838,7 @@ function startTimer() {
       playSound('wrong', 0.35);
       showToast('انتهى الوقت — اكشف الإجابة!', 'TIME UP');
     }
+    saveGameSession();
   }, 1000);
 }
 /* ═══ شريط شركاء البرنامج — يحافظ على نقطة التهيئة القديمة للتوافق ═══ */
@@ -812,7 +914,8 @@ function questionAnswer(q) {
   return '';
 }
 /* ═══ عرض السؤال والإجابة المخفية ═══ */
-function renderQuestion() {
+function renderQuestion(options) {
+  const restoring = Boolean(options && options.restore);
   if (window.__Logger) {
     const q = state.questions[state.currentIndex];
     window.__Logger.info('game', `عرض السؤال ${state.currentIndex + 1}`, { category: q?.category, index: state.currentIndex + 1 });
@@ -820,8 +923,10 @@ function renderQuestion() {
   const q = state.questions[state.currentIndex];
   if (!q) return;
   stopTimer();
-  state.isRevealed = false;
-  state.timerValue = state.timerDuration;
+  if (!restoring) {
+    state.isRevealed = false;
+    state.timerValue = state.timerDuration;
+  }
   updateTimer();
   updateScores();
   $('roundProgress').textContent = String(state.currentIndex + 1).padStart(2, '0') + ' / ' + String(state.questions.length).padStart(2, '0');
@@ -829,10 +934,10 @@ function renderQuestion() {
   $('questionNumber').textContent = String(state.currentIndex + 1).padStart(2, '0');
   $('categoryBadge').textContent = (categoryEmoji[q.category] || '◈') + ' ' + (q.category || 'اختيارات متنوعة');
   /* __FLAG_RENDER_CALL_FIXED__ */ setQuestionVisual(q);
-  $('answerText').textContent = '—';
-  $('explanationText').textContent = '—';
-  $('answerReveal').classList.add('hidden');
-  $('revealBtn').disabled = false;
+  $('answerText').textContent = state.isRevealed ? (q.source === 'random-host' ? '🎤 إجابة حرة' : (questionAnswer(q) || '🎤 إجابة حرة — الحكم للمضيف')) : '—';
+  $('explanationText').textContent = state.isRevealed ? (q.source === 'random-host' ? 'إجابة حرة يحددها المضيف أثناء البث.' : (q.explanation || (questionAnswer(q) ? 'الإجابة الصحيحة: ' + questionAnswer(q) : 'معلومة إضافية للمقدم.'))) : '—';
+  $('answerReveal').classList.toggle('hidden', !state.isRevealed);
+  $('revealBtn').disabled = state.isRevealed;
   $('nextBtn').disabled = false;
   $('sourceBadge').textContent = q.source === 'ai' ? 'AI BANK READY' : 'LOCAL BANK READY';
   $('questionSource').textContent = q.source === 'ai' ? 'AUTO-SAVED / AI' : 'AUTO-SAVED';
@@ -853,7 +958,12 @@ function renderQuestion() {
     card.classList.add('enter');
   }
   $$('.gift-button').forEach((b) => b.classList.remove('is-active'));
-  $('activeGiftBanner').classList.add('hidden');
+  $('activeGiftBanner').classList.toggle('hidden', !state.activeGift);
+  if (state.activeGift) {
+    const activeButton = $$('.gift-button').find((button) => button.dataset.gift === state.activeGift);
+    if (activeButton) activeButton.classList.add('is-active');
+    if ($('activeGiftText')) $('activeGiftText').textContent = 'هدية محفوظة — اختر الفريق لإكمالها';
+  }
 }
 
 function revealAnswer() {
@@ -869,6 +979,7 @@ function revealAnswer() {
   $('answerReveal').classList.remove('hidden');
   $('answerReveal').classList.add('reveal-anim');
   $('revealBtn').disabled = true;
+  saveGameSession();
   publishOutputSnapshot();
 }
 
@@ -877,12 +988,14 @@ function closeGiftBanner() {
   state.activeGift = null;
   $('activeGiftBanner').classList.add('hidden');
   $$('.gift-button').forEach((b) => b.classList.remove('is-active'));
+  saveGameSession();
 }
 
 function selectGift(gift) {
   if (window.__Logger) window.__Logger.info('gift', `اختيار هدية: ${gift}`, { gift });
   state.activeGift = gift;
   $$('.gift-button').forEach((b) => b.classList.toggle('is-active', b.dataset.gift === gift));
+  saveGameSession();
   if (gift === 'galaxy' || gift === 'wheel' || gift === 'heart' || gift === 'donut' || gift === 'corgi') {
     const tipMap = {
       heart: 'اختر الفريق لتفعيل درع الحماية',
@@ -1184,6 +1297,7 @@ function showRandomQuestion() {
   state.isRevealed = false;
   renderQuestion();
   stopTimer();
+  saveGameSession();
   showToast('ظهر سؤال عشوائي — الإجابة حرة عند الكشف', 'RANDOM QUESTION');
 }
 const raceState = { active: false, seconds: 60, timer: null, girls: 0, boys: 0, autoTeam: 'girls', auto: true, connected: false };
@@ -1297,6 +1411,7 @@ function showResults() {
   // ⛔ NO playSound('end') here — disabled per host request
   if (winSound && state.soundEnabled) playSound(winSound, 0.85);
   fireConfetti();
+  saveGameSession();
 }
 
 function fireConfetti() {
@@ -1395,6 +1510,7 @@ function confirmCaptain(teamKey, slotIdx) {
   inputEl.value = captainName;
   inputEl.classList.add('confirmed');
   state.captains[teamKey][slotIdx] = captainName;
+  saveGameSession();
   publishOutputSnapshot();
   showCaptainReveal(captainName, teamKey);
   playSound(teamKey === 'girls' ? 'girls-captin' : 'boys-captin', 0.8);
@@ -1817,6 +1933,7 @@ function prepareGame() {
   startShowClock();
   renderQuestion();
   createX2Button();
+  saveGameSession();
   playSound('begin', 0.75);
 }
 
@@ -2094,7 +2211,7 @@ function initGame() {
   safeOn('boysMinusBtn', 'click', () => subtractPoint('boys'));
   safeOn('nextRoundBtn', 'click', finishRound);
   safeOn('endGameBtn', 'click', showResults);
-  safeOn('newRoundBtn', 'click', () => { stopTimer(); showScreen('setupScreen'); });
+  safeOn('newRoundBtn', 'click', () => { stopTimer(); clearGameSession(); showScreen('setupScreen'); });
   $$('.gift-button').forEach((gb) => gb.addEventListener('click', () => selectGift(gb.dataset.gift)));
   safeOn('pickGirlsBtn', 'click', () => resolveGift('girls'));
   safeOn('pickBoysBtn', 'click', () => resolveGift('boys'));
@@ -2105,7 +2222,7 @@ function initGame() {
 }
 
 function initResults() {
-  $('replayBtn').addEventListener('click', () => { stopTimer(); showScreen('setupScreen'); });
+  $('replayBtn').addEventListener('click', () => { stopTimer(); clearGameSession(); showScreen('setupScreen'); });
 }
 
 function initOverlays() {
@@ -2159,6 +2276,33 @@ function init() {
     try { if (typeof fn === 'function') fn(); }
     catch (err) { console.error('[init step]', fn && fn.name, err); }
   });
+  let restoredSession = null;
+  try { restoredSession = restoreGameSession(); } catch (err) { console.error('[session restore]', err); }
+  if (restoredSession) {
+    const modeTab = document.querySelector(`.mode-tab[data-mode="${state.mode}"]`);
+    if (modeTab) {
+      $$('.mode-tab').forEach((tabEl) => tabEl.classList.toggle('is-active', tabEl === modeTab));
+    }
+    if ($('fullShowOptions')) $('fullShowOptions').hidden = state.mode !== 'fullshow';
+    if ($('categoryField')) $('categoryField').hidden = state.mode === 'fullshow';
+    Object.entries({ girls: state.captains.girls, boys: state.captains.boys }).forEach(([team, names]) => {
+      names.forEach((name, index) => {
+        const input = document.querySelector(`.captain-input[data-team="${team}"][data-slot="${index}"]`);
+        if (input) { input.value = name || ''; input.classList.toggle('confirmed', Boolean(name)); }
+      });
+    });
+    const savedScreen = ['gameScreen', 'resultsScreen'].includes(restoredSession.screen) ? restoredSession.screen : 'gameScreen';
+    if (savedScreen === 'resultsScreen') {
+      showResults();
+    } else {
+      renderQuestion({ restore: true });
+      startShowClock();
+      showScreen('gameScreen');
+      if (state.resumeTimerOnRestore && !state.isRevealed) {
+        showToast('تم استئناف الجلسة — الوقت المتبقي محفوظ، اضغط تشغيل المؤقت', 'SHOW RESTORED');
+      }
+    }
+  }
   try { hideLoading(); } catch (e) {}
   try { updateTimer(); } catch (e) {}
   try { ensureSoundButtonVisible(); } catch (e) {}
