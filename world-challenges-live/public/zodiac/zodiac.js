@@ -3,6 +3,11 @@
 
   const STORAGE_KEY = 'lgs_zodiac_prediction_state_v1';
   const WHEEL_SLOTS = 5;
+  const SIGN_COLORS = {
+    aries: '#ff7b68', taurus: '#f4c96b', gemini: '#a58cff', cancer: '#79cfff',
+    leo: '#ffd166', virgo: '#91d7a8', libra: '#f3a7c6', scorpio: '#d78cff',
+    sagittarius: '#ff9f68', capricorn: '#9eb3ff', aquarius: '#72ded5', pisces: '#78dff0'
+  };
   const $ = (id) => document.getElementById(id);
   const signGrid = $('signGrid');
   const luckWheel = $('luckWheel');
@@ -13,9 +18,13 @@
   const nextCardButton = $('nextCardButton');
   const chooseAnotherButton = $('chooseAnotherButton');
   const toast = $('toast');
-  const audio = { suspense: new Audio('/sounds/suspense.mp3'), reveal: new Audio('/sounds/celebration.mp3'), select: new Audio('/sounds/tick.mp3') };
+  const audio = {
+    start: new Audio('/sounds/start.mp3'),
+    suspense: new Audio('/sounds/suspense.mp3'),
+    reveal: new Audio('/sounds/celebration.mp3'),
+    select: new Audio('/sounds/tick.mp3')
+  };
   Object.values(audio).forEach((clip) => { clip.preload = 'auto'; clip.volume = 0.42; });
-  function playAudio(name) { try { const clip = audio[name]; if (!clip) return; clip.currentTime = 0; clip.play().catch(() => {}); } catch (error) {} }
 
   const state = {
     data: null,
@@ -26,11 +35,28 @@
     wheelRotation: 0
   };
 
+  function playAudio(name) {
+    try {
+      const clip = audio[name];
+      if (!clip) return;
+      clip.currentTime = 0;
+      clip.play().catch(() => {});
+    } catch (error) { /* الصوت تحسين اختياري ولا يمنع الفقرة */ }
+  }
+
+  function stopAudio(name) {
+    try {
+      const clip = audio[name];
+      if (!clip) return;
+      clip.pause();
+      clip.currentTime = 0;
+    } catch (error) { /* fallback صامت */ }
+  }
+
   function readSaved() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-      if (!saved || saved.version !== 1) return null;
-      return saved;
+      return saved && saved.version === 1 ? saved : null;
     } catch (error) { return null; }
   }
 
@@ -43,7 +69,7 @@
         lastCardId: state.lastCardId,
         savedAt: Date.now()
       }));
-    } catch (error) {}
+    } catch (error) { /* بعض أوضاع التصفح تمنع التخزين */ }
   }
 
   function currentSign() {
@@ -67,16 +93,25 @@
     window.scrollTo({ top, behavior: 'smooth' });
   }
 
+  function applySignTheme(sign) {
+    const color = SIGN_COLORS[sign?.id] || '#f2c76b';
+    document.documentElement.style.setProperty('--sign-accent', color);
+    arena.style.setProperty('--sign-accent', color);
+    revealStage.style.setProperty('--sign-accent', color);
+  }
+
   function renderSigns() {
     signGrid.innerHTML = '';
-    state.data.signs.forEach((sign) => {
+    state.data.signs.forEach((sign, index) => {
       const used = usedCards(sign.id);
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'sign-card' + (sign.id === state.selectedSignId ? ' is-selected' : '');
       button.dataset.signId = sign.id;
+      button.style.setProperty('--sign-color', SIGN_COLORS[sign.id] || '#f2c76b');
       button.setAttribute('role', 'listitem');
-      button.innerHTML = `<span class="sign-symbol">${sign.symbol}</span><span class="sign-name">${sign.name}</span><span class="sign-count">${used.length} / ${sign.cards.length} كروت</span>`;
+      button.setAttribute('aria-label', `اختيار برج ${sign.name}`);
+      button.innerHTML = `<span class="sign-card-no">${String(index + 1).padStart(2, '0')}</span><span class="sign-symbol">${sign.symbol}</span><span class="sign-name">${sign.name}</span><span class="sign-count">${used.length} / ${sign.cards.length}</span>`;
       button.addEventListener('click', () => selectSign(sign.id));
       signGrid.appendChild(button);
     });
@@ -89,15 +124,16 @@
     const used = usedCards(sign.id);
     sign.cards.forEach((card, index) => {
       const slot = document.createElement('div');
-      slot.className = 'wheel-slot' + (used.includes(card.id) ? ' is-used' : '');
+      const isUsed = used.includes(card.id);
+      slot.className = `wheel-slot${isUsed ? ' is-used' : ''}`;
       slot.style.setProperty('--angle', `${index * (360 / WHEEL_SLOTS)}deg`);
-      slot.textContent = `كارت ${String(index + 1).padStart(2, '0')}`;
-      slot.setAttribute('aria-label', used.includes(card.id) ? 'كارت مستخدم' : `كارت مخفي ${index + 1}`);
+      slot.innerHTML = `<span class="tarot-number">${String(index + 1).padStart(2, '0')}</span><span class="tarot-star">✦</span><span class="tarot-word">TAROT</span>`;
+      slot.setAttribute('aria-label', isUsed ? 'كارت مستخدم' : `كارت مخفي ${index + 1}`);
       luckWheel.appendChild(slot);
     });
     $('selectedSignLabel').textContent = `${sign.symbol} ${sign.name}`;
-    $('deckStatus').textContent = used.length >= sign.cards.length ? 'الدورة اكتملت — ابدأ دورة جديدة' : `${sign.cards.length - used.length} كروت مستنية حظك`;
-    $('deckStatusDot').style.background = used.length >= sign.cards.length ? '#a4a4c3' : '';
+    $('deckStatus').textContent = used.length >= sign.cards.length ? 'الدورة اكتملت — جاهز لإعادة الضحك' : `${sign.cards.length - used.length} كروت مستنية حظك`;
+    $('deckStatusDot').classList.toggle('is-complete', used.length >= sign.cards.length);
     $('cycleStatus').textContent = `${used.length} / ${sign.cards.length} كروت مكشوفة لهذا البرج`;
     spinButton.disabled = state.spinning || used.length >= sign.cards.length;
     resetCycleButton.hidden = used.length < sign.cards.length;
@@ -106,8 +142,11 @@
   function selectSign(signId) {
     if (state.spinning) return;
     state.selectedSignId = signId;
-    playAudio('select');
     state.lastCardId = null;
+    const sign = currentSign();
+    applySignTheme(sign);
+    playAudio('select');
+    playAudio('start');
     revealStage.hidden = true;
     arena.classList.remove('is-locked');
     renderSigns();
@@ -122,6 +161,7 @@
   }
 
   function renderCard(card, sign) {
+    applySignTheme(sign);
     $('cardIndex').textContent = card.id.split('-').pop();
     $('cardSymbol').textContent = sign.symbol;
     $('cardSignName').textContent = sign.name;
@@ -139,18 +179,21 @@
   }
 
   function celebrate() {
-    const colors = ['#f2c76b', '#e58bb9', '#8877ee', '#f7edda'];
-    for (let i = 0; i < 22; i += 1) {
+    const colors = ['#f2c76b', '#e58bb9', '#8877ee', '#f7edda', '#68d6c5'];
+    const fragment = document.createDocumentFragment();
+    for (let i = 0; i < 26; i += 1) {
       const dot = document.createElement('i');
-      dot.className = 'confetti-dot';
-      dot.style.left = `${45 + Math.random() * 10}vw`;
-      dot.style.top = `${34 + Math.random() * 12}vh`;
+      dot.className = i % 3 === 0 ? 'confetti-dot ribbon-dot' : 'confetti-dot';
+      dot.style.left = `${42 + Math.random() * 16}vw`;
+      dot.style.top = `${30 + Math.random() * 17}vh`;
       dot.style.background = colors[i % colors.length];
-      dot.style.setProperty('--dx', `${(Math.random() - .5) * 270}px`);
-      dot.style.setProperty('--dy', `${70 + Math.random() * 250}px`);
-      document.body.appendChild(dot);
-      window.setTimeout(() => dot.remove(), 1400);
+      dot.style.setProperty('--dx', `${(Math.random() - 0.5) * 320}px`);
+      dot.style.setProperty('--dy', `${80 + Math.random() * 290}px`);
+      dot.style.setProperty('--rot', `${(Math.random() - 0.5) * 540}deg`);
+      fragment.appendChild(dot);
+      window.setTimeout(() => dot.remove(), 1600);
     }
+    document.body.appendChild(fragment);
   }
 
   function revealCard(card, sign) {
@@ -185,6 +228,7 @@
     $('deckStatus').textContent = 'العجلة بتدوّر… الكارت بيختار طريقه';
     window.setTimeout(() => {
       state.spinning = false;
+      stopAudio('suspense');
       luckWheel.classList.remove('is-spinning');
       playAudio('reveal');
       revealCard(card, sign);
@@ -204,9 +248,13 @@
     showToast(`بدأت دورة جديدة لبرج ${sign.name}`);
   }
 
+  function setSign(signId) {
+    if (state.data?.signs.some((sign) => sign.id === signId)) selectSign(signId);
+  }
+
   async function boot() {
     try {
-      const response = await fetch('/zodiac/predictions.json?v=1', { cache: 'no-store' });
+      const response = await fetch('/zodiac/predictions.json?v=2', { cache: 'no-store' });
       if (!response.ok) throw new Error('prediction bank unavailable');
       state.data = await response.json();
       const saved = readSaved();
@@ -217,12 +265,25 @@
       renderSigns();
       if (state.selectedSignId) {
         arena.classList.remove('is-locked');
+        applySignTheme(currentSign());
         renderWheel();
       }
     } catch (error) {
       signGrid.innerHTML = '<p class="load-error">تعذر تحميل كروت الفلك. أعد فتح الصفحة.</p>';
     }
   }
+
+  window.addEventListener('message', (event) => {
+    if (event.origin !== window.location.origin || !event.data || typeof event.data !== 'object') return;
+    if (event.data.type === 'MYTWIN_HOROSCOPE_SET_SIGN') setSign(event.data.signId);
+    if (event.data.type === 'MYTWIN_HOROSCOPE_REVEAL') spin();
+  });
+
+  window.MYTWIN_HOROSCOPE = {
+    setSign,
+    reveal: spin,
+    getData: () => state.data
+  };
 
   spinButton.addEventListener('click', spin);
   resetCycleButton.addEventListener('click', resetCycle);
