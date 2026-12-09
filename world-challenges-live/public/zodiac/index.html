@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080918">
+  <title>هبد الفلك — حظك مع My Twin</title>
+  <link rel="icon" type="image/png" href="/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/zodiac/zodiac.css?v=1">
+</head>
+<body>
+  <div class="zodiac-noise" aria-hidden="true"></div>
+  <main class="zodiac-app">
+    <header class="zodiac-topbar">
+      <a class="back-link" href="/" aria-label="العودة إلى الصفحة الرئيسية">← <span>الواجهة الرئيسية</span></a>
+      <div class="brand-line"><img src="/images/mytwinlogo.png" alt="My Twin"><span>×</span><img src="/images/brand-world-challenges-new.png" alt="عالم التحديات"></div>
+      <div class="live-mark"><i></i><span>NEW YEAR / ON AIR</span></div>
+    </header>
+
+    <section class="zodiac-hero" aria-labelledby="pageTitle">
+      <div class="hero-copy">
+        <p class="eyebrow">SOULSYNC ENTERTAINMENT NETWORK</p>
+        <h1 id="pageTitle">هبد <em>الفلك</em></h1>
+        <p class="hero-subtitle">حظك مع <strong>My Twin</strong></p>
+        <p class="hero-note">اختار برجك، لف العجلة، وسيب الكارت يقول اللي محدش يقدر يثبته.</p>
+      </div>
+      <div class="year-seal" aria-hidden="true"><span>2026</span><b>LUCK<br>DECK</b><i>✦</i></div>
+    </section>
+
+    <section class="sign-stage" aria-labelledby="signTitle">
+      <div class="section-heading">
+        <div><span class="section-kicker">01 / CHOOSE YOUR SIGN</span><h2 id="signTitle">اختار برجك</h2></div>
+        <p id="cycleStatus">كل برج يخبي 5 كروت حظ</p>
+      </div>
+      <div id="signGrid" class="sign-grid" role="list" aria-label="الأبراج"></div>
+    </section>
+
+    <section id="fortuneArena" class="fortune-arena is-locked" aria-labelledby="wheelTitle">
+      <div class="arena-heading"><span class="section-kicker">02 / SPIN THE LUCK</span><h2 id="wheelTitle">عجلة الحظ <span id="selectedSignLabel">—</span></h2><p>الكروت المقلوبة لا تكشف سرها إلا عندما تتوقف العجلة.</p></div>
+      <div class="arena-layout">
+        <div class="wheel-wrap">
+          <div class="wheel-pointer" aria-hidden="true"></div>
+          <div id="luckWheel" class="luck-wheel" aria-label="عجلة الحظ"></div>
+          <div class="wheel-core"><span>هبد<br>الفلك</span><b>لفّ</b></div>
+          <div class="wheel-orbit orbit-one" aria-hidden="true"></div><div class="wheel-orbit orbit-two" aria-hidden="true"></div>
+        </div>
+        <div class="spin-panel">
+          <div class="deck-status"><span id="deckStatusDot"></span><span id="deckStatus">اختار برج الأول</span></div>
+          <p class="spin-hint">كل وقفة تطلع كارت واحد. لما الخمسة يخلصوا، تبدأ دورة جديدة بإيد المقدم.</p>
+          <button id="spinButton" class="spin-button" type="button" disabled><span class="spin-glyph">✦</span><span>لف العجلة</span><small>اكشف حظك الكوميدي</small></button>
+          <button id="resetCycleButton" class="reset-cycle" type="button" hidden>ابدأ دورة جديدة لهذا البرج</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="fortuneReveal" class="reveal-stage" aria-live="polite" hidden>
+      <div class="reveal-heading"><span class="section-kicker">03 / THE FORTUNE CARD</span><h2>الكارت اختار طريقه</h2><p>الحظ بطريقته الكوميدية</p></div>
+      <article id="fortuneCard" class="fortune-card">
+        <div class="card-corner corner-top">✦ <span id="cardIndex">01</span></div><div class="card-corner corner-bottom">My Twin × عالم التحديات</div>
+        <div class="card-inner">
+          <div class="card-sign"><span id="cardSymbol">♈</span><div><small>برجك اليوم</small><strong id="cardSignName">الحمل</strong></div></div>
+          <div id="fortuneArt" class="fortune-art" aria-hidden="true"><span class="art-star star-a">✦</span><span class="art-star star-b">✧</span><div class="art-orbit"><i></i><b>♈</b></div><span class="art-coin">☼</span></div>
+          <p class="card-label">الحظ بطريقته الكوميدية</p>
+          <p id="fortuneText" class="fortune-text"></p>
+          <div class="card-disclaimer">للتسلية فقط — المستقبل مش مضمون</div>
+        </div>
+      </article>
+      <div class="reveal-actions"><button id="nextCardButton" class="secondary-action" type="button">كارت تاني لنفس البرج</button><button id="chooseAnotherButton" class="ghost-action" type="button">اختار برج تاني</button></div>
+    </section>
+
+    <footer class="zodiac-footer"><p>توقعات للضحك فقط، أما المستقبل فمحدش ضامن مفاجآته.</p><div><img src="/images/mytwinlogo.png" alt="My Twin"><span>تجربة ترفيهية مقدمة من My Twin</span><img src="/images/brand-world-challenges-new.png" alt="عالم التحديات"></div></footer>
+  </main>
+  <div id="toast" class="zodiac-toast" role="status" aria-live="polite"></div>
+  <script src="/zodiac/zodiac.js?v=1" defer></script>
+</body>
+</html>
