@@ -997,3 +997,5 @@
 .channel-zodiac{border-color:rgba(242,199,107,.34)!important;background:linear-gradient(145deg,rgba(242,199,107,.12),rgba(136,119,238,.08))!important}
 .channel-zodiac:hover{border-color:rgba(242,199,107,.8)!important}
 .zodiac-gate-symbol{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(242,199,107,.55);color:#f2c76b;font-size:25px;box-shadow:0 0 24px rgba(242,199,107,.13)}
+
+.channel-zodiac{position:relative;overflow:hidden}.channel-zodiac:after{content:"✦ 2027 ✦";position:absolute;top:8px;left:14px;color:rgba(242,199,107,.62);font:700 9px Space Grotesk;letter-spacing:.08em}.zodiac-gate-symbol img{width:30px;height:30px;object-fit:contain;border-radius:50%;background:#fff}.zodiac-gate-symbol i{position:absolute;margin:-33px 0 0 26px;color:#f2c76b;font-style:normal;font-size:12px}

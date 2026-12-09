@@ -13,6 +13,9 @@
   const nextCardButton = $('nextCardButton');
   const chooseAnotherButton = $('chooseAnotherButton');
   const toast = $('toast');
+  const audio = { suspense: new Audio('/sounds/suspense.mp3'), reveal: new Audio('/sounds/celebration.mp3'), select: new Audio('/sounds/tick.mp3') };
+  Object.values(audio).forEach((clip) => { clip.preload = 'auto'; clip.volume = 0.42; });
+  function playAudio(name) { try { const clip = audio[name]; if (!clip) return; clip.currentTime = 0; clip.play().catch(() => {}); } catch (error) {} }
 
   const state = {
     data: null,
@@ -103,6 +106,7 @@
   function selectSign(signId) {
     if (state.spinning) return;
     state.selectedSignId = signId;
+    playAudio('select');
     state.lastCardId = null;
     revealStage.hidden = true;
     arena.classList.remove('is-locked');
@@ -121,6 +125,7 @@
     $('cardIndex').textContent = card.id.split('-').pop();
     $('cardSymbol').textContent = sign.symbol;
     $('cardSignName').textContent = sign.name;
+    $('fortuneTitle').textContent = card.title || 'الحظ بطريقته الكوميدية';
     $('fortuneText').textContent = card.text;
     const art = $('fortuneArt');
     art.querySelector('.art-orbit b').textContent = sign.symbol;
@@ -169,6 +174,7 @@
       return;
     }
     state.spinning = true;
+    playAudio('suspense');
     spinButton.disabled = true;
     const card = choices[Math.floor(Math.random() * choices.length)];
     const targetIndex = sign.cards.findIndex((item) => item.id === card.id);
@@ -180,6 +186,7 @@
     window.setTimeout(() => {
       state.spinning = false;
       luckWheel.classList.remove('is-spinning');
+      playAudio('reveal');
       revealCard(card, sign);
     }, 4400);
   }
