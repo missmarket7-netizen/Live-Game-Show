@@ -254,7 +254,7 @@
 
   async function boot() {
     try {
-      const response = await fetch('/zodiac/predictions.json?v=2', { cache: 'no-store' });
+      const response = await fetch('/zodiac/predictions.json?v=3', { cache: 'no-store' });
       if (!response.ok) throw new Error('prediction bank unavailable');
       state.data = await response.json();
       const saved = readSaved();
