@@ -89,8 +89,15 @@
 
   function focusSection(element) {
     if (!element) return;
-    const top = element.getBoundingClientRect().top + window.pageYOffset - 14;
-    window.scrollTo({ top, behavior: 'smooth' });
+    element.setAttribute('data-ready', 'true');
+  }
+
+  function targetRotationForCard(targetIndex) {
+    const slotAngle = targetIndex * (360 / WHEEL_SLOTS);
+    const currentAngle = ((state.wheelRotation % 360) + 360) % 360;
+    const pointerAngle = (360 - slotAngle) % 360;
+    const correction = (pointerAngle - currentAngle + 360) % 360;
+    return state.wheelRotation + 1440 + correction;
   }
 
   function applySignTheme(sign) {
@@ -221,8 +228,7 @@
     spinButton.disabled = true;
     const card = choices[Math.floor(Math.random() * choices.length)];
     const targetIndex = sign.cards.findIndex((item) => item.id === card.id);
-    const targetAngle = 360 - (targetIndex * (360 / WHEEL_SLOTS) + 36);
-    state.wheelRotation += 1440 + targetAngle - (state.wheelRotation % 360);
+    state.wheelRotation = targetRotationForCard(targetIndex);
     luckWheel.classList.add('is-spinning');
     luckWheel.style.transform = `rotate(${state.wheelRotation}deg)`;
     $('deckStatus').textContent = 'العجلة بتدوّر… الكارت بيختار طريقه';

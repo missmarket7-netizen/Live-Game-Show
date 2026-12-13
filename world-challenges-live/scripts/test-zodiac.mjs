@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const bank = JSON.parse(await readFile(new URL('../public/zodiac/predictions.json', import.meta.url), 'utf8'));
+const zodiacJs = await readFile(new URL('../public/zodiac/zodiac.js', import.meta.url), 'utf8');
+const zodiacHtml = await readFile(new URL('../public/zodiac/index.html', import.meta.url), 'utf8');
 assert.equal(bank.title, 'هبد الفلك');
 assert.equal(bank.signs.length, 12, 'يجب أن يحتوي البنك على 12 برجًا');
 assert.equal(bank.signs.reduce((total, sign) => total + sign.cards.length, 0), 60, 'يجب أن يحتوي البنك على 60 بطاقة');
@@ -19,5 +21,10 @@ for (const sign of bank.signs) {
     cardIds.add(card.id);
   }
 }
+
+assert.match(zodiacJs, /function targetRotationForCard\(targetIndex\)/, 'محاذاة توقف العجلة غير موجودة');
+assert.doesNotMatch(zodiacJs, /window\.scrollTo\(/, 'صفحة الأبراج لا يجب أن تتحرك تلقائيًا');
+assert.match(zodiacHtml, /zodiac\.css\?v=3/, 'نسخة CSS لم تُحدّث');
+assert.match(zodiacHtml, /zodiac\.js\?v=3/, 'نسخة JavaScript لم تُحدّث');
 
 console.log(`Zodiac quality: OK (${signIds.size} signs, ${cardIds.size} unique cards)`);

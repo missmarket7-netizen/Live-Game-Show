@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="/images/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/zodiac/zodiac.css?v=2">
+  <link rel="stylesheet" href="/zodiac/zodiac.css?v=3">
 </head>
 <body>
   <div class="zodiac-noise" aria-hidden="true"></div>
@@ -58,13 +58,15 @@
     <section id="fortuneReveal" class="reveal-stage" aria-live="polite" hidden>
       <div class="reveal-heading"><span class="section-kicker">03 / THE FORTUNE CARD</span><h2>الكارت اختار طريقه</h2><p>توقع ساخر للترفيه فقط</p></div>
       <article id="fortuneCard" class="fortune-card">
-        <div class="card-corner corner-top">✦ <span id="cardIndex">01</span></div><div class="card-corner corner-bottom">My Twin × عالم التحديات</div>
+        <div class="card-corner corner-top">✦ <span id="cardIndex">01</span></div><div class="card-corner corner-bottom">My Twin × عالم التحديات</div><div class="comic-stamp">هبدة مؤكدة</div>
         <div class="card-inner">
-          <div class="card-sign"><span id="cardSymbol">♈</span><div><small>برجك اليوم</small><strong id="cardSignName">الحمل</strong></div></div>
+          <div class="card-meta"><span>توقع السنة الجديدة 2027</span><b>للتسلية والضحك</b></div>
+          <div class="card-sign"><span id="cardSymbol">♈</span><div><small>المتهم الرئيسي</small><strong id="cardSignName">الحمل</strong></div></div>
           <div id="fortuneArt" class="fortune-art" aria-hidden="true"><span class="art-star star-a">✦</span><span class="art-star star-b">✧</span><div class="art-orbit"><i></i><b>♈</b></div><span class="art-coin">☼</span></div>
+          <div class="comic-label"><span>المشهد المتوقع</span><i>😂</i></div>
           <p id="fortuneTitle" class="card-label">الحظ بطريقته الكوميدية</p>
           <p id="fortuneText" class="fortune-text"></p>
-          <div class="card-disclaimer">للتسلية فقط — المستقبل مش مضمون</div>
+          <div class="card-footer"><span>ضحك بلا ضمانات</span><div><i></i><i></i><i></i></div></div>
         </div>
       </article>
       <div class="reveal-actions"><button id="nextCardButton" class="secondary-action" type="button">كارت تاني لنفس البرج</button><button id="chooseAnotherButton" class="ghost-action" type="button">اختار برج تاني</button></div>
@@ -73,6 +75,6 @@
     <footer class="zodiac-footer"><p>توقعات للضحك فقط، أما المستقبل فمحدش ضامن مفاجآته.</p><div><img src="/images/mytwinlogo.png" alt="My Twin"><span>تجربة ترفيهية مقدمة من My Twin</span><img src="/images/brand-world-challenges-new.png" alt="عالم التحديات"></div></footer>
   </main>
   <div id="toast" class="zodiac-toast" role="status" aria-live="polite"></div>
-  <script src="/zodiac/zodiac.js?v=2" defer></script>
+  <script src="/zodiac/zodiac.js?v=3" defer></script>
 </body>
 </html>
