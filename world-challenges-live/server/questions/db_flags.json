@@ -30,13 +30,6 @@
   {
     "category": "خمن الدولة",
     "difficulty": "متدرج",
-    "question": "/flags/ai.svg",
-    "answer": "أنغويلا",
-    "explanation": "علم أنغويلا."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
     "question": "/flags/al.svg",
     "answer": "ألبانيا",
     "explanation": "علم ألبانيا."
@@ -57,24 +50,10 @@
   },
   {
     "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/aq.svg",
-    "answer": "أنتاركتيكا",
-    "explanation": "علم أنتاركتيكا."
-  },
-  {
-    "category": "خمن الدولة",
     "difficulty": "متوسط",
     "question": "/flags/ar.svg",
     "answer": "الأرجنتين",
     "explanation": "علم الأرجنتين يتكون من ثلاثة أشرطة أفقية زرقاء وبيضاء وزرقاء مع شمس مايو الصفراء في الوسط."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/as.svg",
-    "answer": "ساموا الأمريكية",
-    "explanation": "علم ساموا الأمريكية."
   },
   {
     "category": "خمن الدولة",
@@ -89,20 +68,6 @@
     "question": "/flags/au.svg",
     "answer": "أستراليا",
     "explanation": "علم أستراليا أزرق داكن ويحتوي على Union Jack في الزاوية العليا اليسرى ونجوم الجنوب الكبير."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/aw.svg",
-    "answer": "أروبا",
-    "explanation": "علم أروبا."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/ax.svg",
-    "answer": "جزر آلاند",
-    "explanation": "علم جزر آلاند."
   },
   {
     "category": "خمن الدولة",
@@ -176,20 +141,6 @@
   },
   {
     "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/bl.svg",
-    "answer": "سان بارتليمي",
-    "explanation": "علم سان بارتليمي."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/bm.svg",
-    "answer": "برمودا",
-    "explanation": "علم برمودا."
-  },
-  {
-    "category": "خمن الدولة",
     "difficulty": "صعب",
     "question": "/flags/bn.svg",
     "answer": "بروناي",
@@ -201,13 +152,6 @@
     "question": "/flags/bo.svg",
     "answer": "بوليفيا",
     "explanation": "علم بوليفيا."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/bq.svg",
-    "answer": "هولندا الكاريبية",
-    "explanation": "علم هولندا الكاريبية."
   },
   {
     "category": "خمن الدولة",
@@ -229,13 +173,6 @@
     "question": "/flags/bt.svg",
     "answer": "بوتان",
     "explanation": "علم بوتان."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/bv.svg",
-    "answer": "جزيرة بوفيه",
-    "explanation": "علم جزيرة بوفيه."
   },
   {
     "category": "خمن الدولة",
@@ -264,13 +201,6 @@
     "question": "/flags/ca.svg",
     "answer": "كندا",
     "explanation": "علم كندا أحمر وبيض ويحتوي على ورقة قيقب حمراء في المنتصف."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/cc.svg",
-    "answer": "جزر كوكوس (كيلينغ)",
-    "explanation": "علم جزر كوكوس (كيلينغ)."
   },
   {
     "category": "خمن الدولة",
@@ -306,13 +236,6 @@
     "question": "/flags/ci.svg",
     "answer": "ساحل العاج",
     "explanation": "علم ساحل العاج."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/ck.svg",
-    "answer": "جزر كوك",
-    "explanation": "علم جزر كوك."
   },
   {
     "category": "خمن الدولة",
@@ -362,20 +285,6 @@
     "question": "/flags/cv.svg",
     "answer": "الرأس الأخضر",
     "explanation": "علم الرأس الأخضر."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/cw.svg",
-    "answer": "كوراساو",
-    "explanation": "علم كوراساو."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/cx.svg",
-    "answer": "جزيرة كريسماس",
-    "explanation": "علم جزيرة كريسماس."
   },
   {
     "category": "خمن الدولة",
@@ -457,13 +366,6 @@
   {
     "category": "خمن الدولة",
     "difficulty": "متدرج",
-    "question": "/flags/eh.svg",
-    "answer": "الصحراء الغربية",
-    "explanation": "علم الصحراء الغربية."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
     "question": "/flags/er.svg",
     "answer": "إريتريا",
     "explanation": "علم إريتريا."
@@ -499,23 +401,9 @@
   {
     "category": "خمن الدولة",
     "difficulty": "متدرج",
-    "question": "/flags/fk.svg",
-    "answer": "جزر فوكلاند",
-    "explanation": "علم جزر فوكلاند."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
     "question": "/flags/fm.svg",
     "answer": "ميكرونيزيا",
     "explanation": "علم ميكرونيزيا."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/fo.svg",
-    "answer": "جزر فارو",
-    "explanation": "علم جزر فارو."
   },
   {
     "category": "خمن الدولة",
@@ -555,37 +443,9 @@
   {
     "category": "خمن الدولة",
     "difficulty": "متدرج",
-    "question": "/flags/gf.svg",
-    "answer": "غويانا الفرنسية",
-    "explanation": "علم غويانا الفرنسية."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/gg.svg",
-    "answer": "غيرنزي",
-    "explanation": "علم غيرنزي."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
     "question": "/flags/gh.svg",
     "answer": "غانا",
     "explanation": "علم غانا."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/gi.svg",
-    "answer": "جبل طارق",
-    "explanation": "علم جبل طارق."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/gl.svg",
-    "answer": "غرينلاند",
-    "explanation": "علم غرينلاند."
   },
   {
     "category": "خمن الدولة",
@@ -604,13 +464,6 @@
   {
     "category": "خمن الدولة",
     "difficulty": "متدرج",
-    "question": "/flags/gp.svg",
-    "answer": "غوادلوب",
-    "explanation": "علم غوادلوب."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
     "question": "/flags/gq.svg",
     "answer": "غينيا الاستوائية",
     "explanation": "علم غينيا الاستوائية."
@@ -625,23 +478,9 @@
   {
     "category": "خمن الدولة",
     "difficulty": "متدرج",
-    "question": "/flags/gs.svg",
-    "answer": "جورجيا الجنوبية وجزر ساندويتش الجنوبية",
-    "explanation": "علم جورجيا الجنوبية وجزر ساندويتش الجنوبية."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
     "question": "/flags/gt.svg",
     "answer": "غواتيمالا",
     "explanation": "علم غواتيمالا."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/gu.svg",
-    "answer": "غوام",
-    "explanation": "علم غوام."
   },
   {
     "category": "خمن الدولة",
@@ -656,20 +495,6 @@
     "question": "/flags/gy.svg",
     "answer": "غيانا",
     "explanation": "علم غيانا."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/hk.svg",
-    "answer": "هونغ كونغ الصينية (منطقة إدارية خاصة)",
-    "explanation": "علم هونغ كونغ الصينية (منطقة إدارية خاصة)."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/hm.svg",
-    "answer": "جزيرة هيرد وجزر ماكدونالد",
-    "explanation": "علم جزيرة هيرد وجزر ماكدونالد."
   },
   {
     "category": "خمن الدولة",
@@ -715,31 +540,10 @@
   },
   {
     "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/il.svg",
-    "answer": "إسرائيل",
-    "explanation": "علم إسرائيل."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/im.svg",
-    "answer": "جزيرة مان",
-    "explanation": "علم جزيرة مان."
-  },
-  {
-    "category": "خمن الدولة",
     "difficulty": "سهل",
     "question": "/flags/in.svg",
     "answer": "الهند",
     "explanation": "علم الهند يتكون من ثلاثة أشرطة أفقية برتقالية وبيضاء وخضراء مع عجلة أشوكا الزرقاء في الوسط."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/io.svg",
-    "answer": "الإقليم البريطاني في المحيط الهندي",
-    "explanation": "علم الإقليم البريطاني في المحيط الهندي."
   },
   {
     "category": "خمن الدولة",
@@ -768,13 +572,6 @@
     "question": "/flags/it.svg",
     "answer": "إيطاليا",
     "explanation": "علم إيطاليا يتكون من ثلاثة أشرطة رأسية خضراء وبيضاء وحمراء."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/je.svg",
-    "answer": "جيرسي",
-    "explanation": "علم جيرسي."
   },
   {
     "category": "خمن الدولة",
@@ -859,13 +656,6 @@
     "question": "/flags/kw.svg",
     "answer": "الكويت",
     "explanation": "علم الكويت يتكون من شريط أزرق مثلثي على اليسار وثلاثة أشرطة أفقية خضراء وبيضاء وحمراء."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/ky.svg",
-    "answer": "جزر كايمان",
-    "explanation": "علم جزر كايمان."
   },
   {
     "category": "خمن الدولة",
@@ -982,13 +772,6 @@
   {
     "category": "خمن الدولة",
     "difficulty": "متدرج",
-    "question": "/flags/mf.svg",
-    "answer": "سان مارتن",
-    "explanation": "علم سان مارتن."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
     "question": "/flags/mg.svg",
     "answer": "مدغشقر",
     "explanation": "علم مدغشقر."
@@ -1031,37 +814,9 @@
   {
     "category": "خمن الدولة",
     "difficulty": "متدرج",
-    "question": "/flags/mo.svg",
-    "answer": "منطقة ماكاو الإدارية الخاصة",
-    "explanation": "علم منطقة ماكاو الإدارية الخاصة."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/mp.svg",
-    "answer": "جزر ماريانا الشمالية",
-    "explanation": "علم جزر ماريانا الشمالية."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/mq.svg",
-    "answer": "جزر المارتينيك",
-    "explanation": "علم جزر المارتينيك."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
     "question": "/flags/mr.svg",
     "answer": "موريتانيا",
     "explanation": "علم موريتانيا."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/ms.svg",
-    "answer": "مونتسرات",
-    "explanation": "علم مونتسرات."
   },
   {
     "category": "خمن الدولة",
@@ -1122,23 +877,9 @@
   {
     "category": "خمن الدولة",
     "difficulty": "متدرج",
-    "question": "/flags/nc.svg",
-    "answer": "كاليدونيا الجديدة",
-    "explanation": "علم كاليدونيا الجديدة."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
     "question": "/flags/ne.svg",
     "answer": "النيجر",
     "explanation": "علم النيجر."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/nf.svg",
-    "answer": "جزيرة نورفولك",
-    "explanation": "علم جزيرة نورفولك."
   },
   {
     "category": "خمن الدولة",
@@ -1184,13 +925,6 @@
   },
   {
     "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/nu.svg",
-    "answer": "نيوي",
-    "explanation": "علم نيوي."
-  },
-  {
-    "category": "خمن الدولة",
     "difficulty": "صعب",
     "question": "/flags/nz.svg",
     "answer": "نيوزيلندا",
@@ -1220,13 +954,6 @@
   {
     "category": "خمن الدولة",
     "difficulty": "متدرج",
-    "question": "/flags/pf.svg",
-    "answer": "بولينيزيا الفرنسية",
-    "explanation": "علم بولينيزيا الفرنسية."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
     "question": "/flags/pg.svg",
     "answer": "بابوا غينيا الجديدة",
     "explanation": "علم بابوا غينيا الجديدة."
@@ -1251,27 +978,6 @@
     "question": "/flags/pl.svg",
     "answer": "بولندا",
     "explanation": "علم بولندا يتكون من شريطين أفقيين أبيض فوق أحمر."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/pm.svg",
-    "answer": "سان بيير ومكويلون",
-    "explanation": "علم سان بيير ومكويلون."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/pn.svg",
-    "answer": "جزر بيتكيرن",
-    "explanation": "علم جزر بيتكيرن."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/pr.svg",
-    "answer": "بورتوريكو",
-    "explanation": "علم بورتوريكو."
   },
   {
     "category": "خمن الدولة",
@@ -1307,13 +1013,6 @@
     "question": "/flags/qa.svg",
     "answer": "قطر",
     "explanation": "علم قطر مميز بلونه العنابي (القرمزي) ذو الثمانية رؤوس الأسنان البيضاء."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/re.svg",
-    "answer": "روينيون",
-    "explanation": "علم روينيون."
   },
   {
     "category": "خمن الدولة",
@@ -1388,23 +1087,9 @@
   {
     "category": "خمن الدولة",
     "difficulty": "متدرج",
-    "question": "/flags/sh.svg",
-    "answer": "سانت هيلينا",
-    "explanation": "علم سانت هيلينا."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
     "question": "/flags/si.svg",
     "answer": "سلوفينيا",
     "explanation": "علم سلوفينيا."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/sj.svg",
-    "answer": "سفالبارد وجان ماين",
-    "explanation": "علم سفالبارد وجان ماين."
   },
   {
     "category": "خمن الدولة",
@@ -1471,13 +1156,6 @@
   },
   {
     "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/sx.svg",
-    "answer": "سانت مارتن",
-    "explanation": "علم سانت مارتن."
-  },
-  {
-    "category": "خمن الدولة",
     "difficulty": "متوسط",
     "question": "/flags/sy.svg",
     "answer": "سوريا",
@@ -1493,23 +1171,9 @@
   {
     "category": "خمن الدولة",
     "difficulty": "متدرج",
-    "question": "/flags/tc.svg",
-    "answer": "جزر توركس وكايكوس",
-    "explanation": "علم جزر توركس وكايكوس."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
     "question": "/flags/td.svg",
     "answer": "تشاد",
     "explanation": "علم تشاد."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/tf.svg",
-    "answer": "الأقاليم الجنوبية الفرنسية",
-    "explanation": "علم الأقاليم الجنوبية الفرنسية."
   },
   {
     "category": "خمن الدولة",
@@ -1531,13 +1195,6 @@
     "question": "/flags/tj.svg",
     "answer": "طاجيكستان",
     "explanation": "علم طاجيكستان."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/tk.svg",
-    "answer": "توكيلاو",
-    "explanation": "علم توكيلاو."
   },
   {
     "category": "خمن الدولة",
@@ -1591,13 +1248,6 @@
   {
     "category": "خمن الدولة",
     "difficulty": "متدرج",
-    "question": "/flags/tw.svg",
-    "answer": "تايوان",
-    "explanation": "علم تايوان."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
     "question": "/flags/tz.svg",
     "answer": "تنزانيا",
     "explanation": "علم تنزانيا."
@@ -1615,13 +1265,6 @@
     "question": "/flags/ug.svg",
     "answer": "أوغندا",
     "explanation": "علم أوغندا."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/um.svg",
-    "answer": "جزر الولايات المتحدة النائية",
-    "explanation": "علم جزر الولايات المتحدة النائية."
   },
   {
     "category": "خمن الدولة",
@@ -1668,20 +1311,6 @@
   {
     "category": "خمن الدولة",
     "difficulty": "متدرج",
-    "question": "/flags/vg.svg",
-    "answer": "جزر فيرجن البريطانية",
-    "explanation": "علم جزر فيرجن البريطانية."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/vi.svg",
-    "answer": "جزر فيرجن الأمريكية",
-    "explanation": "علم جزر فيرجن الأمريكية."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
     "question": "/flags/vn.svg",
     "answer": "فيتنام",
     "explanation": "علم فيتنام."
@@ -1696,13 +1325,6 @@
   {
     "category": "خمن الدولة",
     "difficulty": "متدرج",
-    "question": "/flags/wf.svg",
-    "answer": "جزر والس وفوتونا",
-    "explanation": "علم جزر والس وفوتونا."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
     "question": "/flags/ws.svg",
     "answer": "ساموا",
     "explanation": "علم ساموا."
@@ -1713,13 +1335,6 @@
     "question": "/flags/ye.svg",
     "answer": "اليمن",
     "explanation": "علم اليمن."
-  },
-  {
-    "category": "خمن الدولة",
-    "difficulty": "متدرج",
-    "question": "/flags/yt.svg",
-    "answer": "مايوت",
-    "explanation": "علم مايوت."
   },
   {
     "category": "خمن الدولة",
