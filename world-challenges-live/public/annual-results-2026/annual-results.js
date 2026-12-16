@@ -1,5 +1,6 @@
 const IMAGE_ROOT = '/annual-results-2026/assets/';
-const images = Array.from({ length: 40 }, (_, index) => `${IMAGE_ROOT}result-${String(index + 1).padStart(2, '0')}.webp`);
+const ASSET_VERSION = 'v=3';
+const images = Array.from({ length: 40 }, (_, index) => `${IMAGE_ROOT}result-${String(index + 1).padStart(2, '0')}.webp?${ASSET_VERSION}`);
 const rotatingImages = [36, 37, 38, 39];
 
 const signs = [
@@ -68,16 +69,8 @@ function reveal(sign) {
   selectedSign = sign;
   const imageIndex = buildImageQueue(sign);
   document.documentElement.style.setProperty('--accent', sign.accent);
-  document.querySelector('#resultCode').textContent = `FILE 2026 / ${String(signs.indexOf(sign) + 1).padStart(2, '0')}`;
-  document.querySelector('#resultBadge').textContent = `نتيجة ${sign.name} — غير قابلة للاستئناف`;
   document.querySelector('#resultImage').src = images[imageIndex];
   document.querySelector('#resultImage').alt = `نتيجة فكاهية لبرج ${sign.name}`;
-  document.querySelector('#resultSign').textContent = `${sign.symbol} ${sign.name}`;
-  document.querySelector('#resultTitle').textContent = sign.title;
-  document.querySelector('#resultText').textContent = sign.text;
-  document.querySelector('#laughText').textContent = sign.laugh;
-  document.querySelector('#noteTitle').textContent = `ملاحظة لجنة تقييم ${sign.name}`;
-  document.querySelector('#noteText').textContent = sign.note;
   resultStage.hidden = false;
   resultCard.style.setProperty('--accent', sign.accent);
   resultCard.classList.remove('reveal-now');

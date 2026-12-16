@@ -20,8 +20,13 @@ assert.equal(fixedGroups.length, 12, 'يجب ربط 12 برجًا');
 assert.ok(fixedGroups.every((group) => group.length === 3 && new Set(group).size === 3), 'كل برج يجب أن يملك 3 صور ثابتة مختلفة');
 assert.deepEqual(fixedGroups.flat().sort((a, b) => a - b), Array.from({ length: 36 }, (_, index) => index), 'الصور الثابتة يجب أن تغطي أول 36 صورة دون تكرار');
 assert.deepEqual(rotating, [36, 37, 38, 39], 'صور التدوير العامة يجب أن تكون آخر 4 صور');
-assert.match(html, /annual-results\.css\?v=2/, 'نسخة CSS الجديدة غير مربوطة في الصفحة');
-assert.match(html, /annual-results\.js\?v=2/, 'نسخة JavaScript الجديدة غير مربوطة في الصفحة');
+assert.match(html, /نتيجة أعمال السنة الرسمية 😂/, 'عنوان النتيجة الرسمية غير موجود');
+assert.match(html, /<strong class="result-year">2026<\/strong>/, 'سنة النتيجة غير موجودة');
+assert.doesNotMatch(html, /CHOOSE YOUR FILE|ANNUAL VERDICT|الملف اتفتح|النتيجة الرسمية غير الرسمية/, 'ما زال هناك نص قديم في صفحة النتيجة');
+assert.match(html, /annual-results\.css\?v=3/, 'نسخة CSS الجديدة غير مربوطة في الصفحة');
+assert.match(html, /annual-results\.js\?v=3/, 'نسخة JavaScript الجديدة غير مربوطة في الصفحة');
+assert.match(js, /const ASSET_VERSION = 'v=3'/, 'صور الكروت تحتاج إلى كسر كاش جديد');
+assert.match(js, /result-\$\{String\(index \+ 1\)\.padStart\(2, '0'\)\}\.webp\?\$\{ASSET_VERSION\}/, 'روابط صور الكروت لا تستخدم نسخة الكاش الجديدة');
 assert.match(css, /\.result-art-wrap img\{[^}]*object-fit:contain;object-position:center;/, 'صورة الكارت يجب أن تظهر كاملة دون قص');
 
 console.log('Annual results 2026 assets: OK (40 WebP, 3 fixed per sign, 4 rotating)');
