@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'lgs_zodiac_prediction_state_v1';
+  const STORAGE_KEY = 'lgs_zodiac_prediction_state_v2';
   const WHEEL_SLOTS = 5;
   const SIGN_COLORS = {
     aries: '#ff7b68', taurus: '#f4c96b', gemini: '#a58cff', cancer: '#79cfff',
@@ -17,6 +17,7 @@
   const resetCycleButton = $('resetCycleButton');
   const nextCardButton = $('nextCardButton');
   const chooseAnotherButton = $('chooseAnotherButton');
+  const resetPageButton = $('resetPageButton');
   const toast = $('toast');
   const audio = {
     start: new Audio('/sounds/start.mp3'),
@@ -56,14 +57,14 @@
   function readSaved() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-      return saved && saved.version === 1 ? saved : null;
+      return saved && saved.version === 2 ? saved : null;
     } catch (error) { return null; }
   }
 
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        version: 1,
+        version: 2,
         selectedSignId: state.selectedSignId,
         usedBySign: state.usedBySign,
         lastCardId: state.lastCardId,
@@ -172,6 +173,7 @@
     $('cardIndex').textContent = card.id.split('-').pop();
     $('cardSymbol').textContent = sign.symbol;
     $('cardSignName').textContent = sign.name;
+    $('signTagline').textContent = sign.tag || 'للتسلية والضحك';
     $('fortuneTitle').textContent = card.title || 'الحظ بطريقته الكوميدية';
     $('fortuneText').textContent = card.text;
     const art = $('fortuneArt');
@@ -254,13 +256,38 @@
     showToast(`بدأت دورة جديدة لبرج ${sign.name}`);
   }
 
+  function resetPage() {
+    if (!window.confirm('إعادة ضبط الصفحة بالكامل والبدء من أول برج؟')) return;
+    state.selectedSignId = null;
+    state.usedBySign = {};
+    state.lastCardId = null;
+    state.spinning = false;
+    state.wheelRotation = 0;
+    luckWheel.style.transform = '';
+    luckWheel.classList.remove('is-spinning');
+    revealStage.hidden = true;
+    arena.classList.add('is-locked');
+    spinButton.disabled = true;
+    resetCycleButton.hidden = true;
+    $('deckStatusDot').classList.remove('is-complete');
+    localStorage.removeItem(STORAGE_KEY);
+    $('selectedSignLabel').textContent = 'اختر برجك أولًا';
+    $('deckStatus').textContent = 'اختار برجك عشان تبدأ';
+    $('cycleStatus').textContent = 'لم تبدأ أي دورة بعد';
+    renderSigns();
+    renderWheel();
+    applySignTheme(null);
+    focusSection(document.querySelector('.sign-stage'));
+    showToast('تمت إعادة ضبط هبد الفلك بالكامل');
+  }
+
   function setSign(signId) {
     if (state.data?.signs.some((sign) => sign.id === signId)) selectSign(signId);
   }
 
   async function boot() {
     try {
-      const response = await fetch('/zodiac/predictions.json?v=3', { cache: 'no-store' });
+      const response = await fetch('/zodiac/predictions.json?v=4', { cache: 'no-store' });
       if (!response.ok) throw new Error('prediction bank unavailable');
       state.data = await response.json();
       const saved = readSaved();
@@ -293,6 +320,7 @@
 
   spinButton.addEventListener('click', spin);
   resetCycleButton.addEventListener('click', resetCycle);
+  resetPageButton.addEventListener('click', resetPage);
   nextCardButton.addEventListener('click', () => { revealStage.hidden = true; spin(); });
   chooseAnotherButton.addEventListener('click', () => { revealStage.hidden = true; focusSection(document.querySelector('.sign-stage')); });
   boot();

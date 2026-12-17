@@ -12,6 +12,7 @@ const signIds = new Set();
 const cardIds = new Set();
 for (const sign of bank.signs) {
   assert.ok(sign.id && sign.name && sign.symbol, 'بيانات البرج ناقصة');
+  assert.ok(sign.tag, `tagline ناقص في برج ${sign.name}`);
   assert.equal(sign.cards.length, 5, `البرج ${sign.name} يجب أن يملك 5 بطاقات`);
   assert.ok(!signIds.has(sign.id), `معرف برج مكرر: ${sign.id}`);
   signIds.add(sign.id);
@@ -24,7 +25,9 @@ for (const sign of bank.signs) {
 
 assert.match(zodiacJs, /function targetRotationForCard\(targetIndex\)/, 'محاذاة توقف العجلة غير موجودة');
 assert.doesNotMatch(zodiacJs, /window\.scrollTo\(/, 'صفحة الأبراج لا يجب أن تتحرك تلقائيًا');
-assert.match(zodiacHtml, /zodiac\.css\?v=3/, 'نسخة CSS لم تُحدّث');
-assert.match(zodiacHtml, /zodiac\.js\?v=3/, 'نسخة JavaScript لم تُحدّث');
+assert.match(zodiacHtml, /id="resetPageButton"/, 'زر إعادة الضبط الشامل غير موجود');
+assert.match(zodiacJs, /function resetPage\(\)/, 'وظيفة إعادة الضبط الشامل غير موجودة');
+assert.match(zodiacHtml, /zodiac\.css\?v=4/, 'نسخة CSS لم تُحدّث');
+assert.match(zodiacHtml, /zodiac\.js\?v=4/, 'نسخة JavaScript لم تُحدّث');
 
 console.log(`Zodiac quality: OK (${signIds.size} signs, ${cardIds.size} unique cards)`);
