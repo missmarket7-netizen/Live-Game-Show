@@ -1,4 +1,4 @@
-const CACHE_NAME = "wcq-v20261202-live-game-show-v10";
+const CACHE_NAME = "wcq-v20261217-live-game-show-v11";
 const APP_SHELL = [
 "/",
 "/index.html",
@@ -33,6 +33,7 @@ const APP_SHELL = [
 ];
 const MEDIA_PREFIX = /^\/(flags|guess|name|images|sounds)\//;
 const MAROO_PREFIX = /^\/studio\/maroo(?:\/|$)/;
+const ZODIAC_PREFIX = /^\/zodiac(?:\/|$)/;
 self.addEventListener("install", (event) => {
 event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
@@ -42,7 +43,7 @@ event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => ke
 self.addEventListener("fetch", (event) => {
 const request = event.request;
 const url = new URL(request.url);
-if (request.method !== "GET" || url.pathname.startsWith("/api/") || url.pathname.startsWith("/live/") || MAROO_PREFIX.test(url.pathname)) return;
+if (request.method !== "GET" || url.pathname.startsWith("/api/") || url.pathname.startsWith("/live/") || MAROO_PREFIX.test(url.pathname) || ZODIAC_PREFIX.test(url.pathname)) return;
 /* الوسائط الثابتة: cache-first مع تحديث خلفي — لا سقوط عند اهتزاز الشبكة */
 if (url.origin === self.location.origin && MEDIA_PREFIX.test(url.pathname)) {
 event.respondWith((async () => {

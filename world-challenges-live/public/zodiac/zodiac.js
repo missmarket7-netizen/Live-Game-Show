@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'lgs_zodiac_prediction_state_v2';
+  const STORAGE_KEY = 'lgs_zodiac_prediction_state_v3';
   const WHEEL_SLOTS = 5;
   const SIGN_COLORS = {
     aries: '#ff7b68', taurus: '#f4c96b', gemini: '#a58cff', cancer: '#79cfff',
@@ -287,7 +287,9 @@
 
   async function boot() {
     try {
-      const response = await fetch('/zodiac/predictions.json?v=4', { cache: 'no-store' });
+      localStorage.removeItem('lgs_zodiac_prediction_state_v1');
+      localStorage.removeItem('lgs_zodiac_prediction_state_v2');
+      const response = await fetch('/zodiac/predictions.json?v=5&fresh=20261217', { cache: 'no-store' });
       if (!response.ok) throw new Error('prediction bank unavailable');
       state.data = await response.json();
       const saved = readSaved();

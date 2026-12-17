@@ -1190,7 +1190,11 @@ app.use(express.static(staticRoot, {
   maxAge: process.env.NODE_ENV === "production" ? "1h" : 0,
   setHeaders(res, filePath) {
     const requestUrl = String(res.req && res.req.url || "");
-    if (/\.html$/i.test(filePath)) {
+    if (/^\/zodiac(?:\/|$)/i.test(new URL(requestUrl, "http://localhost").pathname) || /\/public\/zodiac(?:\/|$)/i.test(filePath)) {
+      res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
+      res.setHeader("Pragma", "no-cache");
+      res.setHeader("Expires", "0");
+    } else if (/\.html$/i.test(filePath)) {
       res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
     } else if (/[?&]v=[^&]+/i.test(requestUrl)) {
       res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
