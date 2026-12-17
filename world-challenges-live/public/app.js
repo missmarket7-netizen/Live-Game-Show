@@ -37,12 +37,12 @@ let pendingServerOutputSnapshot = null;
 let serverOutputPublishTimer = 0;
 let lastServerOutputSentAt = 0;
 const handledStudioScoreCommands = new Set();
-const SAVED_KEY = 'lgs_saved_sets_v7';
-const HISTORY_KEY = 'lgs_question_history_v7';
+const SAVED_KEY = 'lgs_saved_sets_v8';
+const HISTORY_KEY = 'lgs_question_history_v8';
 const SOUND_KEY = 'lgs_sound_v7';
 const THEME_KEY = 'lgs_theme_v1';
-const GAME_SESSION_KEY = 'lgs_active_show_session_v1';
-const GAME_SESSION_VERSION = 1;
+const GAME_SESSION_KEY = 'lgs_active_show_session_v2';
+const GAME_SESSION_VERSION = 2;
 const $ = (id) => document.getElementById(id);
 const safeOn = (id, evt, fn) => { const el = $(id); if (el) el.addEventListener(evt, fn); return el; };
 const $$ = (s) => Array.from(document.querySelectorAll(s));
@@ -1691,6 +1691,33 @@ function resetMatch() {
   state.shieldBoys = false;
   state.x2Active = false;
 }
+
+async function resetQuestionCycle() {
+  const button = $('resetQuestionCycleBtn');
+  if (button) button.disabled = true;
+  showLoading('نصفر الدورة ونجهز كل الفئات من البداية...');
+  try {
+    const response = await operatorApiFetch('/api/reset-cycle', { method: 'POST' });
+    if (!response.ok) {
+      showToast(response.status === 401 ? 'أدخل مفتاح المشغل أولًا لتصفير الدورة' : 'تعذر تصفير دورة الأسئلة', 'QUESTION CYCLE');
+      return;
+    }
+    localStorage.removeItem(HISTORY_KEY);
+    localStorage.removeItem(SAVED_KEY);
+    clearGameSession();
+    state.questionHistory = [];
+    state.questions = [];
+    state.fullShowRounds = [];
+    showToast('تم تصفير الدورة — كل الفئات جاهزة من البداية', 'QUESTION CYCLE');
+    window.setTimeout(() => window.location.reload(), 500);
+  } catch (error) {
+    showToast('تعذر الاتصال لتصفير دورة الأسئلة', 'QUESTION CYCLE');
+  } finally {
+    hideLoading();
+    if (button) button.disabled = false;
+  }
+}
+
 async function aiSingleRound() {
   const chosenCat = $('category').value || 'اختيارات متنوعة';
   const chosenDiff = $('difficulty').value || 'متوسط';
@@ -2170,6 +2197,7 @@ function initSetup() {
   safeOn('savedQuestionsBtn', 'click', openSaved);
   safeOn('setupSoundBtn', 'click', toggleSound);
   initStudioPanel();
+  safeOn('resetQuestionCycleBtn', 'click', resetQuestionCycle);
 }
 
 function initGame() {
@@ -2249,6 +2277,9 @@ function initFloatingSound() {
 
 function init() {
   try { hideLoading(); } catch (e) {}
+  try {
+    ['lgs_active_show_session_v1', 'lgs_question_history_v7', 'lgs_saved_sets_v7'].forEach((key) => localStorage.removeItem(key));
+  } catch (e) {}
   // إزالة أي طبقة قد تحجب النقرات
   try {
     document.querySelectorAll('.overlay, .captain-reveal, .loading-overlay, #x2AttentionOverlay, #liveFollowCard').forEach((el) => {

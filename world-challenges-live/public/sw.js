@@ -1,4 +1,4 @@
-const CACHE_NAME = "wcq-v20261217-live-game-show-v11";
+const CACHE_NAME = "wcq-v20261217-live-game-show-v12";
 const APP_SHELL = [
 "/",
 "/index.html",
@@ -7,7 +7,7 @@ const APP_SHELL = [
 "/flag-view.js?v=20261202-flag-media-v1",
 "/flag-path-resolver.js?v=20261202-flag-resolver-v2",
 "/flag-name-resolver.js?v=20261201-resolver-v1",
-"/app.js?v=119-live-audience-comments",
+"/app.js?v=20261217-question-cycle-v2",
 "/style.css?v=20261202-show-floor-v5",
 "/arena-extras.css?v=120",
 "/manifest.json?v=20261106",

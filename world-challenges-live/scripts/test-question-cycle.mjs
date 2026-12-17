@@ -5,6 +5,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = process.cwd();
+const appSource = fs.readFileSync(path.join(root, 'public', 'app.js'), 'utf8');
+const indexSource = fs.readFileSync(path.join(root, 'public', 'index.html'), 'utf8');
+assert.match(appSource, /GAME_SESSION_VERSION = 2/, 'جلسة الأسئلة القديمة يجب ألا تُستعاد');
+assert.match(appSource, /function resetQuestionCycle\(\)/, 'وظيفة تصفير دورة الأسئلة غير موجودة');
+assert.match(indexSource, /id="resetQuestionCycleBtn"/, 'زر تصفير دورة الأسئلة غير موجود');
 const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'world-challenges-cycle-'));
 const tempQuestions = path.join(tempRoot, 'questions');
 fs.mkdirSync(tempQuestions, { recursive: true });
