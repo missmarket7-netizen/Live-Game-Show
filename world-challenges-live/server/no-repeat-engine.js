@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const VERSION = "NO_REPEAT_ENGINE_V2";
+const VERSION = "NO_REPEAT_ENGINE_V3_BALANCED_CATEGORIES";
 const LOCK_HOURS = 48;
 const SOFT_LOCK_HOURS = 24;
 
@@ -516,7 +516,7 @@ function applyFilters(pool, count, category, difficulty) {
   }
   return working;
 }
-function pickBalanced(items, count) {
+function pickBalanced(items, count, categoryUsage = new Map()) {
   const source = (items || []).filter(Boolean);
   if (!source.length || count <= 0) return [];
 
@@ -537,12 +537,12 @@ function pickBalanced(items, count) {
     }
   }
 
-  const priorityCategories = ["دين", "ما الغريب؟"];
-  const availablePriority = priorityCategories.filter((category) => groups.has(category));
-  const remainingCategories = shuffle(
-    Array.from(groups.keys()).filter((category) => !priorityCategories.includes(category))
-  );
-  const categories = availablePriority.concat(remainingCategories);
+  // لا نرفع فئة ثابتة إلى المقدمة؛ نبدأ بالأقل ظهورًا في السجل الدائم
+  // حتى لا تهيمن الأعلام أو أي بنك كبير على الخلط عبر عدة طلبات.
+  const categories = shuffle(Array.from(groups.keys())).sort((a, b) => {
+    const usageDelta = Number(categoryUsage.get(a) || 0) - Number(categoryUsage.get(b) || 0);
+    return usageDelta || (Math.random() - 0.5);
+  });
   const difficulties = ["سهل", "متوسط", "صعب"];
   const selected = [];
   const used = new Set();
@@ -613,21 +613,30 @@ async function selectPersistentQuestions({ bank, count, category, difficulty, av
   const preferred = unused.filter((q) => !avoidSet.has(questionKey(q)));
   const filteredPreferred = applyFilters(preferred, requestedCount, category, difficulty);
   const filteredUnused = applyFilters(unused, requestedCount, category, difficulty);
-  let selected = pickBalanced(filteredPreferred, requestedCount);
+  const categoryUsage = new Map();
+  for (const q of bank) {
+    const usageEntry = usage.get(questionKey(q));
+    if (!usageEntry) continue;
+    const qCategory = q.category || "متنوع";
+    categoryUsage.set(qCategory, (categoryUsage.get(qCategory) || 0) + Number(usageEntry.times || 0));
+  }
+  let selected = pickBalanced(filteredPreferred, requestedCount, categoryUsage);
 
   // In mixed mode only, consume the remaining global bank if a category is exhausted.
   if (mixed && selected.length < requestedCount) {
     const selectedKeys = new Set(selected.map(questionKey));
     selected = selected.concat(pickBalanced(
       filteredUnused.filter((q) => !selectedKeys.has(questionKey(q))),
-      requestedCount - selected.length
+      requestedCount - selected.length,
+      categoryUsage
     ));
   }
   if (mixed && selected.length < requestedCount) {
     const selectedKeys = new Set(selected.map(questionKey));
     selected = selected.concat(pickBalanced(
       unused.filter((q) => !selectedKeys.has(questionKey(q))),
-      requestedCount - selected.length
+      requestedCount - selected.length,
+      categoryUsage
     ));
   }
 
@@ -804,5 +813,5 @@ export function installNoRepeatEngine(app) {
     }
   });
 
-  console.log("✅ NO_REPEAT_ENGINE_V2 installed");
+  console.log(`✅ ${VERSION} installed`);
 }
