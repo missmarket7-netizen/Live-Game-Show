@@ -9,6 +9,7 @@ const marooDir = path.join(root, 'public/studio/maroo');
 const modelsDir = path.join(marooDir, 'models');
 const wasmDir = path.join(marooDir, 'wasm');
 const outDir = path.join(marooDir, 'assets');
+const stageDir = path.join(root, 'public/studio/maroo-stage');
 const models = [
   { name: 'face_landmarker.task', url: 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task', sha256: '64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff' },
   { name: 'pose_landmarker_lite.task', url: 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task', sha256: '59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a' },
@@ -37,7 +38,7 @@ async function verifiedModel(model) {
   console.log(`Verified ${model.name} (${bytes.length} bytes, sha256 ${actual})`);
 }
 
-await Promise.all([mkdir(modelsDir, { recursive: true }), mkdir(wasmDir, { recursive: true }), mkdir(outDir, { recursive: true }), mkdir(path.join(marooDir, 'licenses'), { recursive: true })]);
+await Promise.all([mkdir(modelsDir, { recursive: true }), mkdir(path.join(stageDir, 'assets'), { recursive: true }), mkdir(wasmDir, { recursive: true }), mkdir(outDir, { recursive: true }), mkdir(path.join(marooDir, 'licenses'), { recursive: true })]);
 for (const model of models) await verifiedModel(model);
 const mediaPipeWasm = path.join(root, 'node_modules/@mediapipe/tasks-vision/wasm');
 for (const file of wasmFiles) {
@@ -67,4 +68,18 @@ await build({
   logLevel: 'info'
 });
 await normalizeGeneratedJavaScript(path.join(outDir, 'maroo-app.js'));
-console.log('Maroo runtime, pinned model files, licenses, and self-hosted MediaPipe WASM are ready.');
+await copyFile(path.join(root, 'artifacts/maroo/maroo-rigged-v1.glb'), path.join(stageDir, 'assets/maroo-rigged-v1.glb'));
+await build({
+  entryPoints: [path.join(stageDir, 'stage-3d.js')],
+  outfile: path.join(stageDir, 'assets/maroo-stage-3d.js'),
+  bundle: true,
+  format: 'iife',
+  platform: 'browser',
+  target: ['es2020'],
+  minify: true,
+  legalComments: 'eof',
+  sourcemap: false,
+  logLevel: 'info'
+});
+await normalizeGeneratedJavaScript(path.join(stageDir, 'assets/maroo-stage-3d.js'));
+console.log('Maroo runtime, optional transition-stage GLB, pinned model files, licenses, and self-hosted MediaPipe WASM are ready.');
