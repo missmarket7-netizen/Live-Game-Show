@@ -82,6 +82,40 @@ export function bodyArmRotations(points, neutral = null, limit = 0.7) {
   return targets;
 }
 
+export function legSample(points, side) {
+  if (!Array.isArray(points) || points.length < 33) return null;
+  const indices = side === 'left' ? [23, 25, 27, 29, 31] : [24, 26, 28, 30, 32];
+  const [hip, knee, ankle, heel, toe] = indices.map((index) => points[index]);
+  const joints = [hip, knee, ankle];
+  if (!joints.every((point) => point && Number.isFinite(point.x) && Number.isFinite(point.y))) return null;
+  if (Math.min(...joints.map((point) => point.visibility ?? 1)) < 0.25) return null;
+  const thighLine = angle2D(hip, knee);
+  const shinLine = angle2D(knee, ankle);
+  const upper = thighLine + Math.PI / 2;
+  const lower = shinLine - thighLine;
+  const foot = heel && toe && Math.min(heel.visibility ?? 1, toe.visibility ?? 1) >= 0.2
+    ? angle2D(heel, toe) - shinLine
+    : 0;
+  return {
+    upper: clamp(upper, -2.4, 2.4),
+    lower: clamp(lower, -2.4, 2.4),
+    foot: clamp(foot, -1.4, 1.4)
+  };
+}
+
+export function bodyLegRotations(points, neutral = null, limit = 0.7) {
+  const targets = {};
+  for (const side of ['left', 'right']) {
+    const angles = legSample(points, side);
+    targets[side] = angles ? {
+      upper: (angles.upper - (neutral?.[`${side}UpperLeg`] || 0)) * limit,
+      lower: (angles.lower - (neutral?.[`${side}LowerLeg`] || 0)) * limit,
+      foot: (angles.foot - (neutral?.[`${side}Foot`] || 0)) * limit
+    } : { upper: 0, lower: 0, foot: 0 };
+  }
+  return targets;
+}
+
 export function fingerFlexion(points) {
   if (!Array.isArray(points) || points.length < 3) return 0;
   const [tip, joint, base] = points;

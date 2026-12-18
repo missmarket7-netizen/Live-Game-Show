@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { applyNeutral, bodyArmRotations, calibrateNeutral, clamp, fingerFlexion, landmarkToAvatarPoint, smoothLandmarks, smoothValue } from "./tracking-math.js";
+import { applyNeutral, bodyArmRotations, bodyLegRotations, calibrateNeutral, clamp, fingerFlexion, landmarkToAvatarPoint, legSample, smoothLandmarks, smoothValue } from "./tracking-math.js";
 
 test("smoothValue clamps alpha and initializes from first valid sample", () => {
   assert.equal(smoothValue(undefined, 10, 0.2), 10);
@@ -54,5 +54,24 @@ test("body arm targets return to rest when pose or either arm is lost", () => {
   const result = bodyArmRotations(pose, null, 0.5);
   assert.ok(Math.abs(result.left.upper - Math.PI / 4) < 1e-9);
   assert.ok(Math.abs(result.left.forearm - Math.PI / 4) < 1e-9);
+  assert.deepEqual(result.right, rest.right);
+});
+
+test("leg targets cover thighs, shins, and feet while failing closed for missing landmarks", () => {
+  const rest = { left: { upper: 0, lower: 0, foot: 0 }, right: { upper: 0, lower: 0, foot: 0 } };
+  assert.equal(legSample(null, "left"), null);
+  assert.deepEqual(bodyLegRotations(null), rest);
+
+  const pose = Array.from({ length: 33 }, () => ({ x: 0, y: 0, z: 0, visibility: 1 }));
+  pose[23] = { x: 0, y: 0, visibility: 1 };
+  pose[25] = { x: 0.5, y: 0.5, visibility: 1 };
+  pose[27] = { x: 0.7, y: 1, visibility: 1 };
+  pose[29] = { x: 0.7, y: 1.05, visibility: 1 };
+  pose[31] = { x: 0.95, y: 1.05, visibility: 1 };
+  pose[24] = { x: 0, y: 0, visibility: 0.1 };
+  const result = bodyLegRotations(pose, null, 0.5);
+  assert.ok(Number.isFinite(result.left.upper));
+  assert.ok(Number.isFinite(result.left.lower));
+  assert.ok(Number.isFinite(result.left.foot));
   assert.deepEqual(result.right, rest.right);
 });

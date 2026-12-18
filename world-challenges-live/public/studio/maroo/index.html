@@ -49,18 +49,34 @@
           <p id="cameraDevicesStatus" class="status-line" role="status" aria-live="polite">تظهر أسماء الكاميرات بعد منح الإذن. الهاتف لا يظهر على اللابتوب إلا إذا عرضه نظام Android ككاميرا.</p>
           <div class="video-frame"><video id="cameraPreview" playsinline muted aria-label="معاينة الكاميرا المحلية"></video><span>معاينة محلية</span></div>
           <div class="button-row calibration-row"><button id="calibrate" class="secondary" type="button" disabled>معايرة الوضع الطبيعي</button><label class="limit-control">حد الحركة <input id="motionLimit" type="range" min="35" max="100" value="70"><output id="motionLimitValue">70%</output></label></div>
-          <p class="note">تُجرى الاستدلالات بمعدل منخفض لتقليل الحمل. تتبع الرأس والذراعين والأصابع تقريب مبسّط ويتأثر بوضع الكاميرا والهيكل.</p>
+          <p class="note">تُجرى الاستدلالات بمعدل منخفض لتقليل الحمل. يتضمن المسار الرأس والذراعين والأرجل والأصابع عند توفر عظامها، مع عودة آمنة للصفر عند فقدان العلامات أو عدم وجود العظام.</p>
         </section>
 
         <section class="card">
           <h2>٣. مزامنة الفم الاختيارية</h2>
           <button id="startMic" class="secondary" type="button" disabled>السماح بالميكروفون</button>
           <p id="micStatus" class="status-line" role="status" aria-live="polite">الميكروفون متوقف. إذنه منفصل واختياري.</p>
-          <p class="note">محاكاة لحركة الفم بحسب مستوى amplitude الصوتي فقط؛ ليست تعرفًا على phonemes أو الكلام.</p>
+          <p id="audioLevel" class="status-line">الصوت: 0% · RMS 0.000</p>
+          <p class="note">محاكاة لحركة الفم بقياس RMS وPeak محليًا وتحويلهما إلى فتح فم amplitude فقط؛ ليست تعرفًا على phonemes أو الكلام.</p>
+        </section>
+
+        <section class="card">
+          <h2>٤. طبقة العرض التجريبية</h2>
+          <label class="merge-toggle"><input id="marooFeatureToggle" type="checkbox"><span class="merge-switch" aria-hidden="true"></span><span><b>Feature Flag محلي</b><small>مغلق افتراضيًا ولا يغيّر مخرج البرنامج</small></span></label>
+          <p id="marooFeatureStatus" class="status-line" role="status" aria-live="polite">متوقف افتراضيًا لحماية مخرج البث.</p>
+          <div class="button-row presentation-row" role="group" aria-label="حالات ماروو التجريبية">
+            <button class="secondary" type="button" data-presentation-state="welcome" aria-pressed="false">ترحيب</button>
+            <button class="secondary" type="button" data-presentation-state="win" aria-pressed="false">فوز</button>
+            <button class="secondary" type="button" data-presentation-state="loss" aria-pressed="false">هزيمة</button>
+            <button class="secondary" type="button" data-presentation-state="dance" aria-pressed="false">رقص</button>
+            <button class="secondary" type="button" data-presentation-state="idle" aria-pressed="true">إيقاف</button>
+          </div>
+          <p id="motionStatus" class="status-line">Motion Bridge محلي جاهز؛ القياس يظهر عند تشغيل التتبع.</p>
+          <p class="note">هذه الحالات إيماءات أولية فوق الـRig، وليست بديلًا عن حركات خارجية مضمّنة. تبقى داخل مختبر ماروو حتى مراجعة OBS.</p>
         </section>
 
         <section class="card output-mode-card">
-          <h2>٤. مخرج الشخصية المحلي</h2>
+          <h2>٥. مخرج الشخصية المحلي</h2>
           <label class="background-control" for="outputBackground"><span>خلفية وضع الإخراج</span><select id="outputBackground"><option value="transparent">شفافة لمصدر Browser محلي</option><option value="green">أخضر لالتقاط الشاشة/اختبار المفتاح اللوني</option></select></label>
           <button id="enterOutputMode" class="primary output-mode-button" type="button" disabled>ملء الشاشة بالشخصية</button>
           <p class="note">يعرض هذا الوضع الشخصية محليًا فقط ولا ينشئ اتصالًا بـTikTok. يلزم اختبار طريقة التقاط الهاتف على اللابتوب وبرنامج البث قبل اعتمادها.</p>
@@ -68,7 +84,7 @@
 
         <section class="card limits-card">
           <h2>ملاحظات وحدود</h2>
-          <ul><li>إذا اختفت الكاميرا يُصفّر التتبع وتظهر حالة إعادة المحاولة.</li><li>لا تُتبع الأرجل في هذا الإصدار.</li><li>لا يمكن تحريك الشعر إن لم يحتو ملف VRM على عظام شعر مناسبة.</li><li>الاستجابة تعتمد على ملف VRM والجهاز والإضاءة؛ لم تُثبت الدقة أو الجاهزية الإنتاجية على أجهزة بعينها.</li></ul>
+          <ul><li>إذا اختفت الكاميرا يُصفّر التتبع وتظهر حالة إعادة المحاولة.</li><li>تتطلب الأرجل ملف VRM يحتوي على عظام UpperLeg وLowerLeg وFoot؛ وإلا تُترك دون حركة.</li><li>لا يمكن تحريك الشعر إن لم يحتو ملف VRM على عظام شعر مناسبة.</li><li>الاستجابة تعتمد على ملف VRM والجهاز والإضاءة؛ لم تُثبت الدقة أو الجاهزية الإنتاجية على أجهزة بعينها.</li></ul>
         </section>
       </aside>
     </section>
