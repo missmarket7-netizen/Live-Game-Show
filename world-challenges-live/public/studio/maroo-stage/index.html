@@ -3,37 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#050816">
+  <meta name="theme-color" content="#061522">
   <meta name="robots" content="noindex,nofollow">
   <title>ماروو · ساحة المواجهة</title>
-  <link rel="stylesheet" href="/studio/maroo-stage/stage.css?v=1">
-  <script defer src="/output-snapshot.js?v=1"></script>
-  <script defer src="/studio-director-state.js?v=1"></script>
-  <script defer src="/studio/maroo-stage/stage-state.js?v=1"></script>
-  <script defer src="/studio/maroo-stage/stage.js?v=1"></script>
-  <script defer src="/studio/maroo-stage/assets/maroo-stage-3d.js?v=1"></script>
+  <link rel="stylesheet" href="/studio/maroo-stage/stage.css?v=2">
+  <script defer src="/output-snapshot.js?v=2"></script>
+  <script defer src="/studio-director-state.js?v=2"></script>
+  <script defer src="/studio/maroo-stage/stage-state.js?v=2"></script>
+  <script defer src="/studio/maroo-stage/stage.js?v=2"></script>
+  <script defer src="/studio/maroo-stage/assets/maroo-stage-3d.js?v=2"></script>
 </head>
 <body>
   <main id="marooStage" class="stage" aria-label="ساحة المواجهة مع ماروو">
-    <div class="sky" aria-hidden="true"><span class="moon"></span><i class="star star-1"></i><i class="star star-2"></i><i class="star star-3"></i><i class="star star-4"></i></div>
-    <section class="panorama-window" aria-label="نافذة الاستديو والحديقة الثلجية"><div class="aurora"></div><div class="snow-garden"><span class="pine pine-a"></span><span class="pine pine-b"></span><span class="pine pine-c"></span><span class="snow-bank"></span><span class="snow-fall"></span></div><div class="window-frame window-frame-top"></div><div class="window-frame window-frame-left"></div><div class="window-frame window-frame-right"></div></section>
-    <header class="stage-header"><div><span class="eyebrow">عالم التحديات · بث مباشر</span><h1>ساحة المواجهة</h1></div><div class="live-state"><span id="gameStatusDot"></span><span id="gameStatus">بانتظار البرنامج</span></div></header>
+    <div class="stage-sky" aria-hidden="true"><div class="moon"></div><div class="sky-glow"></div><div class="stars stars-a"></div><div class="stars stars-b"></div></div>
+    <section class="panorama-window" aria-label="نافذة الاستديو والحديقة الثلجية">
+      <div class="window-skyline"><span class="ridge ridge-back"></span><span class="ridge ridge-mid"></span><span class="ridge ridge-front"></span></div>
+      <div class="garden-lights"><i></i><i></i><i></i><i></i></div>
+      <div class="garden-pines"><span class="pine pine-a"></span><span class="pine pine-b"></span><span class="pine pine-c"></span><span class="pine pine-d"></span></div>
+      <div class="snow-ground"></div><div class="window-haze"></div>
+      <div class="window-edge edge-top"></div><div class="window-edge edge-left"></div><div class="window-edge edge-right"></div>
+      <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+    </section>
+
+    <header class="stage-header">
+      <div class="brand-lockup"><strong>عَالَم التَّحَدِّيَات</strong><span>MAROO · THE SNOW ARENA</span></div>
+      <div class="live-state" role="status" aria-live="polite"><i id="gameStatusDot"></i><span id="gameStatus">بانتظار البرنامج</span></div>
+    </header>
 
     <section class="scoreboard" aria-label="النتائج">
-      <article class="team-card girls-card"><button class="captain-toggle" data-team="girls" type="button" aria-expanded="false" aria-controls="girlsCaptains">⌄</button><div class="team-name"><span class="team-orb"></span>فريق البنات</div><strong id="girlsScore">0</strong><div class="captain-label">الكباتن</div><div id="girlsCaptains" class="captain-list" hidden>بانتظار الأسماء</div></article>
+      <article class="team-card girls-card"><button class="captain-toggle" data-team="girls" type="button" aria-expanded="false" aria-controls="girlsCaptains" aria-label="فتح كباتن فريق البنات">‹</button><div class="team-name"><span class="team-orb"></span>فريق البنات</div><strong id="girlsScore">0</strong><div class="team-caption">النقاط</div><div id="girlsCaptains" class="captain-list" hidden>بانتظار الأسماء</div></article>
       <div class="versus"><span>VS</span><small id="roundLabel">الجولة 01</small></div>
-      <article class="team-card boys-card"><button class="captain-toggle" data-team="boys" type="button" aria-expanded="false" aria-controls="boysCaptains">⌄</button><div class="team-name"><span class="team-orb"></span>فريق الشباب</div><strong id="boysScore">0</strong><div class="captain-label">الكباتن</div><div id="boysCaptains" class="captain-list" hidden>بانتظار الأسماء</div></article>
+      <article class="team-card boys-card"><button class="captain-toggle" data-team="boys" type="button" aria-expanded="false" aria-controls="boysCaptains" aria-label="فتح كباتن فريق الشباب">›</button><div class="team-name"><span class="team-orb"></span>فريق الشباب</div><strong id="boysScore">0</strong><div class="team-caption">النقاط</div><div id="boysCaptains" class="captain-list" hidden>بانتظار الأسماء</div></article>
     </section>
 
-    <section class="maroo-zone" aria-label="ماروو والسؤال"><div class="maroo-aura"></div><div class="maroo-stage-shadow"></div><img class="maroo-character" src="/images/brand-maro-new.png" alt="ماروو مقدم العرض الرقمي" width="1024" height="1536"><div id="motionBadge" class="motion-badge">ماروو · جاهز</div>
-      <article id="questionCard" class="question-card"><div class="question-top"><span class="pulse"></span><span id="questionCategory">سؤال المواجهة</span><small id="questionIndex">جاهزون؟</small></div><p id="questionText">ماروو بانتظار بداية التحدي…</p><div class="timer"><div><small>الوقت المتبقي</small><b id="timerValue">--</b><span>ث</span></div><i><em id="timerProgress"></em></i></div></article>
-      <article id="celebrationCard" class="celebration-card" hidden><span class="celebration-kicker">لحظة انتصار</span><strong id="celebrationName">ماروو يحتفل معكم</strong><small id="celebrationTeam">ساحة المواجهة</small></article>
+    <section class="maroo-zone" aria-label="ماروو والسؤال">
+      <div class="maroo-aura"></div><div class="maroo-stage-shadow"></div>
+      <img class="maroo-character" src="/images/brand-maro-new.png" alt="ماروو مقدم العرض الرقمي" width="1024" height="1536">
+      <div id="motionBadge" class="motion-badge">MAROO · READY</div>
+      <article id="questionCard" class="question-card"><div class="question-top"><span class="pulse"></span><span id="questionCategory">سؤال التحدي</span><small id="questionIndex">السؤال 01</small></div><p id="questionText">استعدوا للتحدي!</p><div class="timer"><div><small>الوقت المتبقي</small><b id="timerValue">--</b><span>ث</span></div><i><em id="timerProgress"></em></i></div></article>
+      <article id="celebrationCard" class="celebration-card" hidden><span class="celebration-kicker">لحظة من الساحة</span><strong id="celebrationName">ماروو يحتفل معكم</strong><small id="celebrationTeam">ساحة المواجهة</small></article>
     </section>
 
-    <section id="giftToast" class="gift-toast" hidden><span>✦</span><div><small>هدية من جمهور TikTok</small><strong id="giftName">لحظة مميزة</strong></div></section>
-    <footer class="stage-footer"><span>MAROO</span><i></i><span>الساحة لكم</span><button id="controlsToggle" type="button">تحكم المخرج</button></footer>
+    <section id="giftToast" class="gift-toast" hidden><span class="gift-mark">✦</span><div><small>هدية من جمهور TikTok</small><strong id="giftName">لحظة مميزة</strong></div></section>
+    <footer class="stage-footer"><span>MAROO</span><i></i><span>الساحة لكم</span><button id="controlsToggle" type="button">تحكم احتفالي</button></footer>
 
-    <aside id="manualControls" class="manual-controls" hidden aria-label="تحكم احتفالات ماروو"><div class="controls-heading"><b>احتفال يدوي</b><button id="controlsClose" type="button" aria-label="إغلاق">×</button></div><p>يُستخدم عند غياب اسم TikTok أو لاختيار اسم لحظة البث. لا تُرسل هذه البيانات للخادم.</p><div class="control-row"><label>اسم فريق البنات<input id="girlsNameInput" maxlength="42" placeholder="مثال: سارة"></label><button data-celebrate="girls" type="button">احتفال</button></div><div class="control-row"><label>اسم فريق الشباب<input id="boysNameInput" maxlength="42" placeholder="مثال: أحمد"></label><button data-celebrate="boys" type="button">احتفال</button></div><button id="clearCelebration" class="secondary-control" type="button">إخفاء الاحتفال</button></aside>
+    <aside id="manualControls" class="manual-controls" hidden aria-label="تحكم احتفالات ماروو"><div class="controls-heading"><b>احتفال يدوي</b><button id="controlsClose" type="button" aria-label="إغلاق">×</button></div><p>استخدمه عند غياب اسم TikTok. الأسماء المحلية لا تُرسل إلى الخادم.</p><div class="control-row"><label>فريق البنات<input id="girlsNameInput" maxlength="42" placeholder="اسم المشاركة"></label><button data-celebrate="girls" type="button">احتفال</button></div><div class="control-row"><label>فريق الشباب<input id="boysNameInput" maxlength="42" placeholder="اسم المشارك"></label><button data-celebrate="boys" type="button">احتفال</button></div><button id="clearCelebration" class="secondary-control" type="button">إخفاء الاحتفال</button></aside>
     <div id="offlineNotice" class="offline-notice" hidden>المشهد الاحتياطي يعمل · البرنامج غير متصل حاليًا</div>
   </main>
 </body>

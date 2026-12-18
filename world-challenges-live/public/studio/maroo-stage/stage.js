@@ -12,7 +12,19 @@
   let currentCelebration = null;
   let directorState = { layers: { scores: true, awards: true, branding: true } };
   let giftTimer = 0;
+  let snowFrame = 0;
+  let snowParticles = [];
+  let gestureStart = null;
 
+  function startSnow() {
+    const canvas = $('snowCanvas');
+    if (!canvas || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const context = canvas.getContext('2d', { alpha: true });
+    if (!context) return;
+    const resize = () => { const rect = canvas.getBoundingClientRect(); const ratio = Math.min(window.devicePixelRatio || 1, 1.5); canvas.width = Math.round(rect.width * ratio); canvas.height = Math.round(rect.height * ratio); context.setTransform(ratio, 0, 0, ratio, 0, 0); snowParticles = Array.from({ length: Math.min(115, Math.max(52, Math.round(rect.width * .22))) }, () => ({ x: Math.random() * rect.width, y: Math.random() * rect.height, r: .45 + Math.random() * 1.9, speed: 10 + Math.random() * 22, drift: 4 + Math.random() * 12, phase: Math.random() * Math.PI * 2, opacity: .22 + Math.random() * .62 })); };
+    const draw = (time) => { const rect = canvas.getBoundingClientRect(); const dt = Math.min(.04, (time - snowFrame) / 1000 || .016); snowFrame = time; context.clearRect(0, 0, rect.width, rect.height); snowParticles.forEach((flake) => { flake.y += flake.speed * dt; flake.x += Math.sin(time / 1700 + flake.phase) * flake.drift * dt; if (flake.y > rect.height + 8) { flake.y = -8; flake.x = Math.random() * rect.width; } if (flake.x < -8) flake.x = rect.width + 8; if (flake.x > rect.width + 8) flake.x = -8; context.beginPath(); context.fillStyle = `rgba(244,252,255,${flake.opacity})`; context.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2); context.fill(); }); requestAnimationFrame(draw); };
+    resize(); window.addEventListener('resize', resize, { passive: true }); requestAnimationFrame(draw);
+  }
   function playSound(key) {
     const names = { correct: 'correct.mp3', wrong: 'wrong.mp3', celebration: 'celebration.mp3', win: 'girls-win.mp3', gift: 'gift-tiktok.mp3', begin: 'begin.mp3' };
     const file = names[key];
@@ -30,7 +42,9 @@
   function acceptSnapshot(raw, source, updatedAt) {
     const snapshot = S.normalizeSnapshot(raw);
     if (!snapshot || (lastSnapshot && snapshot.sentAt < lastSnapshot.sentAt)) return;
+    const previous = lastSnapshot;
     lastSnapshot = snapshot;
+    if (previous) { [['girls', 'girlsScore'], ['boys', 'boysScore']].forEach(([team, id]) => { if (previous.scores[team] !== snapshot.scores[team]) { const card = $(id).closest('.team-card'); card.classList.add('is-scoring'); window.setTimeout(() => card.classList.remove('is-scoring'), 420); playSound(snapshot.scores[team] > previous.scores[team] ? 'correct' : 'wrong'); } }); }
     if (source === 'server') lastServerAt = Number(updatedAt) || Date.now(); else lastLocalAt = snapshot.sentAt;
     try { localStorage.setItem(CACHE, JSON.stringify(snapshot)); } catch (_) {}
     renderSnapshot(snapshot);
@@ -91,7 +105,7 @@
     document.querySelectorAll('.captain-toggle').forEach((button) => button.addEventListener('click', () => { const node = $(button.dataset.team + 'Captains'); const open = node.hidden; node.hidden = !open; button.setAttribute('aria-expanded', String(open)); }));
     $('controlsToggle').addEventListener('click', () => { $('manualControls').hidden = false; }); $('controlsClose').addEventListener('click', () => { $('manualControls').hidden = true; }); $('clearCelebration').addEventListener('click', clearCelebration);
     document.querySelectorAll('[data-celebrate]').forEach((button) => button.addEventListener('click', () => { const team = button.dataset.celebrate; showCelebration(team, $(team + 'NameInput').value); }));
-    pollSnapshot(); pollDirector(); window.setInterval(pollSnapshot, 1000); window.setInterval(pollDirector, 1200); window.setInterval(setConnection, 1000); setConnection();
+    startSnow(); pollSnapshot(); pollDirector(); window.setInterval(pollSnapshot, 1000); window.setInterval(pollDirector, 1200); window.setInterval(setConnection, 1000); setConnection();
   }
   window.addEventListener('DOMContentLoaded', setup);
 })();
