@@ -580,6 +580,7 @@ function snatchAndRun() {
   else { st.boysScore = clampScore(boys - 1); st.girlsScore = clampScore(girls + 1); }
   updateScoresSafe(); toastSafe('اخطف واجري — تحركت نقطة', 'WHEEL');
 }
+function clampRounds(value) { return Math.max(0, Number(value) || 0); }
 function shuffleList(list) {
   var a = list.slice();
   for (var i = a.length - 1; i > 0; i -= 1) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
@@ -613,8 +614,8 @@ if (result.teamPick === 'snatch') { snatchTransfer(team); return; }
   var st = getState(); if (!st) return;
   if (result.teamPick === 'block') { AX.pendingBlockTeam = team; updateBadges(); toastSafe('كارت أصفر على ' + teamLabel(team), 'YELLOW CARD'); return; }
   if (result.teamPick === 'minus') {
-    if (team === 'girls') st.girlsRounds = clampScore((Number(st.girlsRounds) || 0) - 1);
-    else st.boysRounds = clampScore((Number(st.boysRounds) || 0) - 1);
+    if (team === 'girls') st.girlsRounds = clampRounds((Number(st.girlsRounds) || 0) - 1);
+    else st.boysRounds = clampRounds((Number(st.boysRounds) || 0) - 1);
     updateScoresSafe(); playSoundSafe('advice', 0.85);
     toastSafe('حذف جولة من ' + teamLabel(team) + ' — أصبحت ' + (team === 'girls' ? st.girlsRounds : st.boysRounds), 'WHEEL');
     return;
@@ -1021,4 +1022,3 @@ function beginQuestion() {
   /* زر الجولة التالية → يسقط الدرع دائمًا */
   wrapFn('finishRound', { after: function () { clearShields(); } });
 })();
-
