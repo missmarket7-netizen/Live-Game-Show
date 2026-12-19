@@ -535,6 +535,32 @@ function clearGameSession() {
   try { localStorage.removeItem(GAME_SESSION_KEY); } catch (error) {}
 }
 
+async function clearApplicationCache() {
+  const clearJobs = [];
+  if ('caches' in window) {
+    clearJobs.push(caches.keys().then((keys) => Promise.all(keys.map((key) => caches.delete(key)))).catch(() => []));
+  }
+  if ('serviceWorker' in navigator) {
+    clearJobs.push(navigator.serviceWorker.getRegistrations().then((registrations) => Promise.all(registrations.map((registration) => {
+      const worker = registration.active || registration.waiting || registration.installing;
+      const messageJob = worker && 'MessageChannel' in window
+        ? new Promise((resolve) => {
+            const channel = new MessageChannel();
+            const timeout = window.setTimeout(resolve, 1200);
+            channel.port1.onmessage = () => { window.clearTimeout(timeout); resolve(); };
+            try { worker.postMessage({ type: 'CLEAR_CACHES' }, [channel.port2]); } catch (error) { window.clearTimeout(timeout); resolve(); }
+          })
+        : Promise.resolve();
+      return Promise.all([messageJob, registration.update().catch(() => undefined)]);
+    }))).catch(() => []));
+  }
+  await Promise.all(clearJobs);
+  const reloadUrl = new URL(window.location.href);
+  reloadUrl.searchParams.set('cache', String(Date.now()));
+  window.location.replace(reloadUrl.href);
+}
+window.clearApplicationCache = clearApplicationCache;
+
 function readGameSession() {
   try {
     const parsed = JSON.parse(localStorage.getItem(GAME_SESSION_KEY) || 'null');
@@ -1654,7 +1680,8 @@ function initNewYearEffects() {
     const layer = document.createElement('div');
     layer.className = 'new-year-layer';
     layer.setAttribute('aria-hidden', 'true');
-    layer.innerHTML = '<div class="new-year-orbit"><span>✦</span><b>2027</b><small>NEW YEAR LIVE</small></div><div class="new-year-sparks">' + sparks + '</div>';
+    const isHome = screenId === 'setupScreen';
+    layer.innerHTML = '<div class="new-year-card ' + (isHome ? 'new-year-card-home' : 'new-year-card-question') + '"><div class="new-year-card-mark"><span>✦</span><b>2027</b></div><div class="new-year-card-copy"><strong>' + (isHome ? 'كريسماس · سنة جديدة' : 'ليلة الأسئلة 2027') + '</strong><small>' + (isHome ? 'احتفل ببداية موسم جديد من عالم التحديات' : 'مؤثر احتفالي خفيف لا يغطي السؤال أو أزرار التحكم') + '</small></div></div><div class="new-year-sparks">' + sparks + '</div>';
     screen.prepend(layer);
   });
 }
@@ -2292,7 +2319,16 @@ function initGame() {
   safeOn('boysMinusBtn', 'click', () => subtractPoint('boys'));
   safeOn('nextRoundBtn', 'click', finishRound);
   safeOn('endGameBtn', 'click', showResults);
-  safeOn('newRoundBtn', 'click', () => { stopTimer(); clearGameSession(); showScreen('setupScreen'); });
+  safeOn('newRoundBtn', 'click', async (event) => {
+    const resetButton = event.currentTarget;
+    if (resetButton.disabled) return;
+    resetButton.disabled = true;
+    resetButton.setAttribute('aria-busy', 'true');
+    stopTimer();
+    clearGameSession();
+    if (typeof showToast === 'function') showToast('جارٍ تحديث النسخة ومسح الكاش…', 'إعادة الضبط');
+    await clearApplicationCache();
+  });
   $$('.gift-button').forEach((gb) => gb.addEventListener('click', () => selectGift(gb.dataset.gift)));
   safeOn('pickGirlsBtn', 'click', () => resolveGift('girls'));
   safeOn('pickBoysBtn', 'click', () => resolveGift('boys'));

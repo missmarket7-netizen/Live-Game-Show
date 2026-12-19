@@ -1,4 +1,4 @@
-const CACHE_NAME = "wcq-v20261217-live-game-show-v12";
+const CACHE_NAME = "wcq-v20261219-live-game-show-v13";
 const APP_SHELL = [
 "/",
 "/index.html",
@@ -39,6 +39,12 @@ event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL))
 });
 self.addEventListener("activate", (event) => {
 event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))).then(() => self.clients.claim()));
+});
+self.addEventListener("message", (event) => {
+if (!event.data || event.data.type !== "CLEAR_CACHES") return;
+const clearPromise = caches.keys().then((keys) => Promise.all(keys.map((key) => caches.delete(key))));
+if (event.ports && event.ports[0]) event.waitUntil(clearPromise.then(() => event.ports[0].postMessage({ type: "CACHES_CLEARED" })));
+else event.waitUntil(clearPromise);
 });
 self.addEventListener("fetch", (event) => {
 const request = event.request;

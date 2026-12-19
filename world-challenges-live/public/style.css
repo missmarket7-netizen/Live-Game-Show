@@ -3355,3 +3355,43 @@ body:has(#gameScreen:not(.hidden)) .game-screen > .live-topbar #soundToggle {
   .new-year-orbit,
   .new-year-sparks i { animation: none !important; }
 }
+
+/* ═══ CHRISTMAS / NEW YEAR 2027 CARDS ═══ */
+.new-year-card {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(286px, calc(100% - 28px));
+  min-height: 54px;
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 211, 110, .36);
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(21, 27, 61, .86), rgba(73, 34, 79, .76));
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .18), inset 0 0 22px rgba(255, 211, 110, .07);
+  color: #fff7d9;
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+}
+.new-year-card-home { top: 12px; right: 14px; }
+.new-year-card-question { top: 12px; left: 14px; }
+.new-year-card-mark { display: grid; place-items: center; flex: 0 0 48px; width: 48px; height: 40px; border: 1px solid rgba(93, 226, 255, .48); border-radius: 12px; background: radial-gradient(circle, rgba(255, 211, 110, .24), rgba(53, 230, 247, .08)); }
+.new-year-card-mark span { color: #5de2ff; font-size: 10px; line-height: 1; }
+.new-year-card-mark b { color: #ffe7a1; font: 900 14px var(--display); letter-spacing: .04em; line-height: 1; }
+.new-year-card-copy { display: grid; gap: 3px; min-width: 0; }
+.new-year-card-copy strong { color: #ffe7a1; font-size: 12px; line-height: 1.2; }
+.new-year-card-copy small { color: #b8dce8; font-size: 9px; line-height: 1.35; }
+.new-year-card + .new-year-sparks { pointer-events: none; }
+@media (max-width: 560px) {
+  .new-year-card { width: min(240px, calc(100% - 20px)); min-height: 46px; padding: 7px 9px; gap: 7px; border-radius: 13px; }
+  .new-year-card-home { top: 8px; right: 10px; }
+  .new-year-card-question { top: 8px; left: 10px; }
+  .new-year-card-mark { flex-basis: 40px; width: 40px; height: 34px; }
+  .new-year-card-mark b { font-size: 12px; }
+  .new-year-card-copy strong { font-size: 10px; }
+  .new-year-card-copy small { font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .new-year-card, .new-year-card * { animation: none !important; transition: none !important; }
+}
