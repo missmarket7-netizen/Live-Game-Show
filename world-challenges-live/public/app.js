@@ -25,7 +25,7 @@ const state = {
   timerDuration: 30, timerValue: 30, timerInterval: null, timerStartedAt: 0, isTimerRunning: false, isRevealed: false,
   soundEnabled: false, activeGift: null, questionHistory: [], showStartedAt: 0, showClockInterval: null,
   fullShowDuration: 120, shieldGirls: false, shieldBoys: false, roundNumber: 1, isLoadingMore: false,
-  x2Active: false, resumeTimerOnRestore: false, captains: { girls: ['', '', '', '', ''], boys: ['', '', '', '', ''] }, studioConfig: null
+  x2Active: false, randomRoundActive: false, randomRoundReturn: null, resumeTimerOnRestore: false, captains: { girls: ['', '', '', '', ''], boys: ['', '', '', '', ''] }, studioConfig: null
 };
 window.state = state;
 const OUTPUT_CHANNEL_NAME = 'wcq-output-v1';
@@ -1238,6 +1238,25 @@ async function continueAfterRound() {
   if (continueBtn) continueBtn.disabled = true;
   try {
     $('roundEndOverlay').classList.add('hidden');
+
+    if (state.randomRoundActive && state.randomRoundReturn) {
+      const restore = state.randomRoundReturn;
+      state.randomRoundActive = false;
+      state.randomRoundReturn = null;
+      state.mode = restore.mode;
+      state.questions = restore.questions;
+      state.fullShowRounds = restore.fullShowRounds;
+      state.currentRoundIndex = restore.currentRoundIndex;
+      state.currentIndex = Math.min(restore.resumeIndex, Math.max(0, state.questions.length - 1));
+      state.roundNumber = restore.roundNumber;
+      state.isRevealed = false;
+      updateScores();
+      renderQuestion();
+      startTimer();
+      showToast('عدنا إلى مسار العرض الأساسي', 'RANDOM ROUND COMPLETE');
+      return;
+    }
+
     state.roundNumber += 1;
 
     // في العرض الكامل قد توجد جولة فارغة بسبب فشل مؤقت في جلب دفعة الأسئلة؛
@@ -1282,23 +1301,44 @@ function nextQuestion() {
     loadMoreQuestions();
   }
 }
-function showRandomQuestion() {
-  const q = {
-    category: 'سؤال عشوائي',
-    difficulty: 'مخصص',
-    question: 'سؤال عشوائي من المضيف ؟',
-    answer: '',
-    explanation: 'إجابة حرة يحددها المضيف أثناء البث.',
-    source: 'random-host'
+async function startRandomRound() {
+  if (state.randomRoundActive || state.isLoadingMore || !state.questions.length) return;
+  const returnState = {
+    mode: state.mode,
+    questions: state.questions,
+    fullShowRounds: state.fullShowRounds,
+    currentRoundIndex: state.currentRoundIndex,
+    resumeIndex: Math.min(state.currentIndex + 1, state.questions.length - 1),
+    roundNumber: state.roundNumber
   };
-  const insertAt = Math.min(state.currentIndex + 1, state.questions.length);
-  state.questions.splice(insertAt, 0, q);
-  state.currentIndex = insertAt;
-  state.isRevealed = false;
-  renderQuestion();
+  const avoid = state.questionHistory.concat(state.questions.map((question) => question.question)).slice(-250);
+  state.isLoadingMore = true;
   stopTimer();
-  saveGameSession();
-  showToast('ظهر سؤال عشوائي — الإجابة حرة عند الكشف', 'RANDOM QUESTION');
+  showLoading('نجهز جولة عشوائية خارج المقرر...');
+  try {
+    const randomQuestions = await fetchQuestions({ category: 'اختيارات متنوعة', difficulty: 'متدرج', count: 5, avoid });
+    if (!randomQuestions.length) {
+      showToast('تعذر تجهيز الجولة العشوائية — لم يتغير العرض', 'RANDOM ROUND');
+      return;
+    }
+    state.randomRoundReturn = returnState;
+    state.randomRoundActive = true;
+    state.mode = 'single';
+    state.questions = randomQuestions;
+    state.fullShowRounds = [];
+    state.currentRoundIndex = 0;
+    state.currentIndex = 0;
+    state.roundNumber = returnState.roundNumber + 1;
+    state.isRevealed = false;
+    renderQuestion();
+    startTimer();
+    saveGameSession();
+    fireConfetti();
+    showToast('بدأت جولة عشوائية من 5 أسئلة خارج المقرر', 'RANDOM ROUND');
+  } finally {
+    hideLoading();
+    state.isLoadingMore = false;
+  }
 }
 const raceState = { active: false, seconds: 60, timer: null, girls: 0, boys: 0, autoTeam: 'girls', auto: true, connected: false };
 function raceOverlay() {
@@ -1584,12 +1624,12 @@ function hideX2Overlay() {
 
 function createX2Button() {
   if (document.getElementById('x2RoundBtn')) return;
-  const deckArea = document.querySelector('.show-actions') || document.querySelector('.control-deck');
+  const deckArea = document.querySelector('.score-actions') || document.querySelector('.control-deck');
   if (!deckArea) return;
   const actionBtn = document.createElement('button');
   actionBtn.id = 'x2RoundBtn';
   actionBtn.type = 'button';
-  actionBtn.className = 'text-control x2-special-btn';
+  actionBtn.className = 'mini-control special-control x2-special-btn';
   actionBtn.innerHTML = '<span>✦</span> جولة X2';
   actionBtn.addEventListener('click', activateX2);
   deckArea.insertBefore(actionBtn, deckArea.firstChild);
@@ -1604,6 +1644,19 @@ function initActivity() {
   document.body.appendChild(ambientLayer);
   const tickerMessages = ['🔥 اللايف مشتعل', '🎁 اسحب هدية الآن', '👧 البنات ضد الشباب 👦', '🛡️ درع الحماية جاهز', '🏆 من سيفوز الليلة؟', '⭐ فعّل الصوت للتفاعل الكامل'];
   $('actMarqueeText').textContent = (tickerMessages.join(' • ') + ' • ').repeat(3);
+}
+
+function initNewYearEffects() {
+  ['setupScreen', 'gameScreen'].forEach((screenId) => {
+    const screen = $(screenId);
+    if (!screen || screen.querySelector('.new-year-layer')) return;
+    const sparks = Array.from({ length: 18 }, (_, index) => '<i style="--spark-index:' + index + '"></i>').join('');
+    const layer = document.createElement('div');
+    layer.className = 'new-year-layer';
+    layer.setAttribute('aria-hidden', 'true');
+    layer.innerHTML = '<div class="new-year-orbit"><span>✦</span><b>2027</b><small>NEW YEAR LIVE</small></div><div class="new-year-sparks">' + sparks + '</div>';
+    screen.prepend(layer);
+  });
 }
 
 /* ═══ جلب الأسئلة من السيرفر ═══ */
@@ -2208,11 +2261,11 @@ function initGame() {
   safeOn('nextBtn', 'click', nextQuestion);
   const showActions = document.querySelector('.show-actions');
   const randomButton = document.createElement('button');
-  randomButton.id = 'randomHostQuestionBtn';
+  randomButton.id = 'randomRoundBtn';
   randomButton.type = 'button';
-  randomButton.className = 'text-control random-host-control';
-  randomButton.innerHTML = '<span>🎲</span> عشوائي';
-  randomButton.addEventListener('click', showRandomQuestion);
+  randomButton.className = 'text-control random-round-control';
+  randomButton.innerHTML = '<span>🎲</span> جولة عشوائية';
+  randomButton.addEventListener('click', startRandomRound);
   const raceButton = document.createElement('button');
   raceButton.id = 'giftRaceBtn';
   raceButton.type = 'button';
@@ -2298,7 +2351,7 @@ function init() {
     updateSavedCount();
   } catch (e) { console.warn('state init', e); }
   const steps = [
-    initOperatorSecurity, injectSponsor, expandCaptainSlots, initTheme, initActivity, fixTimerPills,
+    initOperatorSecurity, injectSponsor, expandCaptainSlots, initTheme, initActivity, initNewYearEffects, fixTimerPills,
     patchGiftImages, cleanCaptainSection, watchScreensForSoundBtn,
     initSetup, initGame, initResults, initOverlays, initFloatingSound,
     connectLiveStream, startLeaderboardPoll

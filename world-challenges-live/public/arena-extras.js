@@ -244,6 +244,19 @@ function removeOverlay(id) {
     host.appendChild(button);
   }
 
+  function installScoreActionButton(id, text, className, handler) {
+    var host = document.querySelector('.score-actions');
+    if (!host || $(id)) return;
+
+    var button = document.createElement('button');
+    button.id = id;
+    button.type = 'button';
+    button.className = 'mini-control special-control ' + className;
+    button.textContent = text;
+    button.addEventListener('click', handler);
+    host.appendChild(button);
+  }
+
   /* ═══ 1) جولة السرعة ═══ */
 
   function startSpeedRound() {
@@ -273,7 +286,7 @@ function removeOverlay(id) {
   }
 
   function installSpeedButton() {
-    installActionButton('axSpeedBtn', '⚡ جولة السرعة', 'ax-speed-btn', startSpeedRound);
+    installScoreActionButton('axSpeedBtn', '⚡ سرعة', 'ax-speed-btn', startSpeedRound);
   }
 
   /* ═══ 2) هدف الهدايا الجماعي — يمين البنات ويسار الشباب ═══ */
